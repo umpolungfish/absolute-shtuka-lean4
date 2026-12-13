@@ -24,8 +24,10 @@ weak.linter.flexible = false
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib"
-rev = "v4.28.0"
+git = "https://github.com/leanprover-community/mathlib4.git"
+# Exact commit tagged v4.28.0 in p4ramill (rev = "v4.28.0" fails to resolve
+# against this remote in Lake; the hash is the tag target).
+rev = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 
 [[lean_lib]]
 name = "Imscribing"
