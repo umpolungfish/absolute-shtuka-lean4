@@ -1,0 +1,44 @@
+name = "absolute-shtuka-lean4"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Imscribing"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# Linters off, matching the p4ramill kernel build these modules were
+# extracted from: the warning wall hides the one warning that would matter.
+weak.linter.mathlibStandardSet = false
+weak.linter.unusedVariables = false
+weak.linter.unusedSimpArgs = false
+weak.linter.unusedTactic = false
+weak.linter.unreachableTactic = false
+weak.linter.unnecessarySimpa = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.unusedSectionVars = false
+weak.linter.unusedDecidableInType = false
+weak.linter.dupNamespace = false
+weak.linter.flexible = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "Imscribing"
+root = "Imscribing"
+globs = [
+  "Imscribing.TrilatticeYM.Trilattice",
+  "Imscribing.TrilatticeYM.PrimalSheafGlue",
+  "Imscribing.Shtuka.ParaconsistentShtuka",
+  "Imscribing.Shtuka.AbsoluteShtukaSpecZ",
+  "Imscribing.Shtuka.AbsoluteShtukaTower",
+  "Imscribing.AbsoluteShtukaSpecZ",
+  "Imscribing.AbsoluteShtukaTower",
+  "Imscribing.Shtuka.AbsoluteShtukaGlue",
+  "Imscribing.Shtuka.AbsoluteShtuka",
+  "Imscribing",
+]
