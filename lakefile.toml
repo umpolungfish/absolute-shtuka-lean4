@@ -42,5 +42,15 @@ globs = [
   "Imscribing.AbsoluteShtukaTower",
   "Imscribing.Shtuka.AbsoluteShtukaGlue",
   "Imscribing.Shtuka.AbsoluteShtuka",
+  "Imscribing.UnifiedShtukaTower",
   "Imscribing",
+]
+
+[[lean_lib]]
+name = "Judge"
+globs = [
+  "Judge.BSDBridge",
+  "Judge.Hilbert12Bridge",
+  "Judge.DeepMindLorentzSpectral",
+  "Judge.UnifiedThreefoldBridge",
 ]
