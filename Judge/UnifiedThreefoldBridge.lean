@@ -57,7 +57,7 @@ theorem unified_mathlib_threefold_closure
         Judge.Hilbert12Bridge.IsFiniteAbelianExtension K L →
         ∃ m : h12C.Modulus, L ≤ h12C.rayField m) ∧
      (∀ (m : h12C.Modulus) (σ : h12C.rayField m ≃ₐ[K] h12C.rayField m),
-        ∃ a : (NumberField.AdeleRing (𝓞 K) K)ˣ,
+        ∃ a : Hilbert12MathlibBridge.IdeleClassGroup K,
           ∀ γ : h12C.Cycle m,
             (σ ⟨h12C.Phi m γ, by
               rw [h12C.rayField_eq_adjoin m]

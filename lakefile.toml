@@ -33,6 +33,7 @@ rev = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
 name = "Imscribing"
 root = "Imscribing"
 globs = [
+  "Imscribing.Hilbert12MathlibBridge",
   "Imscribing.TrilatticeYM.Trilattice",
   "Imscribing.TrilatticeYM.PrimalSheafGlue",
   "Imscribing.Shtuka.ParaconsistentShtuka",
