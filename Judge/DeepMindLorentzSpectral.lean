@@ -139,4 +139,7 @@ theorem lightCone_of_boosted_energy_nonneg
               (Real.sqrt_nonneg _)) h1
     exact h2
 
+#print axioms exists_negative_boost
+#print axioms lightCone_of_boosted_energy_nonneg
+
 end Judge.DeepMindLorentzSpectral

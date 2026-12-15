@@ -215,4 +215,8 @@ theorem shimura_reciprocity_realizes_ray_galois {K : Type*} [Field K] [NumberFie
   refine ⟨a, fun γ => ?_⟩
   rw [← ha γ, C.shimura_reciprocity a ⟨m, γ⟩]
 
+#print axioms rayField_aut_determined_by_phi
+#print axioms artin_ray_action_iff_frobShift
+#print axioms shimura_reciprocity_realizes_ray_galois
+
 end Judge.Hilbert12Bridge

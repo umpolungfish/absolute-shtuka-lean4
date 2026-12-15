@@ -173,4 +173,10 @@ theorem weakBSD_central_ne_zero_iff_finite {W : WeierstrassCurve ℚ}
     rw [hEq]
     exact hfin.mpr hpt
 
+#print axioms lseries_continuation_unique
+#print axioms analyticOrder_unique
+#print axioms leadingCoeff_unique
+#print axioms order_zero_iff_central_ne_zero
+#print axioms weakBSD_central_ne_zero_iff_finite
+
 end Judge.BSDBridge
