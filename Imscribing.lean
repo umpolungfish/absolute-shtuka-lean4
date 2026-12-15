@@ -3,6 +3,7 @@ import Imscribing.TrilatticeYM.Trilattice
 import Imscribing.TrilatticeYM.PrimalSheafGlue
 import Imscribing.Shtuka.AbsoluteShtukaSpecZ
 import Imscribing.Shtuka.AbsoluteShtukaTower
+import Imscribing.Shtuka.AbsoluteShtukaTowerKernel
 import Imscribing.AbsoluteShtukaSpecZ
 import Imscribing.AbsoluteShtukaTower
 import Imscribing.Shtuka.AbsoluteShtukaGlue
