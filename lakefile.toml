@@ -53,4 +53,5 @@ globs = [
   "Judge.Hilbert12Bridge",
   "Judge.DeepMindLorentzSpectral",
   "Judge.UnifiedThreefoldBridge",
+  "Judge.WeakBSD32a",
 ]

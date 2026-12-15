@@ -492,8 +492,24 @@ theorem same_cycle_class (f g : ℕ × ℕ × ℤ) (hf : f ∈ reducedForms) (hg
 def cycleReps : Finset (ℕ × ℕ × ℤ) :=
   (reducedForms.map cycleMin).toFinset
 
+/-- The 64 cycle representatives have the declared cardinality: the Finset
+    of cycle representatives carries exactly the dedupN count, i.e. the
+    certified class number. -/
 lemma cycleReps_card : cycleReps.card = 64 := by
-  native_decide
+  have hnodup : (dedupN (reducedForms.map cycleMin)).Nodup := nodup_dedupN _
+  have hfeq : ((dedupN (reducedForms.map cycleMin))).toFinset
+      = (reducedForms.map cycleMin).toFinset := by
+    apply Finset.ext
+    intro x
+    simp only [List.mem_toFinset, mem_dedupN]
+  calc cycleReps.card
+      = ((dedupN (reducedForms.map cycleMin))).toFinset.card := by
+        show ((reducedForms.map cycleMin).toFinset).card = _
+        rw [hfeq]
+    _ = (dedupN (reducedForms.map cycleMin)).length :=
+        List.toFinset_card_of_nodup hnodup
+    _ = formClassNumber := rfl
+    _ = 64 := formClassNumber_eq
 
 lemma cycleReps_mem (r : {f : ℕ × ℕ × ℤ // f ∈ cycleReps}) : r.1 ∈ reducedForms := by
   have hm0 : r.1 ∈ (reducedForms.map cycleMin).toFinset := by

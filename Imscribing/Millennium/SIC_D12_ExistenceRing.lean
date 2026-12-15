@@ -371,7 +371,6 @@ theorem p1_unit : rmul rP1 (rconj rP1) = rone := by native_decide
 theorem coord_moduli :
     (List.range 12).all (fun k => rmul (rZB k) (rZ k) == rK (modK k)) = true := by
   native_decide
-
 /-! ## The 143 overlap identities -/
 
 /-- Target: the constant 1/13 = 1/(d+1) as a ring element. -/
@@ -409,7 +408,6 @@ theorem stratum_11 : stratum 11 = true := by native_decide
     and `coord_moduli` tying the coordinates to the moduli). -/
 theorem existence_identities_all : (List.range 12).all stratum = true := by
   native_decide
-
 end SIC.D12.ExistenceRing
 
 /- Axiom audit: footprint of every theorem defined in this file

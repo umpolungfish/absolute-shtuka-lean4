@@ -55,10 +55,133 @@ def hasBoundedGenerator (f g : ℕ × ℕ × ℤ) : Bool :=
         else false
       else false
 
+/-- Binary-search square root: the offset `pw` halves each step; the invariant
+    is `acc ≤ Nat.sqrt v < acc + pw`. Recursion depth equals the bit count.
+    Kernel-evaluated twin of `Nat.sqrt` for the bounded-generator scan:
+    `Nat.sqrt` costs ~sqrt(v) kernel steps, the binary search ~2 log2 v. -/
+def bsqrtGo (v : Nat) : Nat → Nat → Nat → Nat
+  | 0, _, acc => acc
+  | fuel+1, pw, acc =>
+    let half := pw / 2
+    let cand := acc + half
+    if cand * cand ≤ v then bsqrtGo v fuel half cand
+    else bsqrtGo v fuel half acc
+
+def bsqrt (v : Nat) : Nat :=
+  let F := 2 * (Nat.log2 v + 2)
+  bsqrtGo v F (2 ^ F) 0
+
+theorem bsqrtGo_eq (v : Nat) : ∀ fuel acc, acc ≤ Nat.sqrt v →
+    Nat.sqrt v < acc + 2 ^ fuel → bsqrtGo v fuel (2 ^ fuel) acc = Nat.sqrt v := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro acc h1 h2
+    have hac : acc = Nat.sqrt v := by omega
+    simp [bsqrtGo, hac]
+  | succ f ih =>
+    intro acc h1 h2
+    have hpow : 2 ^ (f + 1) = 2 ^ f + 2 ^ f := by rw [Nat.pow_succ]; omega
+    have hhalf : 2 ^ (f + 1) / 2 = 2 ^ f := by rw [hpow]; omega
+    simp only [bsqrtGo, hhalf]
+    by_cases hc : (acc + 2 ^ f) * (acc + 2 ^ f) ≤ v
+    · rw [if_pos hc]
+      have hcand : acc + 2 ^ f ≤ Nat.sqrt v := (Nat.le_sqrt (m := acc + 2 ^ f) (n := v)).2 hc
+      have hbound : Nat.sqrt v < acc + 2 ^ f + 2 ^ f := by omega
+      exact ih (acc + 2 ^ f) hcand hbound
+    · rw [if_neg hc]
+      have hlt2 : v < (acc + 2 ^ f) * (acc + 2 ^ f) := by omega
+      have hgt : Nat.sqrt v < acc + 2 ^ f := (Nat.sqrt_lt (m := v) (n := acc + 2 ^ f)).2 hlt2
+      exact ih acc h1 hgt
+
+theorem bsqrt_eq (v : Nat) : bsqrt v = Nat.sqrt v := by
+  refine bsqrtGo_eq v (2 * (Nat.log2 v + 2)) 0 ?_ ?_
+  · exact Nat.zero_le _
+  · have hsq : Nat.sqrt v ≤ v := Nat.sqrt_le_self v
+    have hlt : v < 2 ^ (Nat.log2 v + 1) := by
+      rcases Nat.eq_zero_or_pos v with h0 | h0
+      · subst h0; decide
+      · have hne : v ≠ 0 := Ne.symm (Ne.of_gt h0)
+        have hx : ¬ (2 ^ (Nat.log2 v + 1) ≤ v) :=
+          (Nat.le_log2 hne (k := Nat.log2 v + 1)).not.mp (by omega)
+        omega
+    have hsplit : 2 * (Nat.log2 v + 2) = Nat.log2 v + 1 + (Nat.log2 v + 3) := by omega
+    have hshift : 2 ^ (Nat.log2 v + 1) ≤ 2 ^ (2 * (Nat.log2 v + 2)) := by
+      rw [hsplit, Nat.pow_add]
+      exact Nat.mul_le_mul_left _ (Nat.one_le_two_pow (n := Nat.log2 v + 3))
+    omega
+
+/-- Kernel-fast twin of `candidateX`: identical list, square-root test by a
+    bounded binary search instead of `Nat.sqrt`. -/
+def candidateXFast (af ag n : ℤ) : List ℤ :=
+  let vpos := 4190205 * n ^ 2 + 4 * af * ag
+  let vneg := 4190205 * n ^ 2 - 4 * af * ag
+  let roots (v : ℤ) : List ℤ :=
+    if v < 0 then []
+    else
+      let r := Int.ofNat (bsqrt v.natAbs)
+      if r * r ≠ v then []
+      else if ((-n - r) % 2 != 0) then []
+      else if ((-n + r) % 2 != 0) then []
+      else [(-n - r) / 2, (-n + r) / 2]
+  roots vpos ++ roots vneg
+
+theorem candidateXFast_eq (af ag n : ℤ) :
+    candidateXFast af ag n = candidateX af ag n := by
+  simp only [candidateXFast, candidateX, bsqrt_eq]
+
+def hasBoundedGeneratorFast (f g : ℕ × ℕ × ℤ) : Bool :=
+  let af : ℤ := (f.1 : ℤ)
+  let ag : ℤ := (g.1 : ℤ)
+  let Bf : ℤ := ((f.2.1 / 2 : ℕ) : ℤ)
+  let Bg : ℤ := ((g.2.1 / 2 : ℕ) : ℤ)
+  (List.range (2 * 2046 + 1)).any fun k =>
+    let n : ℤ := (k : ℤ) - 2046
+    (candidateXFast af ag n).any fun X =>
+      if ag ∣ X - n * Bg then
+        let numW := X + n * (Bf + 1)
+        let numX := X * Bf + 1047551 * n
+        if af ∣ numW ∧ af ∣ numX then
+          let np := numW / af
+          let Xp := numX / af
+          ag ∣ Xp - np * Bg
+        else false
+      else false
+
+theorem hasBoundedGeneratorFast_eq (f g : ℕ × ℕ × ℤ) :
+    hasBoundedGeneratorFast f g = hasBoundedGenerator f g := by
+  simp only [hasBoundedGeneratorFast, hasBoundedGenerator, candidateXFast_eq]
+
+/-- The 64 distinct cycle representatives, as a kernel-computable list. -/
+def eds : List (ℕ × ℕ × ℤ) := dedupN (reducedForms.map cycleMin)
+
+/-- The master kernel fact: across all pairs of cycle representatives,
+    a bounded generator exists only inside a single cycle. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 1000000000 in
+theorem masterFast :
+    (eds.all (fun e1 =>
+      let c1 := cycleMin e1
+      eds.all (fun e2 =>
+        if decide (c1 = cycleMin e2) then true else !hasBoundedGeneratorFast e1 e2)) = true) := by
+  decide +kernel
+
 theorem no_bounded_generator_between_distinct_cycles :
     ∀ f ∈ cycleReps, ∀ g ∈ cycleReps,
       cycleMin f ≠ cycleMin g → hasBoundedGenerator f g = false := by
-  native_decide
+  intro f hf g hg hne
+  have hf' : f ∈ reducedForms.map cycleMin := by
+    simpa only [cycleReps, List.mem_toFinset] using hf
+  have hg' : g ∈ reducedForms.map cycleMin := by
+    simpa only [cycleReps, List.mem_toFinset] using hg
+  have hfe : f ∈ eds := (mem_dedupN _ _).mpr hf'
+  have hge : g ∈ eds := (mem_dedupN _ _).mpr hg'
+  have h1 := masterFast
+  simp only [List.all_eq_true] at h1
+  have hp2 := h1 f hfe g hge
+  simp only [decide_eq_true_eq, if_neg hne, Bool.n'] at hp2
+  rw [← hasBoundedGeneratorFast_eq f g]
+  exact hp2
 
 def Bcoef (f : ℕ × ℕ × ℤ) : ℤ := ((f.2.1 / 2 : ℕ) : ℤ)
 

@@ -1600,9 +1600,9 @@ end BelnapEmbeddingIdentity
 
 section PariWitnessDimensions
 
-theorem disc_sixteen : disc 16 = 221 := by native_decide
-theorem disc_one_twenty_eight : disc 128 = 16125 := by native_decide
-theorem disc_twenty_forty_eight : disc 2048 = 4190205 := by native_decide
+theorem disc_sixteen : disc 16 = 221 := by decide
+theorem disc_one_twenty_eight : disc 128 = 16125 := by decide
+theorem disc_twenty_forty_eight : disc 2048 = 4190205 := by decide
 
 theorem disc_sixteen_nonsquare : ¬ IsSquare (disc 16) := by
   rw [disc_sixteen, Rat.isSquare_iff]
@@ -1631,9 +1631,9 @@ end PariWitnessDimensions
 
 section PariArithmeticChecks
 
-theorem disc_mod_eight_sixteen : ((16 - 3) * (16 + 1) : ℕ) % 8 = 5 := by native_decide
-theorem disc_mod_eight_one_twenty_eight : ((128 - 3) * (128 + 1) : ℕ) % 8 = 5 := by native_decide
-theorem disc_mod_eight_twenty_forty_eight : ((2048 - 3) * (2048 + 1) : ℕ) % 8 = 5 := by native_decide
+theorem disc_mod_eight_sixteen : ((16 - 3) * (16 + 1) : ℕ) % 8 = 5 := by decide
+theorem disc_mod_eight_one_twenty_eight : ((128 - 3) * (128 + 1) : ℕ) % 8 = 5 := by decide
+theorem disc_mod_eight_twenty_forty_eight : ((2048 - 3) * (2048 + 1) : ℕ) % 8 = 5 := by decide
 
 theorem two_d_sixteen : 2 * 16 = 2 ^ 5 := by norm_num
 theorem two_d_one_twenty_eight : 2 * 128 = 2 ^ 8 := by norm_num
@@ -2095,7 +2095,7 @@ theorem uroboraeus_d4_certificate :
     Imscribing.Millennium.ZaunerEmbeddingEquivalence.HilbertEmbeddingExists 2 ∧
     (∃ c : ℝ, 0 < c ∧ c = 1/5) := by
   have hns : ¬ IsSquare (disc 4) := by
-    rw [show disc 4 = 5 by native_decide, Rat.isSquare_iff]
+    rw [show disc 4 = 5 by decide, Rat.isSquare_iff]
     norm_num
   refine ⟨stark_theorem_decomposition_satisfied 4 (by norm_num),
     stark_palindromic_witness 4 (by norm_num) hns,

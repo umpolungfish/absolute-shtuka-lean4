@@ -113,8 +113,7 @@ def hadronBelnapImscription : Imscription :=
     prot := Protection.ah }
 
 theorem hadron_belnap_tier : imscriptionTier hadronBelnapImscription = OuroboricityTier.O₂dag := by
-  native_decide
-
+  decide
 end Imscribing.Paraconsistent.HadronBelnap
 
 /- Axiom audit: footprint of every theorem defined in this file

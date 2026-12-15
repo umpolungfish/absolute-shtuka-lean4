@@ -117,10 +117,12 @@ theorem orbitList_mem_reduced (f : ℕ × ℕ × ℤ) (hf : f ∈ reducedForms) 
   exact rhoIter_mem i f hf
 
 /-- Certificate: within one period, equal keys force equal forms. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 1000000000 in
 theorem key_return_cert :
     ∀ f ∈ reducedForms, ∀ i ∈ List.range 120,
       key (rhoIter i f) = key f → rhoIter i f = f := by
-  native_decide
+  decide +kernel
 
 theorem key_return (f : ℕ × ℕ × ℤ) (hf : f ∈ reducedForms) (i : ℕ) (hi : i < 120)
     (hkey : key (rho^[i] f) = key f) : rho^[i] f = f := by
@@ -169,9 +171,11 @@ theorem orbitList_key_inj (f : ℕ × ℕ × ℤ) (hf : f ∈ reducedForms)
 
 
 /-- Certificate: `cycleMin f` carries a minimal key on the orbit of `f`. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 1000000000 in
 theorem cycleMin_key_le_cert :
     ∀ f ∈ reducedForms, ∀ w ∈ orbitList f, key (cycleMin f) ≤ key w := by
-  native_decide
+  decide +kernel
 
 /-- Orbit elements arise from indices below 120. -/
 theorem orbitList_mk (f : ℕ × ℕ × ℤ) {i : ℕ} (hi : i < 120) :

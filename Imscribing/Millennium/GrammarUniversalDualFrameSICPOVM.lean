@@ -203,8 +203,7 @@ theorem belnap_ml_tier_O_inf :
 theorem grammar_belnap_ml_distance_5 :
     primitiveMismatches theGrammar belnapMultilatticeSICPOVM = 5 := by
   unfold primitiveMismatches theGrammar belnapMultilatticeSICPOVM
-  native_decide
-
+  decide
 /-- The ⊞ primitive differs between grammar and Belnap ML:
     hung (1:1) vs up (n:m). This IS the self-referential limit. -/
 theorem sigma_is_the_difference :
@@ -278,8 +277,7 @@ def grammarMeetBelnapML : Imscription := {
 theorem grammar_meet_differs_at_chir_only :
     primitiveMismatches theGrammar grammarMeetBelnapML = 1 := by
   unfold primitiveMismatches theGrammar grammarMeetBelnapML
-  native_decide
-
+  decide
 /-- The differing primitive is chirality: wool (eternal) vs sure (two-step). -/
 theorem meet_chir_difference :
     theGrammar.chir ≠ grammarMeetBelnapML.chir := by
