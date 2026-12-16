@@ -1600,9 +1600,9 @@ end BelnapEmbeddingIdentity
 
 section PariWitnessDimensions
 
-theorem disc_sixteen : disc 16 = 221 := by decide
-theorem disc_one_twenty_eight : disc 128 = 16125 := by decide
-theorem disc_twenty_forty_eight : disc 2048 = 4190205 := by decide
+theorem disc_sixteen : disc 16 = 221 := by norm_num [disc]
+theorem disc_one_twenty_eight : disc 128 = 16125 := by norm_num [disc]
+theorem disc_twenty_forty_eight : disc 2048 = 4190205 := by norm_num [disc]
 
 theorem disc_sixteen_nonsquare : ¬ IsSquare (disc 16) := by
   rw [disc_sixteen, Rat.isSquare_iff]
@@ -2095,7 +2095,7 @@ theorem uroboraeus_d4_certificate :
     Imscribing.Millennium.ZaunerEmbeddingEquivalence.HilbertEmbeddingExists 2 ∧
     (∃ c : ℝ, 0 < c ∧ c = 1/5) := by
   have hns : ¬ IsSquare (disc 4) := by
-    rw [show disc 4 = 5 by decide, Rat.isSquare_iff]
+    rw [show disc 4 = 5 by norm_num [disc], Rat.isSquare_iff]
     norm_num
   refine ⟨stark_theorem_decomposition_satisfied 4 (by norm_num),
     stark_palindromic_witness 4 (by norm_num) hns,

@@ -55,7 +55,7 @@ theorem pToOverlap_invSelf (cov : CoprimeOpenCover) :
   have hpUnit : IsUnit P :=
     IsLocalization.Away.isUnit_of_dvd (R := ℤ) (S := OverlapRing cov)
       (x := (cov.p : ℤ) * (cov.q : ℤ)) (show (cov.p : ℤ) ∣
-        (cov.p : ℤ) * (cov.q : ℤ) from ⟨cov.q, rfl⟩)
+        (cov.p : ℤ) * (cov.q : ℤ) from ⟨cov.q, by ring⟩)
   have h₁ : P * pToOverlap cov
       (IsLocalization.Away.invSelf (cov.p : ℤ)) = 1 := by
     have h := congrArg (pToOverlap cov)
@@ -66,12 +66,19 @@ theorem pToOverlap_invSelf (cov : CoprimeOpenCover) :
       P * (algebraMap ℤ (OverlapRing cov) (cov.q : ℤ) * invPQ cov) =
           algebraMap ℤ (OverlapRing cov)
             ((cov.p : ℤ) * (cov.q : ℤ)) * invPQ cov := by
-              simp only [P, ← map_mul]
-              ring
+        simp only [P, map_mul, mul_assoc]
       _ = 1 := IsLocalization.Away.mul_invSelf
         (R := ℤ) (S := OverlapRing cov)
         ((cov.p : ℤ) * (cov.q : ℤ))
-  exact (IsUnit.mul_left_inj hpUnit).mp (h₁.trans h₂.symm)
+  have h₃ : pToOverlap cov (IsLocalization.Away.invSelf (cov.p : ℤ)) * P =
+      algebraMap ℤ (OverlapRing cov) (cov.q : ℤ) * invPQ cov * P := by
+    calc
+      pToOverlap cov (IsLocalization.Away.invSelf (cov.p : ℤ)) * P
+          = P * pToOverlap cov (IsLocalization.Away.invSelf (cov.p : ℤ)) := mul_comm _ _
+      _ = 1 := h₁
+      _ = P * (algebraMap ℤ (OverlapRing cov) (cov.q : ℤ) * invPQ cov) := h₂.symm
+      _ = algebraMap ℤ (OverlapRing cov) (cov.q : ℤ) * invPQ cov * P := mul_comm _ _
+  exact (IsUnit.mul_left_inj hpUnit).mp h₃
 
 /-- The `q`-inverse on the overlap, written using the `p`-chart denominator. -/
 theorem qToOverlap_invSelf (cov : CoprimeOpenCover) :
@@ -92,14 +99,22 @@ theorem qToOverlap_invSelf (cov : CoprimeOpenCover) :
       Q * (algebraMap ℤ (OverlapRing cov) (cov.p : ℤ) * invPQ cov) =
           algebraMap ℤ (OverlapRing cov)
             ((cov.q : ℤ) * (cov.p : ℤ)) * invPQ cov := by
-              simp only [Q, ← map_mul]
+        simp only [Q, map_mul, mul_assoc]
       _ = algebraMap ℤ (OverlapRing cov)
             ((cov.p : ℤ) * (cov.q : ℤ)) * invPQ cov := by
-              rw [mul_comm (cov.q : ℤ) (cov.p : ℤ)]
+        rw [mul_comm (cov.q : ℤ) (cov.p : ℤ)]
       _ = 1 := IsLocalization.Away.mul_invSelf
         (R := ℤ) (S := OverlapRing cov)
         ((cov.p : ℤ) * (cov.q : ℤ))
-  exact (IsUnit.mul_left_inj hqUnit).mp (h₁.trans h₂.symm)
+  have h₃ : qToOverlap cov (IsLocalization.Away.invSelf (cov.q : ℤ)) * Q =
+      algebraMap ℤ (OverlapRing cov) (cov.p : ℤ) * invPQ cov * Q := by
+    calc
+      qToOverlap cov (IsLocalization.Away.invSelf (cov.q : ℤ)) * Q
+          = Q * qToOverlap cov (IsLocalization.Away.invSelf (cov.q : ℤ)) := mul_comm _ _
+      _ = 1 := h₁
+      _ = Q * (algebraMap ℤ (OverlapRing cov) (cov.p : ℤ) * invPQ cov) := h₂.symm
+      _ = algebraMap ℤ (OverlapRing cov) (cov.p : ℤ) * invPQ cov * Q := mul_comm _ _
+  exact (IsUnit.mul_left_inj hqUnit).mp h₃
 
 /-- Bézout gauge on the `D(p)` chart. -/
 noncomputable def gaugeP (cov : CoprimeOpenCover) : AwayP cov :=
@@ -140,7 +155,7 @@ theorem gaugeQ_sub_gaugeP (cov : CoprimeOpenCover) :
             algebraMap ℤ (OverlapRing cov) (Nat.gcdA cov.p cov.q) +
           algebraMap ℤ (OverlapRing cov) (cov.q : ℤ) *
             algebraMap ℤ (OverlapRing cov) (Nat.gcdB cov.p cov.q) := by ring
-      _ = 1 := h
+      _ = 1 := h.symm
   rw [show gaugePOnOverlap cov =
         -(algebraMap ℤ (OverlapRing cov) (Nat.gcdB cov.p cov.q)) *
           (algebraMap ℤ (OverlapRing cov) (cov.q : ℤ) * invPQ cov) by
@@ -154,7 +169,7 @@ theorem gaugeQ_sub_gaugeP (cov : CoprimeOpenCover) :
           algebraMap ℤ (OverlapRing cov) (cov.p : ℤ) +
         algebraMap ℤ (OverlapRing cov) (Nat.gcdB cov.p cov.q) *
           algebraMap ℤ (OverlapRing cov) (cov.q : ℤ)) * invPQ cov := by ring
-    _ = invPQ cov := by rw [hbezR]; ring
+    _ = invPQ cov := by rw [hbezR, one_mul]
 
 /-- The upper-unipotent matrix with overlap parameter `t`. -/
 def upperUnipotent {R : Type*} [CommRing R] (t : R) :
@@ -164,7 +179,7 @@ theorem upperUnipotent_mul {R : Type*} [CommRing R] (x y : R) :
     upperUnipotent x * upperUnipotent y = upperUnipotent (x + y) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [upperUnipotent, Matrix.mul_apply] <;> ring
+    simp [upperUnipotent, Matrix.mul_apply] <;> ring_nf
 
 /-- The source's transition matrix is the coboundary of the explicit local
     Bézout gauges.  This is the concrete Čech compatibility/trivialization
@@ -188,34 +203,66 @@ theorem baseGluingMatrix_factorization (cov : CoprimeOpenCover) :
     block on the remaining coordinates. -/
 def upperUnipotentStabilized {R : Type*} [CommRing R] (n : ℕ) (t : R) :
     Matrix (Fin (n + 2)) (Fin (n + 2)) R :=
-  1 + Matrix.single (0 : Fin (n + 2)) 1 t
+  1 + Matrix.single (0 : Fin (n + 2)) (1 : Fin (n + 2)) t
 
 /-- The source's stabilized cocycle is exactly `I + t E₀₁`. -/
 theorem stabilizedCocycle_eq_upperUnipotent (cov : CoprimeOpenCover) (n : ℕ) :
     stabilizedCocycle cov n = upperUnipotentStabilized n (invPQ cov) := by
   ext i j
-  simp [stabilizedCocycle, upperUnipotentStabilized, Matrix.single, Matrix.one_apply]
+  have fin2_zero : ∀ h : 0 < 2, (⟨0, h⟩ : Fin 2) = 0 := fun _ => rfl
+  have fin2_one  : ∀ h : 1 < 2, (⟨1, h⟩ : Fin 2) = 1 := fun _ => rfl
+  have splitFin2 : ∀ (P : Fin (n + 2) → Prop),
+      P 0 → P (Fin.succ 0) → (∀ k : Fin n, P (Fin.succ (Fin.succ k))) →
+      ∀ x, P x :=
+    fun _ h0 h1 h2 => Fin.cases h0 (Fin.cases h1 h2)
+  revert j i
+  refine splitFin2 _ ?_ ?_ (fun i => ?_)
+  all_goals refine splitFin2 _ ?_ ?_ (fun j => ?_)
+  all_goals
+    simp [stabilizedCocycle, baseGluingMatrix, upperUnipotent,
+      upperUnipotentStabilized, Matrix.one_apply, Matrix.single_apply,
+      fin2_zero, fin2_one, finSumFinEquiv]
+  all_goals try simp only [Fin.ext_iff, Fin.val_zero, Fin.val_one, Fin.val_succ, Fin.val_mk]
+  all_goals repeat split_ifs
+  all_goals try simp_all [baseGluingMatrix, upperUnipotent, fin2_zero, fin2_one]
+  all_goals try ring
+  all_goals try omega
 
 /-- Multiplication of stabilized upper-unipotents adds their parameters. -/
 theorem upperUnipotentStabilized_mul {R : Type*} [CommRing R] (n : ℕ) (x y : R) :
     upperUnipotentStabilized n x * upperUnipotentStabilized n y =
       upperUnipotentStabilized n (x + y) := by
-  let e : Matrix (Fin (n + 2)) (Fin (n + 2)) R :=
-    Matrix.single (0 : Fin (n + 2)) 1 x
-  let f : Matrix (Fin (n + 2)) (Fin (n + 2)) R :=
-    Matrix.single (0 : Fin (n + 2)) 1 y
-  have hef : e * f = 0 := by
-    dsimp [e, f]
-    exact Matrix.single_mul_single_of_ne (0 : Fin (n + 2)) 1 0
-      (by decide : (1 : Fin (n + 2)) ≠ 0) y
-  have hsum : f + e = Matrix.single (0 : Fin (n + 2)) 1 (x + y) := by
+  let E : R → Matrix (Fin (n + 2)) (Fin (n + 2)) R :=
+    fun t => Matrix.single (0 : Fin (n + 2)) (1 : Fin (n + 2)) t
+  have h₂ : E x * E y = 0 := by
     ext i j
-    simp [e, f, Matrix.single]
-    ring
-  change (1 + e) * (1 + f) = 1 + Matrix.single (0 : Fin (n + 2)) 1 (x + y)
-  simp only [mul_add, add_mul, mul_one, one_mul, hef, zero_add, ← add_assoc]
-  rw [hsum]
-  rfl
+    simp only [E, Matrix.mul_apply, Matrix.zero_apply]
+    refine Finset.sum_eq_zero fun k _ => ?_
+    simp only [Matrix.single_apply]
+    split_ifs with h₁ h₂'
+    · exfalso
+      rcases h₁ with ⟨_, hk1⟩
+      rcases h₂' with ⟨hk0, _⟩
+      have h1 : k.val = (1 : Fin (n + 2)).val := by
+        first | exact congrArg Fin.val hk1 | exact (congrArg Fin.val hk1).symm
+      have h0 : k.val = (0 : Fin (n + 2)).val := by
+        first | exact congrArg Fin.val hk0 | exact (congrArg Fin.val hk0).symm
+      have h01 : (0 : Fin (n + 2)).val = (1 : Fin (n + 2)).val := h0.symm.trans h1
+      simp at h01
+    all_goals simp
+  have h₃ : E x + E y = E (x + y) := by
+    ext i j
+    simp only [E, Matrix.add_apply, Matrix.single_apply]
+    split_ifs <;> simp
+  calc
+    upperUnipotentStabilized n x * upperUnipotentStabilized n y
+        = (1 + E x) * (1 + E y) := rfl
+    _ = 1 + (E x + E y) + E x * E y := by
+        rw [add_mul, one_mul, mul_add, mul_one]
+        abel
+    _ = 1 + E (x + y) := by
+        rw [h₂, add_zero, h₃]
+    _ = upperUnipotentStabilized n (x + y) := rfl
 
 /-- **Full stabilized Čech factorization.**  Thus the displayed transition at
     every rank `n+2` is a coboundary of the two local Bézout gauges, not merely
@@ -234,7 +281,7 @@ theorem stabilizedCocycle_factorization (cov : CoprimeOpenCover) (n : ℕ) :
       rw [← gaugeQ_sub_gaugeP]
       ring
     _ = upperUnipotentStabilized n (-(gaugePOnOverlap cov)) *
-          upperUnipotentStabilized n (gaugeQOnOverlap cov) :=
+        upperUnipotentStabilized n (gaugeQOnOverlap cov) :=
       (upperUnipotentStabilized_mul n _ _).symm
 
 end AbsoluteShtukaSpecZ.CechGauge

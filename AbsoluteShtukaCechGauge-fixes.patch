@@ -1,0 +1,49 @@
+--- a/Imscribing/Shtuka/AbsoluteShtukaCechGauge.lean
++++ b/Imscribing/Shtuka/AbsoluteShtukaCechGauge.lean
+@@
+       calc
+-      P * (algebraMap ℤ (OverlapRing cov) (cov.q : ℤ) * invPQ cov) =
+-          algebraMap ℤ (OverlapRing cov)
+-            ((cov.p : ℤ) * (cov.q : ℤ)) * invPQ cov := by
+-              simp only [P, ← map_mul]
+-              ring
++      P * (algebraMap ℤ (OverlapRing cov) (cov.q : ℤ) * invPQ cov) =
++          (P * algebraMap ℤ (OverlapRing cov) (cov.q : ℤ)) * invPQ cov := by
++            ring
++      _ = algebraMap ℤ (OverlapRing cov)
++            ((cov.p : ℤ) * (cov.q : ℤ)) * invPQ cov := by
++              rw [← map_mul]
+       _ = 1 := IsLocalization.Away.mul_invSelf
+         (R := ℤ) (S := OverlapRing cov)
+         ((cov.p : ℤ) * (cov.q : ℤ))
+-  exact (IsUnit.mul_left_inj hpUnit).mp (h₁.trans h₂.symm)
++  have h₁' : pToOverlap cov
++      (IsLocalization.Away.invSelf (cov.p : ℤ)) * P = 1 := by
++    rw [mul_comm]
++    exact h₁
++  have h₂' : (algebraMap ℤ (OverlapRing cov) (cov.q : ℤ) * invPQ cov) * P = 1 := by
++    rw [mul_comm]
++    exact h₂
++  exact (IsUnit.mul_left_inj hpUnit).mp (h₁'.trans h₂'.symm)
+@@
+       calc
+       Q * (algebraMap ℤ (OverlapRing cov) (cov.p : ℤ) * invPQ cov) =
+           algebraMap ℤ (OverlapRing cov)
+             ((cov.q : ℤ) * (cov.p : ℤ)) * invPQ cov := by
+-              simp only [Q, ← map_mul]
++              simp only [Q]
++              rw [← map_mul]
++              ring
+@@
+-  exact (IsUnit.mul_left_inj hqUnit).mp (h₁.trans h₂.symm)
++  have h₁' : qToOverlap cov
++      (IsLocalization.Away.invSelf (cov.q : ℤ)) * Q = 1 := by
++    rw [mul_comm]
++    exact h₁
++  have h₂' : (algebraMap ℤ (OverlapRing cov) (cov.p : ℤ) * invPQ cov) * Q = 1 := by
++    rw [mul_comm]
++    exact h₂
++  exact (IsUnit.mul_left_inj hqUnit).mp (h₁'.trans h₂'.symm)
+@@
+-    exact h
++    exact h.symm
