@@ -8,8 +8,8 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@caa497978142027688f3644be6a876fc0a797180
     with:
       repository: ${{ github.repository }}
-      commit: e99d9fc73283f8282dc34ff0f3300f5633a3a8f4
-      pipeline_commit: caa497978142027688f3644be6a876fc0a797180
+      commit: 1611917d48fd08270ad9b67a5ecf30cfeed62e2c
+      pipeline_commit: 1611917d48fd08270ad9b67a5ecf30cfeed62e2c
       request_id: h12port00001
       mode: full
       execution_profile: palomar-standard-v1
