@@ -9,7 +9,7 @@ jobs:
     with:
       repository: ${{ github.repository }}
       commit: 1611917d48fd08270ad9b67a5ecf30cfeed62e2c
-      pipeline_commit: 1611917d48fd08270ad9b67a5ecf30cfeed62e2c
+      pipeline_commit: caa497978142027688f3644be6a876fc0a797180
       request_id: h12port00001
       mode: full
       execution_profile: palomar-standard-v1
