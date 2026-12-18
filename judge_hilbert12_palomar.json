@@ -4,7 +4,9 @@
   "theorem_names": [
     "Palomar.Hilbert12.hilbert_twelfth_explicit_cft"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "Palomar.Hilbert12.Hilbert12thExplicitCFT"
+  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
