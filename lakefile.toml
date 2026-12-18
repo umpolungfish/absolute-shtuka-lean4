@@ -36,6 +36,7 @@ globs = [
   "Imscribing.AbsoluteShtukaSpecZ",
   "Imscribing.AbsoluteShtukaStarkIntegration",
   "Imscribing.AbsoluteShtukaTower",
+  "Imscribing.ShintaniBarnesSICBridge",
   "Imscribing.Algebra",
   "Imscribing.CLINK",
   "Imscribing.Consciousness",
@@ -47,7 +48,6 @@ globs = [
   "Imscribing.Hilbert12ShtukaCore",
   "Imscribing.IGFunctor", 
   "Imscribing.IGMorphism",
-  "Imscribing.SpecZOverF1",
   "Imscribing.ReEntryConstructions",
   "Imscribing.UnifiedShtukaTower",
   "Imscribing.YangMills",
@@ -82,6 +82,7 @@ globs = [
   "Imscribing.Shtuka.StarkFourierStabilizer",
   "Imscribing.Millennium.BoundaryLog",
   "Imscribing.Millennium.ClinkStarkBridge",
+  "Imscribing.Millennium.Hilbert12Closure",
   "Imscribing.Millennium.D2048RayModulus",
   "Imscribing.Millennium.GeneralStarkHilbert12Contract",
   "Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge",
@@ -266,6 +267,7 @@ globs = [
   "Imscribing.YangMills.WilsonLattice4D",
   "Imscribing.YangMills.YMFock",
   "Imscribing",
+  "Imscribing.+",
 ]
 
 [[lean_lib]]
@@ -276,4 +278,5 @@ globs = [
   "Judge.DeepMindLorentzSpectral",
   "Judge.UnifiedThreefoldBridge",
   "Judge.WeakBSD32a",
+  "Judge.+",
 ]

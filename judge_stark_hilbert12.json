@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Judge.StarkHilbert12Challenge",
+  "solution_module": "Judge.StarkHilbert12Solution",
+  "theorem_names": [
+    "Judge.Challenge.hilbert_twelfth_explicit_cft"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

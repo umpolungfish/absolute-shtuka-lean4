@@ -2,26 +2,18 @@ import Imscribing.Millennium.GeneralStarkHilbert12Contract
 
 namespace Judge.Challenge
 
+open scoped NumberField
 open Imscribing.Millennium.GeneralStark
 
-/-- Clean restatement of Hilbert's 12th Problem without inline `sorry` in the statement. -/
+/-- Clean restatement of Hilbert's 12th Problem against the explicit-CFT contract. -/
 def Hilbert12thContract
     (K : Type*) [Field K] [NumberField K] [Algebra K ℂ] : Prop :=
-  ∃ pkg : ExplicitCFTPackage K,
-    (∀ (m : RayModulus K), ∃ (H : Subfield ℂ)
-      (hK : ∀ x : K, algebraMap K ℂ x ∈ H)
-      (hMem : ∀ idx : pkg.Index m, pkg.evalGen m idx ∈ H),
-      ∃ (_ : FiniteDimensional K H) (_ : IsGalois K H),
-        (∀ g h : H ≃ₐ[K] H, g.trans h = h.trans g) ∧
-        (∀ (p : IsDedekindDomain.HeightOneSpectrum (𝓞 K)),
-          ¬ (m.finitePart ≤ p.asIdeal) →
-          ∃ frob_p : H ≃ₐ[K] H, ∀ idx : pkg.Index m,
-            (frob_p ⟨pkg.evalGen m idx, hMem idx⟩ : ℂ) =
-              pkg.evalGen m (pkg.frobIndex m p idx))) ∧
-    (∀ (L : Type*) [Field L] [Algebra K L] [NumberField L]
-      [IsGalois K L] [CommGroup Gal(L/K)],
-      ∃ (m : RayModulus K) (ι : L →ₐ[K] ℂ),
-        ∀ y : L, ι y ∈ Algebra.adjoin K (Set.range (pkg.evalGen m)))
+  Hilbert12thExplicitCFT K
+
+/-- Hardened restatement enforcing unramifiedness outside `m` and Artin ray-class kernel triviality. -/
+def HardenedHilbert12thContract
+    (K : Type*) [Field K] [NumberField K] [Algebra K ℂ] : Prop :=
+  Hilbert12thExplicitCFT_Hardened K
 
 /-- Challenge 1: General Rank-1 Abelian Stark Conjecture for every number field `K`. -/
 theorem general_abelian_stark_rank1
@@ -38,7 +30,13 @@ theorem general_rubin_stark
 /-- Challenge 3: Hilbert's 12th Problem (Explicit Class Field Theory) for every number field `K`. -/
 theorem hilbert_twelfth_explicit_cft
     (K : Type*) [Field K] [NumberField K] [Algebra K ℂ] :
-    Hilbert12thContract K := by
+    Hilbert12thContract K :=
+  sorry
+
+/-- Challenge 3b (Hardened): Ray-class & unramifiedness-pinned Explicit Class Field Theory. -/
+theorem hilbert_twelfth_explicit_cft_hardened
+    (K : Type*) [Field K] [NumberField K] [Algebra K ℂ] :
+    HardenedHilbert12thContract K := by
   sorry
 
 end Judge.Challenge
