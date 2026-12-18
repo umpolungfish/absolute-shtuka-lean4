@@ -1,3 +1,4 @@
+module
 import Mathlib.Analysis.InnerProductSpace.Completion
 import Imscribing.YangMills.OSContractivityAndGenerator
 

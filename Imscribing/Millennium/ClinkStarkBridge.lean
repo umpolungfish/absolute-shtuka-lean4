@@ -20,6 +20,7 @@ It deliberately does NOT claim the embedding bounds or WH equiangularity; those
 are the remaining analytic/residual parts of SIC_POVM_Stark.lean.
 -/
 
+module
 import Mathlib
 import Imscribing.Millennium.SIC_StarkUnit
 import Imscribing.Millennium.SIC_D12_Embedding

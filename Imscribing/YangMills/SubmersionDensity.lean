@@ -9,6 +9,7 @@
   Built from Mathlib's Jacobian change-of-variables formula and the
   Radon--Nikodym theorem.  Standard axioms only.
 -/
+module
 import Mathlib
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.MeasureTheory.Covering.Differentiation

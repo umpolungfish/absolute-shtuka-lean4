@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Explicit class field theory and Stark conjectures in Lean"
+  description: >-
+    Lean 4 formalization of the general rank-one abelian Stark conjecture, the
+    Rubin-Stark conjecture of arbitrary rank, and constructive explicit class
+    field theory for number fields. The development pins interfaces for
+    S-incomplete Artin L-functions, their derivatives at zero, (S,T)-units and
+    exterior regulators, ray moduli, and residue-field Frobenius reciprocity,
+    and proves the constructive explicit-CFT closure for every number field.
+  authors:
+    - name: "C. Landon Mills"
+      orcid: "0000-0003-0003-0552"
+  responsible_maintainers:
+    - name: "C. Landon Mills"
+      orcid: "0000-0003-0003-0552"
+  license: "Apache-2.0"
+
+sources:
+  - title: "L-functions at s = 1. II. Artin L-functions with rational characters"
+    authors:
+      - "Harold M. Stark"
+    id: "Advances in Mathematics 17 (1975), 41-63"
+    type: "paper"
+    relationship: "adapts"
+    note: >-
+      The abelian rank-one Stark and Rubin-Stark interfaces adapt the
+      conjectural L-value and unit-regulator framework of this paper.
+  - title: "Mathematische Probleme"
+    authors:
+      - "David Hilbert"
+    id: "Göttinger Nachrichten (1900), 253-297"
+    type: "paper"
+    relationship: "background"
+    note: "Problem 12, explicit class field theory for arbitrary number fields."
+
+classification:
+  arxiv: ["math.NT", "math.AG"]
+  msc2020: ["11R37", "11R42"]
+
+status:
+  scope: >-
+    A Mathlib-only Challenge states the explicit-CFT contract for an arbitrary
+    number field. The proved Solution closes that contract from the substantive
+    development. Dependencies outside Mathlib are used only by the Solution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Palomar.Hilbert12.hilbert_twelfth_explicit_cft"
+      file: "Judge/PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "judge_hilbert12_palomar.json"
+
+automation:
+  methods:
+    - method: "manual"
+      notes: "Lean statements and proofs written and checked by the author."
+    - method: "agent"
+      framework: "OpenCode"
+      tool_setup: "Lean 4 kernel, lake build, lake comparator"
+      notes: "Toolchain port, module-system port, and comparator wiring."
+  notes: >-
+    All Lean declarations were checked by the Lean 4.37.0 kernel. The compared
+    theorem was checked by Comparator against the Mathlib-only Challenge.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - name: "C. Landon Mills"
+  notes: >-
+    Kernel acceptance, axiom inspection, and Comparator acceptance were run
+    locally before submission. Palomar review is requested on this snapshot.
+
+fidelity:
+  divergences: >-
+    The Challenge states the project's `Hilbert12thExplicitCFT` contract: a ray-modulus
+    indexed generator package whose generated intermediate fields are abelian and
+    Galois and whose index action matches genuine residue-field Frobenius, together
+    with exhaustion of abelian extensions by generated fields. It is a constructive
+    formulation developed in this repository, not the classical Hilbert-12 statement
+    in its historical phrasing. The formal claim is the proved contract; its relation
+    to the standard conjecture is left to mathematical comparison.
+
+alignment:
+  namespace: "Palomar.Hilbert12"
+  statements:
+    - source: "Hilbert's Twelfth Problem, constructive explicit-CFT contract"
+      lean: "Palomar.Hilbert12.hilbert_twelfth_explicit_cft"
+      module: "Judge/PalomarSolution.lean"
+      status: "proved"
+      note: "Compared against the Mathlib-only statement in Judge/PalomarChallenge.lean."
+
+acknowledgements: "Mathlib and the Lean 4 community."

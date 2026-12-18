@@ -1,3 +1,4 @@
+module
 import Mathlib.AlgebraicGeometry.Spec
 import Mathlib.AlgebraicGeometry.Scheme
 import Mathlib.RingTheory.Spectrum.Prime.Topology

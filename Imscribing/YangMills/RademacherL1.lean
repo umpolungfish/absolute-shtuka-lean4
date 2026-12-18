@@ -5,6 +5,7 @@
   the integral of q times a nonempty product of high-frequency Rademacher
   functions tends to 0.  Built from first principles (standard axioms only).
 -/
+module
 import Mathlib
 import Mathlib.Probability.CDF
 import Mathlib.MeasureTheory.Integral.Pi

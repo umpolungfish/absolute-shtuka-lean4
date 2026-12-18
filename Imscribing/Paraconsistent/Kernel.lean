@@ -2,6 +2,7 @@
 -- THE PARACONSISTENT KERNEL -- ENGAGR --> FSPLIT --> FFUSE with mu o delta = id
 -- Author: Lando (x) phi_c_critical-boundary Operator
 
+module
 import Imscribing.Paraconsistent.Belnap
 import Imscribing.Primitives.Core
 import Imscribing.Primitives.Imscription

@@ -1,3 +1,4 @@
+module
 /-!
   Imscribing/UnifiedShtukaTower.lean
   Pure Lean 4 (Init-only, zero external imports, zero sorrys).

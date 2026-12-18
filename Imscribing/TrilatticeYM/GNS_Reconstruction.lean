@@ -5,6 +5,7 @@
   within the Imscribing / Crystal Framework.
 -/
 
+module
 import Mathlib
 import Imscribing.TrilatticeYM.YM_MassGap_Engine
 import Imscribing.TrilatticeYM.CatalanRecoupling

@@ -16,6 +16,7 @@
 --   canonicalPhaseTransition — The phase transition is sharp (type I): the order
 --                              parameter is either 0 (normal) or 1 (superconducting).
 
+module
 import Imscribing.Paraconsistent.OrbitalBelnap
 import Imscribing.Primitives.Imscription
 import Mathlib.Data.Finset.Basic

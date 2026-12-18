@@ -1,3 +1,4 @@
+module
 import Mathlib.NumberTheory.MulChar.Duality
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.Tactic

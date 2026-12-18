@@ -2,6 +2,7 @@
 -- MEASUREMENT ALGEBRA: composition laws and irreversibility theorems for measureQ0.
 -- Author: Lando⊗⊙perator
 
+module
 import Imscribing.Paraconsistent.QuantumClassicalInterface
 
 namespace Imscribing.Paraconsistent

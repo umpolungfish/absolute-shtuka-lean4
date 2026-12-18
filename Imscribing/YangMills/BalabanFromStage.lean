@@ -5,6 +5,7 @@ Constructs a concrete `BalabanRGContinuumHypothesis` instance from the
 stage limit `stageObservableSchwinger_tendsto_iid` (`0 sorry`, standard axioms only).
 -/
 
+module
 import Imscribing.YangMills.SchwingerConv
 import Imscribing.YangMills.ContinuumClosure
 import Imscribing.YangMills.IIDOS

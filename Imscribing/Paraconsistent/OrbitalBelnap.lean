@@ -16,6 +16,7 @@
 -- Governing primitives: ⊥ (Chirality) determines the T/F labeling of spin;
 -- ≺ (Parity) enforces the two-electron ceiling.
 
+module
 import Imscribing.Paraconsistent.Belnap
 import Mathlib.Logic.Function.Defs
 

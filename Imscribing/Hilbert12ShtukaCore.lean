@@ -1,3 +1,4 @@
+module
 /-!
   Hilbert12ShtukaCore.lean
   Pure Lean 4 (Init-only, zero imports, zero sorrys).

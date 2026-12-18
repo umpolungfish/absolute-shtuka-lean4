@@ -9,6 +9,7 @@
 -- the Belnap meet of B with any value x is x itself — equal "projection"
 -- onto every displacement direction, i.e., maximal and symmetric information.
 
+module
 import Imscribing.Paraconsistent.QuantumClassicalInterface
 import Imscribing.Paraconsistent.QCI_Sequences
 import Mathlib.Data.Fintype.Basic

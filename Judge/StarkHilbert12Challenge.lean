@@ -1,3 +1,4 @@
+module
 import Imscribing.Millennium.GeneralStarkHilbert12Contract
 
 namespace Judge.Challenge

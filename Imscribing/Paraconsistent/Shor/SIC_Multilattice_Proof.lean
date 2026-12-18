@@ -22,6 +22,7 @@
 --
 -- ZERO axioms. ZERO sorries. All theorems by rfl/cases/dec_trivial.
 
+module
 import Mathlib.Tactic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Finset.Basic

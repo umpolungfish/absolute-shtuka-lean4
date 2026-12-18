@@ -3,6 +3,7 @@
 -- Frobenius address: 𝓕₃³ × 𝓕₄⁵ × 𝓕₅⁴ numbering.
 -- 𝓕₃ = 27 (F,G,S), 𝓕₄=1024 (D,R,∈,H,⊡), 𝓕₅=625 (T,P,≺,K)
 
+module
 import Imscribing.Primitives.Core
 import Imscribing.Primitives.Imscription
 import Mathlib.Tactic.Set

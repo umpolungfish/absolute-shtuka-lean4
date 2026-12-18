@@ -22,6 +22,7 @@ and `2047/2` — before it was written down once.
 Reference: generalized_stark_unit_formula.md (ig-docs).
 -/
 
+module
 import Mathlib
 
 namespace SIC.StarkUnit

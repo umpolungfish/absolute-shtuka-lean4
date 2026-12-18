@@ -2,6 +2,7 @@
 -- Imscription Grammar: distance, meet, join, tensor.
 -- Lattice structure, weighted Euclidean distance, probes.
 
+module
 import Imscribing.Primitives.Core
 import Imscribing.Primitives.Imscription
 import Imscribing.Primitives.Crystal

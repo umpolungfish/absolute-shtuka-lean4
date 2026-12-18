@@ -6,6 +6,7 @@ Instantiates the conditional strict Clay theorems (`0 sorry`) using
 `YangMills.iidOSPoincareContinuation` (from `IIDPoincareContinuation.lean`).
 -/
 
+module
 import Imscribing.YangMills.ContinuumClosure
 import Imscribing.YangMills.IIDOS
 import Imscribing.YangMills.SchwingerConv

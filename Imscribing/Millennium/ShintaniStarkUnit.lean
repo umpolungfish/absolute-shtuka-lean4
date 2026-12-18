@@ -13,6 +13,7 @@
   generating a nonzero ideal `I` as `ℤ`-module, with the multiplicity
   and independence clauses stated in `𝓞 F` arithmetic.
 -/
+module
 import Mathlib
 import Imscribing.Millennium.ShintaniBase
 import Imscribing.Millennium.ShintaniBarnesLayer3

@@ -6,6 +6,7 @@
   The limit theorem is proved from two explicit analytic hypotheses:
   exact single-site moments and asymptotic decorrelation across sites.
 -/
+module
 import Mathlib
 import Imscribing.YangMills.IIDSchwinger
 import Imscribing.YangMills.CubicHaar4D

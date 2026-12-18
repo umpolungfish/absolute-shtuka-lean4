@@ -3,6 +3,7 @@
 -- Theorems are Mathlib-provable. The grammar-physics
 -- correspondence is the explicit sorry boundary — an axiom that IS the prediction.
 
+module
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Imscribing.Primitives.Imscription

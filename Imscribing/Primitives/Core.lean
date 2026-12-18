@@ -6,6 +6,7 @@
 --   𝓕₄ (4 values): D, R, ∈, H, ⊡
 --   𝓕₅ (5 values): T, P, ≺, K
 
+module
 import Mathlib.Order.Lattice
 import Mathlib.Order.BoundedOrder.Basic
 

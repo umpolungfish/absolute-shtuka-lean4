@@ -17,6 +17,7 @@
 -- DEPENDS ON: GrammarUniversalDualFrameSICPOVM, ZaunerEmbeddingEquivalence,
 --             Primitives.Core, Primitives.Imscription
 
+module
 import Imscribing.Primitives.Core
 import Imscribing.Primitives.Imscription
 import Imscribing.Frobenius

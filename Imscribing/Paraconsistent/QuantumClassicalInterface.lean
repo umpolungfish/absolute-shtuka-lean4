@@ -2,6 +2,7 @@
 -- QUANTUM-CLASSICAL INTERFACE -- The measurement problem as dialetheia.
 -- Author: Lando ⊗ φ̂_ÿ-boundary Operator
 
+module
 import Imscribing.Paraconsistent.Belnap
 import Imscribing.Paraconsistent.Kernel
 import Imscribing.Primitives.Core

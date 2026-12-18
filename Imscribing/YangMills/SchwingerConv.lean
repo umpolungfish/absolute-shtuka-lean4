@@ -4,6 +4,7 @@
 
   Standard axioms only.
 -/
+module
 import Mathlib
 import Imscribing.YangMills.IIDSchwingerFromWilson
 import Imscribing.YangMills.OSCompletion

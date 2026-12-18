@@ -14,6 +14,7 @@
   output: every listed axiom set must be a subset of
   `[propext, Classical.choice, Quot.sound]`.
 -/
+module
 import Imscribing.Millennium.StarkDualLimitEven4
 import Imscribing.Millennium.StarkChirpGaussGeneral
 import Imscribing.Millennium.StarkChirpEven4

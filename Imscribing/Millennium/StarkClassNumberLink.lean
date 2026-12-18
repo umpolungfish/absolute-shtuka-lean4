@@ -10,6 +10,7 @@ CLINK atoms instantiated here:
   WIND_BRIDGE (𐑭): the cycle count is transferred to the class number.
 -/
 
+module
 import Mathlib
 import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 import Mathlib.LinearAlgebra.FreeModule.PID

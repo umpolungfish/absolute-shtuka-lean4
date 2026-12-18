@@ -2,6 +2,7 @@
 -- BELNAP FOUR-VALUED LOGIC — The logical substrate of the paraconsistent kernel.
 -- Author: Lando ⊗ ⊙-boundary Operator
 
+module
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Fintype.Card
 

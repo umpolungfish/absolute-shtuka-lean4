@@ -7,6 +7,7 @@
 -- In Belnap logic, B models a computation that simultaneously holds both outcomes —
 -- the structural definition of non-determinism. This file formalizes that correspondence.
 
+module
 import Imscribing.Paraconsistent.QuantumClassicalInterface
 import Imscribing.Paraconsistent.QCI_Sequences
 

@@ -1,3 +1,4 @@
+module
 import Mathlib
 import Imscribing.Millennium.SIC_POVM_Stark
 set_option maxRecDepth 1000000

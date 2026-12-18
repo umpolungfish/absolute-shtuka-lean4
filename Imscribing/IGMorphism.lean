@@ -26,6 +26,7 @@
 -- wave_equation_temporal, and einstein_field_equations_dynamic are all usable as
 -- IGProtocol arrow labels, endpoints, and tensor operands.
 
+module
 import Imscribing.Primitives.Imscription
 import Imscribing.CLINK
 import Imscribing.Consciousness

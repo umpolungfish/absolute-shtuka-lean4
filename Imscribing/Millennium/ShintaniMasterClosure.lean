@@ -20,6 +20,7 @@
   dimension 11, with the Shintani Stark unit closing the
   `64 · log ε` Kronecker period: `exp(L'(0,χ)) = ε^64`.
 -/
+module
 import Mathlib
 import Imscribing.Millennium.ShintaniBase
 import Imscribing.Millennium.ShintaniBarnesLayer3

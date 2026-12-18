@@ -7,6 +7,7 @@
   state is a genuine eigenvector, and the gap is a statement about eigenvalues
   of that matrix on the orthogonal complement of the ground state.
 -/
+module
 import Mathlib
 import Imscribing.YangMills.MassGapInstances
 

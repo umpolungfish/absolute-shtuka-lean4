@@ -1,6 +1,7 @@
 -- Imscribing/Consciousness.lean
 -- Consciousness score implementation from Imscribing grammar (§VIII).
 
+module
 import Imscribing.Primitives.Core
 import Imscribing.Primitives.Imscription
 import Imscribing.Primitives.Catalog

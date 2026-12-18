@@ -10,6 +10,7 @@ Three deliverables:
   3. The unconditional claim as an explicit Prop with the RP-limit step as a
      named hypothesis — so the conditional structure is visible in the types.
 -/
+module
 import Mathlib
 import Imscribing.YangMills.UnifiedLattice
 

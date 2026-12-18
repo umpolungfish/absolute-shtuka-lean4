@@ -5,6 +5,7 @@
   built from Mathlib's product topology on matrices and the closed-unit-box
   compactness argument.  Standard axioms only.
 -/
+module
 import Mathlib
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 

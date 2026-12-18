@@ -25,6 +25,7 @@ reduces its entire content to a single ℂ fiducial and asserts nothing more.
 ZERO new axioms. ZERO sorries.
 -/
 
+module
 import Imscribing.Paraconsistent.Shor.BelnapRing2048
 import Imscribing.Millennium.SIC_POVM_Stark
 

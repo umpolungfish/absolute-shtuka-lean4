@@ -2,6 +2,7 @@
 Copyright (c) 2026 Yang-Mills Lean 4 Formalization Team. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+module
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule

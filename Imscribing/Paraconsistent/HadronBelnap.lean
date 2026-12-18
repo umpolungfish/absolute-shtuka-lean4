@@ -1,5 +1,6 @@
 -- Imscribing/Paraconsistent/HadronBelnap.lean
 -- HADRON BELNAP — Meson and Baryon as tensor products of QuarkState
+module
 import Imscribing.Paraconsistent.QuarkBelnap
 import Imscribing.Paraconsistent.OrbitalBelnap
 import Imscribing.Paraconsistent.Belnap

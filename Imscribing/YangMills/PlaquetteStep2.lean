@@ -2,6 +2,7 @@
   Step 2 of the unconditional-closure blueprint: pushforward of Haar under the
   plaquette defect f_0 is absolutely continuous w.r.t. Lebesgue measure.
 -/
+module
 import Mathlib
 import Imscribing.YangMills.PlaquetteDensity
 import Imscribing.YangMills.SubmersionDensity

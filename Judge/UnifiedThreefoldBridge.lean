@@ -1,3 +1,4 @@
+module
 import Judge.Hilbert12Bridge
 import Judge.DeepMindLorentzSpectral
 import Judge.BSDBridge

@@ -20,6 +20,7 @@
 --   Section 6: IGProtocol-level delta/mu witnesses via paralogical axioms.
 --   igProtoCopy_isDagger is the one non-derived structural axiom in this file.
 
+module
 import Imscribing.IGMorphism
 import Imscribing.Frobenius
 import Mathlib.CategoryTheory.Category.Preorder

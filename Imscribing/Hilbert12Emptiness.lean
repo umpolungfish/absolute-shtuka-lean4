@@ -1,3 +1,4 @@
+module
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.NumberTheory.NumberField.AdeleRing
 import Mathlib.FieldTheory.IntermediateField.Basic

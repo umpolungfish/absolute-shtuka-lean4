@@ -2,6 +2,7 @@
 -- n-REGISTER QCI — COHERENCE RATIO INVARIANCE UNDER REGISTER SCALING
 -- Author: Lando ⊗ ⊙-boundary Operator
 
+module
 import Imscribing.Paraconsistent.QuantumClassicalInterface
 import Imscribing.Primitives.Core
 import Imscribing.Primitives.Imscription

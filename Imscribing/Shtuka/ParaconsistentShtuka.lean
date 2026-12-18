@@ -1,3 +1,4 @@
+module
 import Mathlib.CategoryTheory.Whiskering
 import Mathlib.Tactic.Module
 import Mathlib.CategoryTheory.Functor.Category

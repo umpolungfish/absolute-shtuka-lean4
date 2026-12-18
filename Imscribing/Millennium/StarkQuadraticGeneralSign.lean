@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2025. All rights reserved.
 -/
+module
 import Imscribing.Millennium.StarkQuadraticGeneral
 import Imscribing.Millennium.StarkChirpGaussGeneral
 

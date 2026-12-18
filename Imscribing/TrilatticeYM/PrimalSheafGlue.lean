@@ -8,6 +8,7 @@
   global section whose fold is again B, and the core law mu delta = id makes
   that overlap lift lossless and fixed by re-entry.
 -/
+module
 import Mathlib
 import Imscribing.TrilatticeYM.Trilattice
 

@@ -15,6 +15,7 @@ ZERO sorries. The Zauner bridge (continuous Hilbert-space embedding)
 is precisely characterized as the open representation problem.
 -/
 
+module
 import Mathlib.Tactic
 import Imscribing.Paraconsistent.Belnap
 import Imscribing.Paraconsistent.Shor.BelnapNFiducial

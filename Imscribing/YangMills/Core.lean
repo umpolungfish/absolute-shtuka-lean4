@@ -1,3 +1,4 @@
+module
 import Mathlib
 
 set_option maxHeartbeats 8000000

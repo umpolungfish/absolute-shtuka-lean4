@@ -7,6 +7,7 @@
 --   - The two re-entry constructions disagree on atomicity; zero is the universal fixed point.
 --   - Cantor's theorem: no set is equal to its own powerset.
 
+module
 import Mathlib.Logic.Function.Basic
 import Mathlib.Data.Nat.Digits.Defs
 import Mathlib.Data.Nat.Factors

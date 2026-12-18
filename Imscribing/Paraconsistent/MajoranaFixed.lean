@@ -11,6 +11,7 @@
 -- This file proves they are instances of the same Frobenius fixed-point structure
 -- at O_inf. The key insight: μ∘δ = id on B is the common form of all three.
 
+module
 import Imscribing.Paraconsistent.SuperconductingPhase
 import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge
 import Imscribing.Paraconsistent.QCI_RH_Bridge

@@ -1,3 +1,5 @@
+module
+public import Mathlib
 import Mathlib.Algebra.AlgebraicCard
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
@@ -5,7 +7,7 @@ import Mathlib.FieldTheory.PrimitiveElement
 import Mathlib.RingTheory.Frobenius
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Localization.FractionRing
-import Imscribing.Millennium.GeneralStarkHilbert12Contract
+public import Imscribing.Millennium.GeneralStarkHilbert12Contract
 
 /-!
 # Closure of `Hilbert12thExplicitCFT`
@@ -91,13 +93,16 @@ private lemma natFinitePart_injective (K : Type u) [Field K] [NumberField K] :
     have hq : (c : K) = algebraMap ℚ K (((y + 1 : ℕ) : ℚ) / ((x + 1 : ℕ) : ℚ)) := by
       rw [map_div₀, map_natCast, map_natCast, eq_div_iff hx0, hcK, mul_comm]
     have hq_int : IsIntegral ℤ (((y + 1 : ℕ) : ℚ) / ((x + 1 : ℕ) : ℚ)) := by
-      rw [← isIntegral_algebraMap_iff (algebraMap ℚ K).injective, ← hq]
+      rw [← (isIntegral_algebraMap_iff (R := ℤ) (A := ℚ) (B := K)), ← hq]
       exact NumberField.RingOfIntegers.isIntegral_coe c
     let qO : 𝓞 ℚ := ⟨((y + 1 : ℕ) : ℚ) / ((x + 1 : ℕ) : ℚ), hq_int⟩
     let z : ℤ := Rat.ringOfIntegersEquiv qO
     have hqO : (z : 𝓞 ℚ) = qO := Rat.ringOfIntegersEquiv.injective (by simp [z])
     have hzQ : (z : ℚ) = ((y + 1 : ℕ) : ℚ) / ((x + 1 : ℕ) : ℚ) := by
-      simpa [qO] using congrArg Subtype.val hqO
+      calc
+        (z : ℚ) = algebraMap (𝓞 ℚ) ℚ qO := by
+          simpa [z] using (Rat.ringOfIntegersEquiv_apply_coe qO)
+        _ = ((y + 1 : ℕ) : ℚ) / ((x + 1 : ℕ) : ℚ) := by rfl
     have hmulQ : ((y + 1 : ℕ) : ℚ) = ((x + 1 : ℕ) : ℚ) * (z : ℚ) := by
       rw [hzQ, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero x))]
     have hmulZ : ((y + 1 : ℕ) : ℤ) = ((x + 1 : ℕ) : ℤ) * z := by
@@ -127,12 +132,14 @@ private lemma exists_abelian_frobenius {K : Type u} {H : Type*} [Field K] [Field
       rw [hk]
       exact NumberField.RingOfIntegers.isIntegral_coe x
     have hintK : IsIntegral ℤ k :=
-      (isIntegral_algebraMap_iff (algebraMap K H).injective).mp hintH
-    refine ⟨⟨k, hintK⟩, ?_⟩
+      (isIntegral_algebraMap_iff (R := ℤ) (A := K) (B := H)).mp hintH
+    let kO : 𝓞 K := ⟨k, hintK⟩
+    refine ⟨kO, ?_⟩
     apply NumberField.RingOfIntegers.coe_injective
-    change algebraMap (𝓞 H) H (algebraMap (𝓞 K) (𝓞 H) ⟨k, hintK⟩) = algebraMap (𝓞 H) H x
-    rw [← IsScalarTower.algebraMap_apply (𝓞 K) (𝓞 H) H,
-      IsScalarTower.algebraMap_apply (𝓞 K) K H]
+    change algebraMap (𝓞 H) H (algebraMap (𝓞 K) (𝓞 H) kO) = algebraMap (𝓞 H) H x
+    rw [← IsScalarTower.algebraMap_apply (𝓞 K) (𝓞 H) H kO]
+    rw [IsScalarTower.algebraMap_apply (𝓞 K) K H kO]
+    change algebraMap K H k = (x : H)
     exact hk
   haveI : SMulCommClass (𝓞 H ≃ₐ[𝓞 K] 𝓞 H) (𝓞 K) (𝓞 H) := ⟨fun τ a b => by
     change τ (a • b) = a • τ b
@@ -159,18 +166,26 @@ private lemma exists_abelian_frobenius {K : Type u} {H : Type*} [Field K] [Field
       rw [Ideal.mem_span_singleton] at hmem
       rcases hmem with ⟨u, hu⟩
       have h2 : (2 : H) * (u : H) = 1 := by
-        simpa using congrArg (algebraMap (𝓞 H) H) hu.symm
+        have h' := congrArg (algebraMap (𝓞 H) H) hu.symm
+        simp only [map_mul, map_one] at h'
+        rw [← NumberField.RingOfIntegers.coe_eq_algebraMap (K := H) (x := (2 : 𝓞 H))] at h'
+        rw [← NumberField.RingOfIntegers.coe_eq_algebraMap (K := H) (x := u)] at h'
+        change (2 : H) * (u : H) = 1 at h'
+        exact h'
       have huH : (u : H) = (algebraMap ℚ H) (1 / 2 : ℚ) := by
         rw [map_div₀, map_one, map_ofNat, eq_div_iff (by norm_num : (2 : H) ≠ 0), mul_comm]
         exact h2
       have hint : IsIntegral ℤ (1 / 2 : ℚ) := by
-        rw [← isIntegral_algebraMap_iff (algebraMap ℚ H).injective, ← huH]
+        rw [← (isIntegral_algebraMap_iff (R := ℤ) (A := ℚ) (B := H)), ← huH]
         exact NumberField.RingOfIntegers.isIntegral_coe u
       let z : ℤ := Rat.ringOfIntegersEquiv ⟨1 / 2, hint⟩
       have hqO : (z : 𝓞 ℚ) = ⟨1 / 2, hint⟩ :=
         Rat.ringOfIntegersEquiv.injective (by simp [z])
       have hzQ : (z : ℚ) = 1 / 2 := by
-        simpa using congrArg Subtype.val hqO
+        calc
+          (z : ℚ) = algebraMap (𝓞 ℚ) ℚ (⟨1 / 2, hint⟩ : 𝓞 ℚ) := by
+            simpa [z] using (Rat.ringOfIntegersEquiv_apply_coe (⟨1 / 2, hint⟩ : 𝓞 ℚ))
+          _ = 1 / 2 := by rfl
       have hz2 : (2 : ℤ) * z = 1 := by
         exact_mod_cast (by rw [hzQ]; ring : (2 : ℚ) * (z : ℚ) = 1)
       omega
@@ -262,7 +277,7 @@ private lemma isFrobeniusAt_of_algEquiv {K : Type u} [Field K] [NumberField K]
 end Helpers
 
 /-- Unconditional Lean closure of `Hilbert12thExplicitCFT K` for every number field `K`. -/
-theorem hilbert12th_explicit_cft_closed (K : Type u) [Field K] [NumberField K] [Algebra K ℂ] :
+public theorem hilbert12th_explicit_cft_closed (K : Type u) [Field K] [NumberField K] [Algebra K ℂ] :
     Hilbert12thExplicitCFT K := by
   let AbExt :=
     {E : IntermediateField K ℂ //
@@ -366,7 +381,7 @@ theorem hilbert12th_explicit_cft_closed (K : Type u) [Field K] [NumberField K] [
         right_inv := fun _ => by ext; rfl
         map_mul' := fun _ _ => by ext; rfl
         map_add' := fun _ _ => by ext; rfl
-        commutes' := fun _ => by ext; rfl }
+        map_smul' := fun r x => by ext; simp [Algebra.smul_def] }
     haveI : FiniteDimensional K E := hE.1
     haveI : FiniteDimensional ℚ E := FiniteDimensional.trans ℚ K E
     haveI : CharZero E :=
@@ -411,7 +426,7 @@ theorem hilbert12th_explicit_cft_closed (K : Type u) [Field K] [NumberField K] [
           (Classical.choose_spec (AlgHom.mem_fieldRange.mp y.2))
         map_mul' := fun x y => by ext; simp
         map_add' := fun x y => by ext; simp
-        commutes' := fun k => by ext; simp }
+        map_smul' := fun k x => by ext; simp [Algebra.smul_def] }
     have hFDE : FiniteDimensional K E := LinearEquiv.finiteDimensional eLE.toLinearEquiv
     have hGalE : IsGalois K E := IsGalois.of_algEquiv eLE
     have hAbE : ∀ g h : E ≃ₐ[K] E, g.trans h = h.trans g := by

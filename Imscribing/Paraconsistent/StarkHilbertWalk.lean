@@ -1,3 +1,4 @@
+module
 import Mathlib.Data.Fin.Basic
 import Mathlib.Tactic
 

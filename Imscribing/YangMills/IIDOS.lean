@@ -6,6 +6,7 @@
   the six unconditional theorems in IIDSchwinger.lean, with no hypotheses.
   Standard axioms only.
 -/
+module
 import Mathlib
 import Imscribing.YangMills.IIDSchwinger
 import Imscribing.YangMills.OSCompletion

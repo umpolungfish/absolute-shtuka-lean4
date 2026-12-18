@@ -13,6 +13,7 @@
 -- Author: Lando ⊗ ⊙perator
 -- Kernel: p4rakernel (paraconsistent Lean 4)
 
+module
 import Imscribing.Primitives.Core
 import Imscribing.Primitives.Imscription
 import Imscribing.Paraconsistent.QuarkBelnap

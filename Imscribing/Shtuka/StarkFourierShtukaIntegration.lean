@@ -1,3 +1,4 @@
+module
 import Imscribing.Shtuka.AbsoluteShtukaStarkIntegration
 import Imscribing.Shtuka.StarkFourierStabilizer
 import Mathlib.Data.ZMod.Basic

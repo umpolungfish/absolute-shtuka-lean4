@@ -4,6 +4,7 @@
   for 4D SU(2) Yang-Mills via Re-entrant Frobenius-Crystal Transfer.
 -/
 
+module
 import Mathlib
 
 noncomputable section

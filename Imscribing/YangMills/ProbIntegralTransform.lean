@@ -5,6 +5,7 @@
   pushed forward by its cdf to Lebesgue measure on [0,1).  Built from Mathlib's
   Stieltjes/CDF machinery.  Standard axioms only.
 -/
+module
 import Mathlib
 import Mathlib.Probability.CDF
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic

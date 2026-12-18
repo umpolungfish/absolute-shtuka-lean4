@@ -22,6 +22,7 @@ Expected tier: O₁
 FSPLIT/FFUSE pairs: [(4, 11)]
 -/
 
+module
 import Mathlib
 import Imscribing.IGMorphism
 import Imscribing.IGFunctor

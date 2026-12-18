@@ -7,6 +7,7 @@ F = Q(sqrt 4190205). The reduced forms of positive discriminant D are enumerated
 by bounded integer arithmetic; the Gauss reduction map partitions them into
 cycles, and the number of cycles is the class number.
 -/
+module
 import Mathlib
 
 noncomputable section

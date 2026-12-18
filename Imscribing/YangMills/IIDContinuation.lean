@@ -4,6 +4,7 @@
   Discharges the Euclidean-side fields of the OS-to-Wightman continuation
   hypothesis for the unconditional iid theory.
 -/
+module
 import Mathlib
 import Imscribing.YangMills.IIDOS
 import Imscribing.YangMills.IIDWilsonLimit

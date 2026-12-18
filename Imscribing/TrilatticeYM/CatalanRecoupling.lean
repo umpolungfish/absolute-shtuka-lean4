@@ -4,6 +4,7 @@
   Lossless Intertwiner Inversion, and Kogut-Susskind Casimir Spectrum.
 -/
 
+module
 import Mathlib
 import Imscribing.TrilatticeYM.YM_MassGap_Engine
 

@@ -29,6 +29,7 @@
 --   whether B⊗n satisfies the full Weyl-Heisenberg equiangularity
 --   for n > 1 (multilattice SIC-POVM in the non-product sense).
 
+module
 import Mathlib.Tactic
 import Imscribing.Paraconsistent.Belnap
 import Imscribing.Paraconsistent.QuantumClassicalInterface

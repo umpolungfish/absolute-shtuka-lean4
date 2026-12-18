@@ -1,19 +1,23 @@
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.NumberField.Units.Basic
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
-import Mathlib.NumberTheory.NumberField.Ideal.Basic
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
-import Mathlib.LinearAlgebra.ExteriorAlgebra.OfAlternating
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Meromorphic.Basic
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.FieldTheory.AbelRuffini
-import Mathlib.FieldTheory.Galois.Basic
+module
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+public import Mathlib.NumberTheory.NumberField.Units.Basic
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
+public import Mathlib.NumberTheory.NumberField.Ideal.Basic
+public import Mathlib.NumberTheory.RamificationInertia.Inertia
+public import Mathlib.NumberTheory.RamificationInertia.Ramification
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.OfAlternating
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.Meromorphic.Basic
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.FieldTheory.AbelRuffini
+public import Mathlib.FieldTheory.Galois.Basic
 
 /-!
 # General Stark Conjectures & Hilbert's 12th Problem: Hardened Contracts
@@ -28,6 +32,8 @@ Formal contracts over arbitrary number fields `K`:
    `H = K(evalGen m)` of `K^ab` + genuine residue-field Frobenius reciprocity at every prime
    `p ∤ m.finitePart`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -117,7 +123,7 @@ def IsUnramifiedAt (K : Type u) (L : Type v) [Field K] [Field L] [Algebra K L]
     [NumberField K] [NumberField L] (p : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) : Prop :=
   ∀ P : IsDedekindDomain.HeightOneSpectrum (𝓞 L),
     Ideal.comap (algebraMap (𝓞 K) (𝓞 L)) P.asIdeal = p.asIdeal →
-    Ideal.ramificationIdx (algebraMap (𝓞 K) (𝓞 L)) p.asIdeal P.asIdeal = 1
+    P.asIdeal.ramificationIdx (𝓞 K) = 1
 
 /-- Complete splitting of a place `v` of `K` in `L` (`e = 1, f = 1` at finite primes;
     unramifiedness at infinite places). -/
@@ -126,8 +132,8 @@ def PlaceSplitsCompletely (K L : Type u) [Field K] [Field L] [Algebra K L]
   | .finite p =>
     ∀ P : IsDedekindDomain.HeightOneSpectrum (𝓞 L),
       Ideal.comap (algebraMap (𝓞 K) (𝓞 L)) P.asIdeal = p.asIdeal →
-      Ideal.ramificationIdx (algebraMap (𝓞 K) (𝓞 L)) p.asIdeal P.asIdeal = 1 ∧
-        Ideal.inertiaDeg p.asIdeal P.asIdeal = 1
+      P.asIdeal.ramificationIdx (𝓞 K) = 1 ∧
+        P.asIdeal.inertiaDeg (𝓞 K) = 1
   | .infinite v =>
     ∀ w : NumberField.InfinitePlace L,
       w.comap (algebraMap K L) = v → w.IsUnramified K
@@ -297,7 +303,7 @@ noncomputable def rubinLogMap {K L : Type u} [Field K] [Field L] [Algebra K L]
       simp [toMul_add, map_mul]
     rw [hmul, placeAbs_mul]
     rw [Real.log_mul (placeAbs_pos _ _).ne' (placeAbs_pos _ _).ne']
-    simp only [Units.coe_map, MonoidHom.coe_coe]
+    simp only [Units.coe_map, MonoidHom.coe_ofClass]
     push_cast
     ring
 
@@ -508,3 +514,5 @@ def Hilbert12thExplicitCFT_Hardened
         ∀ y : L, ι y ∈ IntermediateField.adjoin K (Set.range (pkg.evalGen m)))
 
 end Imscribing.Millennium.GeneralStark
+
+end

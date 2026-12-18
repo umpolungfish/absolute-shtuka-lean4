@@ -6,6 +6,7 @@
   makes SO(4) and translation invariance, reflection positivity, exponential
   clustering and non-Gaussianity direct computations.
 -/
+module
 import Mathlib
 import Imscribing.YangMills.Core
 

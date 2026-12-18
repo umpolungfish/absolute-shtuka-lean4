@@ -1,3 +1,4 @@
+module
 namespace Hilbert12MixedBridge
 
 /-! 1. Shtuka Mixed-Signature Inertia Disjointness (`I_∞₁ ∩ I_∞₂ = {1}`) -/

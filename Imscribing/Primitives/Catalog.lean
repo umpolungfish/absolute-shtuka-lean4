@@ -3,6 +3,7 @@
 -- Each const is a Imscription with imscriptionTier comment.
 -- 20+ examples as required.
 
+module
 import Imscribing.Primitives.Core
 import Imscribing.Primitives.Imscription
 import Imscribing.Primitives.Crystal

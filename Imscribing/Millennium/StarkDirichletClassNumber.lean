@@ -23,6 +23,7 @@
   `StarkClassNumberField.StarkAnalyticInputs` and the `h` input of
   `knr_from_class_number_formula`.
 -/
+module
 import Mathlib
 import Imscribing.Millennium.StarkQuadraticGeneral
 import Imscribing.Millennium.StarkQuadraticGeneralSign

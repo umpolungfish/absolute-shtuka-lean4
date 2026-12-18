@@ -3,6 +3,7 @@
 -- Proves P-70 (Higgs = axion = inflaton) by rfl.
 -- All primitive names are canonical (v0.5.69).
 
+module
 import Imscribing.Primitives.Core
 
 namespace Imscribing.Primitives

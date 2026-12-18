@@ -7,6 +7,7 @@
   factors the integral, and the 1D annihilation kills any factor carrying r_K.
   Standard axioms only.
 -/
+module
 import Mathlib
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.MeasureTheory.Integral.Pi

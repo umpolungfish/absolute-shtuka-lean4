@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Judge.PalomarChallenge",
+  "solution_module": "Judge.PalomarSolution",
+  "theorem_names": [
+    "Palomar.Hilbert12.hilbert_twelfth_explicit_cft"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -2,6 +2,7 @@
   Step 3 of the unconditional-closure blueprint: joint density of plaquette
   defects under product Haar measure.  Lattice scaffolding.
 -/
+module
 import Mathlib
 import Imscribing.YangMills.PlaquetteStep2
 

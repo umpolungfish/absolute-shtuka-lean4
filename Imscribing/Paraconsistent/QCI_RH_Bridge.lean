@@ -17,6 +17,7 @@
 -- This is a structural bridge, not a proof of RH. It unifies the three Millennium
 -- thresholds (RH, PvsNP, SIC-POVM) under the Belnap frame: each is gated on B-propagation.
 
+module
 import Imscribing.Paraconsistent.QuantumClassicalInterface
 import Imscribing.Paraconsistent.QCI_Sequences
 import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge

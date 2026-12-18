@@ -1,3 +1,4 @@
+module
 import Mathlib
 import Imscribing.Millennium.StarkClassNumberField
 import Imscribing.Millennium.SIC_D2048_StarkCharacter

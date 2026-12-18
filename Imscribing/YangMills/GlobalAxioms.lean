@@ -4,6 +4,7 @@ GlobalAxioms.lean — headline mass-gap theorems and unconditional discharge of
 `(C : YangMills.OSPoincareContinuationHypothesis B.os)`.
 Axiom audit: only [propext, Classical.choice, Quot.sound] — no new axioms.
 -/
+module
 import Mathlib
 import Imscribing.YangMills.ContinuumClosure
 import Imscribing.YangMills.MassGapInstances

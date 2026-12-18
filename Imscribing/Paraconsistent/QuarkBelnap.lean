@@ -18,6 +18,7 @@
 -- The full quark state is the product bilattice ColorState × SpinState
 -- where SpinState = OrbitalState (reused from OrbitalBelnap.lean).
 
+module
 import Imscribing.Paraconsistent.OrbitalBelnap
 import Imscribing.Paraconsistent.Belnap
 import Imscribing.Primitives.Imscription

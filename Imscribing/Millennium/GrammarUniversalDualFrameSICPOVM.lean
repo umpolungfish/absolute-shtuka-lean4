@@ -20,6 +20,7 @@
 -- DEPENDS ON: Primitives.Core, Primitives.Imscription, Imscribing.Frobenius,
 --   Imscribing.IGFunctor
 
+module
 import Imscribing.Primitives.Core
 import Imscribing.Primitives.Imscription
 import Imscribing.Frobenius
