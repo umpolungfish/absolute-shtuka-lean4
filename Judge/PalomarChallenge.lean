@@ -23,6 +23,10 @@ public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.FieldTheory.AbelRuffini
 public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+public import Mathlib.Algebra.CharZero.Defs
 
 @[expose] public section
 
@@ -74,7 +78,8 @@ def Hilbert12thExplicitCFT
         letI : FiniteDimensional K H := hFD
         letI : FiniteDimensional ℚ H := FiniteDimensional.trans ℚ K H
         letI : CharZero H :=
-          ⟨fun a b hab => Nat.cast_injective (R := ℂ) (congrArg Subtype.val hab)⟩
+          ⟨fun a b hab => Nat.cast_injective (R := ℂ)
+            ((map_natCast H.val a).symm.trans ((congrArg H.val hab).trans (map_natCast H.val b)))⟩
         letI : NumberField H := ⟨⟩
         ∃ (instGal_KH : IsGalois K H),
           (∀ g h : H ≃ₐ[K] H, g.trans h = h.trans g) ∧
@@ -84,7 +89,8 @@ def Hilbert12thExplicitCFT
               IsFrobeniusAt K H p frob_p ∧
               ∀ idx : pkg.Index m,
                 (frob_p ⟨pkg.evalGen m idx,
-                  IntermediateField.subset_adjoin K _ ⟨idx, rfl⟩⟩ : ℂ) =
+                  @IntermediateField.subset_adjoin K _ ℂ _ _
+                    (Set.range (pkg.evalGen m)) (pkg.evalGen m idx) ⟨idx, rfl⟩⟩ : ℂ) =
                   pkg.evalGen m (pkg.frobIndex m p idx))) ∧
     (∀ (L : Type u) [Field L] [Algebra K L] [NumberField L]
       [IsGalois K L] (hcomm_KL : ∀ g h : Gal(L/K), g.trans h = h.trans g),
@@ -97,3 +103,5 @@ theorem hilbert_twelfth_explicit_cft (K : Type u) [Field K] [NumberField K] [Alg
   sorry
 
 end Palomar.Hilbert12
+
+end
