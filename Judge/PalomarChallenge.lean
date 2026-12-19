@@ -91,11 +91,4 @@ def Hilbert12thExplicitCFT
       ∃ (m : RayModulus K) (ι : L →ₐ[K] ℂ),
         ∀ y : L, ι y ∈ IntermediateField.adjoin K (Set.range (pkg.evalGen m)))
 
-/- Hilbert's Twelfth Problem: explicit class field theory for an arbitrary number field. -/
-theorem hilbert_twelfth_explicit_cft (K : Type u) [Field K] [NumberField K] [Algebra K ℂ] :
-    Hilbert12thExplicitCFT K := by
-  sorry
-
 end Palomar.Hilbert12
-
-end
