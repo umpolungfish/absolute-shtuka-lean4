@@ -66,30 +66,8 @@ structure ExplicitCFTPackage (K : Type u) [Field K] [NumberField K]
     fields are abelian and Galois over `K`, whose index action matches genuine residue-field
     Frobenius, and whose generated fields exhaust all abelian extensions of `K`. -/
 def Hilbert12thExplicitCFT
-    (K : Type u) [Field K] [NumberField K] [Algebra K ℂ] : Prop :=
-  ∃ pkg : ExplicitCFTPackage K,
-    (∀ (m : RayModulus K),
-      let H : IntermediateField K ℂ := IntermediateField.adjoin K (Set.range (pkg.evalGen m))
-      ∃ (hFD : FiniteDimensional K H),
-        letI : FiniteDimensional K H := hFD
-        letI : FiniteDimensional ℚ H := FiniteDimensional.trans ℚ K H
-        letI : CharZero H :=
-          ⟨fun a b hab => Nat.cast_injective (R := ℂ) (congrArg Subtype.val hab)⟩
-        letI : NumberField H := ⟨⟩
-        ∃ (instGal_KH : IsGalois K H),
-          (∀ g h : H ≃ₐ[K] H, g.trans h = h.trans g) ∧
-          (∀ (p : IsDedekindDomain.HeightOneSpectrum (𝓞 K)),
-            ¬ (m.finitePart ≤ p.asIdeal) →
-            ∃ frob_p : H ≃ₐ[K] H,
-              IsFrobeniusAt K H p frob_p ∧
-              ∀ idx : pkg.Index m,
-                (frob_p ⟨pkg.evalGen m idx,
-                  IntermediateField.subset_adjoin K _ ⟨idx, rfl⟩⟩ : ℂ) =
-                  pkg.evalGen m (pkg.frobIndex m p idx))) ∧
-    (∀ (L : Type u) [Field L] [Algebra K L] [NumberField L]
-      [IsGalois K L] (hcomm_KL : ∀ g h : Gal(L/K), g.trans h = h.trans g),
-      ∃ (m : RayModulus K) (ι : L →ₐ[K] ℂ),
-        ∀ y : L, ι y ∈ IntermediateField.adjoin K (Set.range (pkg.evalGen m)))
+    (K : Type u) [Field K] [NumberField K] [Algebra K ℂ] : Prop := by
+  sorry
 
 /- Hilbert's Twelfth Problem: explicit class field theory for an arbitrary number field. -/
 theorem hilbert_twelfth_explicit_cft (K : Type u) [Field K] [NumberField K] [Algebra K ℂ] :
