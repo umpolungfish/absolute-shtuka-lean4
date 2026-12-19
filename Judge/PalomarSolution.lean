@@ -23,7 +23,7 @@ public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.FieldTheory.AbelRuffini
 public import Mathlib.FieldTheory.Galois.Basic
-public import Judge.PalomarStatement
+public import Judge.PalomarCommon
 import Imscribing.Millennium.GeneralStarkHilbert12Contract
 import Imscribing.Millennium.Hilbert12Closure
 

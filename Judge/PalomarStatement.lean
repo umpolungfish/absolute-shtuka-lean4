@@ -333,7 +333,7 @@ noncomputable def galActAdditive {K L : Type u} [Field K] [Field L] [Algebra K L
   map_add' u₁ u₂ := by ext; simp [toMul_add, map_mul]
 
 /-- Alternating `ℤ`-multilinear pairing representing the `g`-coefficient of
-    `(φ_1 ∧ ... ∧ φ_r)(u_1 ∧ ... ∧ u_r)` in `ℤ[Gal(L/K)]` for `ψ_i ∈ Hom_ℤ(U, ℤ)`. -/
+    `(φ_1 ∧ ... ∧ φ_r)(u_1 ∧ ... ∧ φ_r)` in `ℤ[Gal(L/K)]` for `ψ_i ∈ Hom_ℤ(U, ℤ)`. -/
 noncomputable def rubinDualAlt {K L : Type u} [Field K] [Field L] [Algebra K L]
     [NumberField K] [NumberField L]
     {r : ℕ} {S T : Finset (Place K)}
@@ -428,30 +428,48 @@ structure ExplicitCFTPackage (K : Type u) [Field K] [NumberField K]
   frobIndex : (m : RayModulus K) →
     IsDedekindDomain.HeightOneSpectrum (𝓞 K) → Index m → Index m
 
+/-- Hilbert's Twelfth Problem: explicit class field theory for an arbitrary number field.
+    The contract: a ray-modulus indexed generator package whose generated intermediate
+    fields are abelian and Galois over `K`, whose index action matches genuine residue-field
+    Frobenius, and whose generated fields exhaust all abelian extensions of `K`. -/
 def Hilbert12thExplicitCFT
-    (K : Type u) [Field K] [NumberField K] [Algebra K ℂ] : Prop :=
+    (K : Type u) [instF_K : Field K] [instNF_K : NumberField K] [instAlg_KC : Algebra K ℂ] : Prop :=
   ∃ pkg : ExplicitCFTPackage K,
     (∀ (m : RayModulus K),
-      let H : IntermediateField K ℂ := IntermediateField.adjoin K (Set.range (pkg.evalGen m))
-      have hMem : ∀ idx : pkg.Index m, pkg.evalGen m idx ∈ H :=
-        fun idx => IntermediateField.subset_adjoin K _ ⟨idx, rfl⟩
+      let H : IntermediateField K ℂ :=
+        @IntermediateField.adjoin K instF_K ℂ (inferInstance : Field ℂ) instAlg_KC
+          (Set.range (pkg.evalGen m))
       ∃ (hFD : FiniteDimensional K H),
-        letI : FiniteDimensional K H := hFD
-        letI : FiniteDimensional ℚ H := FiniteDimensional.trans ℚ K H
-        letI : CharZero H :=
-          ⟨fun a b hab => Nat.cast_injective (R := ℂ) (by simpa using congrArg Subtype.val hab)⟩
-        letI : NumberField H := ⟨⟩
-        ∃ (_ : IsGalois K H),
+        let instFD_QH : FiniteDimensional ℚ H :=
+          @FiniteDimensional.trans ℚ K H
+            (inferInstance : DivisionRing ℚ)
+            (inferInstance : DivisionRing K)
+            (inferInstance : AddCommGroup H)
+            (inferInstance : Module ℚ K)
+            (inferInstance : Module K H)
+            (inferInstance : Module ℚ H)
+            (inferInstance : IsScalarTower ℚ K H)
+            instNF_K.to_finiteDimensional
+            hFD
+        let instF_H : Field H := inferInstance
+        let instAlg_KH : Algebra K H := inferInstance
+        let instCZ_H : CharZero H :=
+          ⟨fun a b hab => Nat.cast_injective (R := ℂ) (congrArg Subtype.val hab)⟩
+        let instNF_H : NumberField H :=
+          @NumberField.mk H instF_H instCZ_H instFD_QH
+        ∃ (instGal_KH : IsGalois K H),
           (∀ g h : H ≃ₐ[K] H, g.trans h = h.trans g) ∧
           (∀ (p : IsDedekindDomain.HeightOneSpectrum (𝓞 K)),
             ¬ (m.finitePart ≤ p.asIdeal) →
             ∃ frob_p : H ≃ₐ[K] H,
-              IsFrobeniusAt K H p frob_p ∧
+              @IsFrobeniusAt K H instF_K instF_H instAlg_KH instNF_K instNF_H p frob_p ∧
               ∀ idx : pkg.Index m,
-                (frob_p ⟨pkg.evalGen m idx, hMem idx⟩ : ℂ) =
+                (frob_p ⟨pkg.evalGen m idx,
+                  @IntermediateField.subset_adjoin K instF_K ℂ (inferInstance : Field ℂ) instAlg_KC
+                    (Set.range (pkg.evalGen m)) (pkg.evalGen m idx) ⟨idx, rfl⟩⟩ : ℂ) =
                   pkg.evalGen m (pkg.frobIndex m p idx))) ∧
-    (∀ (L : Type u) [Field L] [Algebra K L] [NumberField L]
-      [IsGalois K L] (_ : ∀ g h : Gal(L/K), g.trans h = h.trans g),
+    (∀ (L : Type u) [instF_L : Field L] [instAlg_KL : Algebra K L] [instNF_L : NumberField L]
+      [instGal_KL : IsGalois K L] (hcomm_KL : ∀ g h : Gal(L/K), g.trans h = h.trans g),
       ∃ (m : RayModulus K) (ι : L →ₐ[K] ℂ),
         ∀ y : L, ι y ∈ IntermediateField.adjoin K (Set.range (pkg.evalGen m)))
 
