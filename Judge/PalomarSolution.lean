@@ -1,7 +1,8 @@
 module
 /-
-Palomar Solution: the Challenge statement is proved from the substantive
-formalization in Imscribing.Millennium.Hilbert12Closure.
+Palomar Challenge: Hilbert's Twelfth Problem (explicit class field theory).
+The statement is restated against Mathlib alone; the proof is supplied by
+Judge.PalomarSolution, which imports the substantive formalization.
 -/
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
@@ -72,29 +73,27 @@ def Hilbert12thExplicitCFT
     (∀ (m : RayModulus K),
       let H : IntermediateField K ℂ := IntermediateField.adjoin K (Set.range (pkg.evalGen m))
       ∃ (hFD : FiniteDimensional K H),
-        letI instFD_QH : FiniteDimensional ℚ H := FiniteDimensional.trans ℚ K H
-        letI instF_H : Field H := inferInstance
-        letI instAlg_KH : Algebra K H := inferInstance
-        letI instCZ_H : CharZero H :=
+        letI : FiniteDimensional K H := hFD
+        letI : FiniteDimensional ℚ H := FiniteDimensional.trans ℚ K H
+        letI : CharZero H :=
           ⟨fun a b hab => Nat.cast_injective (R := ℂ) (congrArg Subtype.val hab)⟩
-        letI instNF_H : NumberField H :=
-          @NumberField.mk H instF_H instCZ_H instFD_QH
+        letI : NumberField H := ⟨⟩
         ∃ (instGal_KH : IsGalois K H),
           (∀ g h : H ≃ₐ[K] H, g.trans h = h.trans g) ∧
           (∀ (p : IsDedekindDomain.HeightOneSpectrum (𝓞 K)),
             ¬ (m.finitePart ≤ p.asIdeal) →
             ∃ frob_p : H ≃ₐ[K] H,
-              @IsFrobeniusAt K H inferInstance inferInstance instAlg_KH inferInstance inferInstance p frob_p ∧
+              IsFrobeniusAt K H p frob_p ∧
               ∀ idx : pkg.Index m,
                 (frob_p ⟨pkg.evalGen m idx,
-                  @IntermediateField.subset_adjoin K inferInstance ℂ inferInstance inferInstance
-                    (Set.range (pkg.evalGen m)) (pkg.evalGen m idx) ⟨idx, rfl⟩⟩ : ℂ) =
+                  IntermediateField.subset_adjoin K _ ⟨idx, rfl⟩⟩ : ℂ) =
                   pkg.evalGen m (pkg.frobIndex m p idx))) ∧
     (∀ (L : Type u) [Field L] [Algebra K L] [NumberField L]
       [IsGalois K L] (hcomm_KL : ∀ g h : Gal(L/K), g.trans h = h.trans g),
       ∃ (m : RayModulus K) (ι : L →ₐ[K] ℂ),
         ∀ y : L, ι y ∈ IntermediateField.adjoin K (Set.range (pkg.evalGen m)))
 
+/- Hilbert's Twelfth Problem, proved from the substantive formalization. -/
 private def toRepoRay (K : Type u) [Field K] [NumberField K]
     (m : RayModulus K) : Imscribing.Millennium.GeneralStark.RayModulus K where
   finitePart := m.finitePart
@@ -121,7 +120,6 @@ private def fromRepoPkg (K : Type u) [Field K] [NumberField K] [Algebra K ℂ]
   evalGen m := p.evalGen (toRepoRay K m)
   frobIndex m q i := p.frobIndex (toRepoRay K m) q i
 
-/-- Hilbert's Twelfth Problem, proved from the substantive formalization. -/
 theorem hilbert_twelfth_explicit_cft (K : Type u) [Field K] [NumberField K] [Algebra K ℂ] :
     Hilbert12thExplicitCFT K := by
   obtain ⟨p, hp₁, hp₂⟩ :=

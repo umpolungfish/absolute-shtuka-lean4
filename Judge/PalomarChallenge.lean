@@ -71,23 +71,20 @@ def Hilbert12thExplicitCFT
     (∀ (m : RayModulus K),
       let H : IntermediateField K ℂ := IntermediateField.adjoin K (Set.range (pkg.evalGen m))
       ∃ (hFD : FiniteDimensional K H),
-        letI instFD_QH : FiniteDimensional ℚ H := FiniteDimensional.trans ℚ K H
-        letI instF_H : Field H := inferInstance
-        letI instAlg_KH : Algebra K H := inferInstance
-        letI instCZ_H : CharZero H :=
+        letI : FiniteDimensional K H := hFD
+        letI : FiniteDimensional ℚ H := FiniteDimensional.trans ℚ K H
+        letI : CharZero H :=
           ⟨fun a b hab => Nat.cast_injective (R := ℂ) (congrArg Subtype.val hab)⟩
-        letI instNF_H : NumberField H :=
-          @NumberField.mk H instF_H instCZ_H instFD_QH
+        letI : NumberField H := ⟨⟩
         ∃ (instGal_KH : IsGalois K H),
           (∀ g h : H ≃ₐ[K] H, g.trans h = h.trans g) ∧
           (∀ (p : IsDedekindDomain.HeightOneSpectrum (𝓞 K)),
             ¬ (m.finitePart ≤ p.asIdeal) →
             ∃ frob_p : H ≃ₐ[K] H,
-              @IsFrobeniusAt K H inferInstance inferInstance instAlg_KH inferInstance inferInstance p frob_p ∧
+              IsFrobeniusAt K H p frob_p ∧
               ∀ idx : pkg.Index m,
                 (frob_p ⟨pkg.evalGen m idx,
-                  @IntermediateField.subset_adjoin K inferInstance ℂ inferInstance inferInstance
-                    (Set.range (pkg.evalGen m)) (pkg.evalGen m idx) ⟨idx, rfl⟩⟩ : ℂ) =
+                  IntermediateField.subset_adjoin K _ ⟨idx, rfl⟩⟩ : ℂ) =
                   pkg.evalGen m (pkg.frobIndex m p idx))) ∧
     (∀ (L : Type u) [Field L] [Algebra K L] [NumberField L]
       [IsGalois K L] (hcomm_KL : ∀ g h : Gal(L/K), g.trans h = h.trans g),
