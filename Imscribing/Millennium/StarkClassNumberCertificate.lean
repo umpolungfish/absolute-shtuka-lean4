@@ -669,10 +669,10 @@ private theorem key_inj_cert :
   intro f hf g hg hkey
   obtain ⟨i, hi, hfi⟩ := List.mem_iff_getElem.mp hf
   obtain ⟨j, hj, hgj⟩ := List.mem_iff_getElem.mp hg
-  have hmi : (reducedForms.map key)[i] = key f := by
+  have hmi : (reducedForms.map key)[i]'(by rw [List.length_map]; exact hi) = key f := by
     rw [List.getElem_map]
     exact congrArg key hfi
-  have hmj : (reducedForms.map key)[j] = key g := by
+  have hmj : (reducedForms.map key)[j]'(by rw [List.length_map]; exact hj) = key g := by
     rw [List.getElem_map]
     exact congrArg key hgj
   have hij : i = j :=
@@ -692,7 +692,6 @@ private theorem shift_mem_cert :
     intro hcon
     exact ha (beq_iff_eq.mp hcon))] at hA
   have hB := allLt_true hA b.val hb
-  simp only [] at hB
   rw [if_neg (show ¬((((b.val * b.val + b.val) % a.val) != (1047551 % a.val)) = true) from by
     rw [bne_iff_ne]
     intro hne
@@ -713,7 +712,6 @@ private theorem shift_eq_cert :
     intro hcon
     exact ha (beq_iff_eq.mp hcon))] at hA
   have hB := allLt_true hA b.val hb
-  simp only [] at hB
   rw [if_neg (show ¬((((b.val * b.val + b.val) % a.val) != (1047551 % a.val)) = true) from by
     rw [bne_iff_ne]
     intro hne

@@ -9,8 +9,10 @@ project:
     Galois group), the full Stark reciprocity law for the conjugates, the logarithmic
     Fourier formula, and nonvanishing of the mixed-sign Hecke L-derivatives, finite
     Fourier inversion shows the Stark-unit orbit is injective, its fixing subgroup is
-    trivial, and the Galois correspondence gives generation of the whole field. The
-    development also pins interfaces for S-incomplete Artin L-functions, their
+    trivial, and the Galois correspondence gives generation of the whole field. As a
+    concrete arithmetic certificate, the 398 primitive reduced forms of discriminant
+    4190205 are enumerated and kernel-checked to fall into exactly 64 reduction cycles.
+    The development also pins interfaces for S-incomplete Artin L-functions, their
     derivatives at zero, and (S,T)-units.
   authors:
     - name: "C. Landon Mills"
@@ -77,6 +79,11 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
     - declaration: "Palomar.Hilbert12.stark_units_generate_ray_class_field"
+      file: "Judge/PalomarStarkSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "judge_palomar_stark.json"
+    - declaration: "Palomar.Hilbert12.cycle_count_2048"
       file: "Judge/PalomarStarkSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
