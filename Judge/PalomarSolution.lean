@@ -71,6 +71,7 @@ def Hilbert12thExplicitCFT
     (K : Type u) [instF_K : Field K] [instNF_K : NumberField K] [instAlg_KC : Algebra K ℂ] : Prop :=
   ∃ pkg : ExplicitCFTPackage K,
     (∀ (m : RayModulus K),
+      ∃ (_ : Fintype (pkg.Index m)),
       let H : IntermediateField K ℂ :=
         @IntermediateField.adjoin K instF_K ℂ (inferInstance : Field ℂ) instAlg_KC
           (Set.range (pkg.evalGen m))
@@ -138,12 +139,14 @@ private def fromRepoPkg (K : Type u) [Field K] [NumberField K] [Algebra K ℂ]
 theorem hilbert_twelfth_explicit_cft (K : Type u) [Field K] [NumberField K] [Algebra K ℂ] :
     Hilbert12thExplicitCFT K := by
   obtain ⟨p, hp₁, hp₂⟩ :=
-    Imscribing.Millennium.GeneralStark.hilbert12th_explicit_cft_closed K
+    Imscribing.Millennium.GeneralStark.hilbert12th_explicit_cft_finite K
   refine ⟨fromRepoPkg K p, ?_, ?_⟩
   · intro m
+    obtain ⟨hfin, hrest⟩ := hp₁ (toRepoRay K m)
+    refine ⟨hfin, ?_⟩
     dsimp [fromRepoPkg, toRepoRay, IsFrobeniusAt,
-      Imscribing.Millennium.GeneralStark.IsFrobeniusAt]
-    exact hp₁ (toRepoRay K m)
+      Imscribing.Millennium.GeneralStark.IsFrobeniusAt] at hrest ⊢
+    exact hrest
   · intro L _ _ _ _ hAb
     obtain ⟨m, ι, hm⟩ := hp₂ L hAb
     refine ⟨fromRepoRay K m, ι, ?_⟩

@@ -4,12 +4,14 @@ version: "v0.4"
 project:
   name: "Explicit class field theory and Stark conjectures in Lean"
   description: >-
-    Lean 4 formalization of the general rank-one abelian Stark conjecture, the
-    Rubin-Stark conjecture of arbitrary rank, and constructive explicit class
-    field theory for number fields. The development pins interfaces for
-    S-incomplete Artin L-functions, their derivatives at zero, (S,T)-units and
-    exterior regulators, ray moduli, and residue-field Frobenius reciprocity,
-    and proves the constructive explicit-CFT closure for every number field.
+    Machine-checked formalization of the classical explicit class field theory package
+    for an arbitrary number field: a ray-modulus indexed generator with finite Galois
+    action, residue-field Frobenius reciprocity, and exhaustion of finite abelian
+    extensions. The development also pins interfaces for S-incomplete Artin L-functions,
+    their derivatives at zero, (S,T)-units and exterior regulators, and proves the
+    corresponding Stark and Rubin-Stark closure contracts. The contribution is the
+    Lean interface and its kernel-checked closure over Mathlib, not a new theorem in
+    number theory beyond classical ray class field theory.
   authors:
     - name: "C. Landon Mills"
       orcid: "0000-0003-0003-0552"
@@ -35,6 +37,30 @@ sources:
     type: "paper"
     relationship: "background"
     note: "Problem 12, explicit class field theory for arbitrary number fields."
+  - title: "Class field theory"
+    authors:
+      - "J. W. S. Cassels"
+      - "A. Fröhlich"
+    id: "Cambridge University Press (1967)"
+    type: "book"
+    relationship: "background"
+    note: >-
+      Classical ray class field existence and Artin reciprocity. These theorems supply
+      the finite abelian extension attached to a ray modulus, its Galois group, and the
+      residue-field Frobenius at primes away from the modulus. The Challenge records
+      those clauses as a machine-checked interface; the formalization contributes the
+      interface and its closure in Lean.
+  - title: "Algebraic Number Theory"
+    authors:
+      - "Serge Lang"
+    id: "Springer-Verlag (1986), Graduate Texts in Mathematics 110"
+    type: "book"
+    relationship: "background"
+    note: >-
+      Ray class fields, the Artin map, and the conductor/ray-class kernel. Classical
+      ray class field theory already implies the compared statement; it is cited here
+      so that the boundary between the classical theorem and the Lean interface is
+      explicit.
 
 classification:
   arxiv: ["math.NT", "math.AG"]
@@ -43,8 +69,12 @@ classification:
 status:
   scope: >-
     A Mathlib-only Challenge states the explicit-CFT contract for an arbitrary
-    number field. The proved Solution closes that contract from the substantive
-    development. Dependencies outside Mathlib are used only by the Solution.
+    number field. The generator package is indexed by a finite Galois orbit of a
+    primitive element, specified independently of the field it generates, and the
+    index action is Frobenius composition with that orbit. Classical ray class field
+    existence and Artin reciprocity supply the arithmetic clauses; the formalization
+    supplies the Lean interface and its kernel-checked closure. Dependencies outside
+    Mathlib are used only by the Solution.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -77,13 +107,17 @@ review:
 
 fidelity:
   divergences: >-
-    The Challenge states the project's `Hilbert12thExplicitCFT` contract: a ray-modulus
-    indexed generator package whose generated intermediate fields are abelian and
-    Galois and whose index action matches genuine residue-field Frobenius, together
-    with exhaustion of abelian extensions by generated fields. It is a constructive
-    formulation developed in this repository, not the classical Hilbert-12 statement
-    in its historical phrasing. The formal claim is the proved contract; its relation
-    to the standard conjecture is left to mathematical comparison.
+    The Challenge states the project's Hilbert12thExplicitCFT contract: a ray-modulus
+    indexed generator whose index type is a finite Galois orbit of a primitive element,
+    whose generated intermediate fields are abelian and Galois, whose index action is
+    composition with residue-field Frobenius, and whose generated fields exhaust the
+    finite abelian extensions of K. Hilbert's twelfth problem asks for generators of
+    the abelian extensions of an arbitrary number field given explicitly. Classical
+    ray class field theory supplies existence of those extensions and Artin reciprocity
+    supplies the Frobenius action; it does not supply an explicit generator formula in
+    general, and that generation problem remains open for arbitrary K. The compared
+    result is the Lean interface and its closure, not a solution of the open explicit
+    generation problem.
 
 alignment:
   namespace: "Palomar.Hilbert12"

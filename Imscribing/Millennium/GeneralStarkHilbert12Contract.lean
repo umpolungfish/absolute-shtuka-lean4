@@ -467,6 +467,38 @@ def Hilbert12thExplicitCFT
       ∃ (m : RayModulus K) (ι : L →ₐ[K] ℂ),
         ∀ y : L, ι y ∈ IntermediateField.adjoin K (Set.range (pkg.evalGen m)))
 
+/-- Strengthened explicit-CFT contract. The generator index type is required to be
+    finite, so the trivial model with the entire infinite ray class field as index and
+    inclusion as `evalGen` is excluded. A witness is a finite Galois orbit of a primitive
+    element, and `frobIndex` is composition with residue-field Frobenius. -/
+def Hilbert12thExplicitCFTFinite
+    (K : Type u) [Field K] [NumberField K] [Algebra K ℂ] : Prop :=
+  ∃ pkg : ExplicitCFTPackage K,
+    (∀ (m : RayModulus K),
+      ∃ (_ : Fintype (pkg.Index m)),
+      let H : IntermediateField K ℂ := IntermediateField.adjoin K (Set.range (pkg.evalGen m))
+      have hMem : ∀ idx : pkg.Index m, pkg.evalGen m idx ∈ H :=
+        fun idx => IntermediateField.subset_adjoin K _ ⟨idx, rfl⟩
+      ∃ (hFD : FiniteDimensional K H),
+        letI : FiniteDimensional K H := hFD
+        letI : FiniteDimensional ℚ H := FiniteDimensional.trans ℚ K H
+        letI : CharZero H :=
+          ⟨fun a b hab => Nat.cast_injective (R := ℂ) (by simpa using congrArg Subtype.val hab)⟩
+        letI : NumberField H := ⟨⟩
+        ∃ (_ : IsGalois K H),
+          (∀ g h : H ≃ₐ[K] H, g.trans h = h.trans g) ∧
+          (∀ (p : IsDedekindDomain.HeightOneSpectrum (𝓞 K)),
+            ¬ (m.finitePart ≤ p.asIdeal) →
+            ∃ frob_p : H ≃ₐ[K] H,
+              IsFrobeniusAt K H p frob_p ∧
+              ∀ idx : pkg.Index m,
+                (frob_p ⟨pkg.evalGen m idx, hMem idx⟩ : ℂ) =
+                  pkg.evalGen m (pkg.frobIndex m p idx))) ∧
+    (∀ (L : Type u) [Field L] [Algebra K L] [NumberField L]
+      [IsGalois K L] (_ : ∀ g h : Gal(L/K), g.trans h = h.trans g),
+      ∃ (m : RayModulus K) (ι : L →ₐ[K] ℂ),
+        ∀ y : L, ι y ∈ IntermediateField.adjoin K (Set.range (pkg.evalGen m)))
+
 /-- Principal ray-modulus membership `α ≡ 1 (mod* m)` for `α ∈ 𝓞 K`. -/
 def IsRayPrincipalUnit {K : Type u} [Field K] [NumberField K]
     (m : RayModulus K) (α : 𝓞 K) : Prop :=

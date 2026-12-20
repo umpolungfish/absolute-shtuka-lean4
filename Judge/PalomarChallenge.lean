@@ -70,6 +70,7 @@ def Hilbert12thExplicitCFT
     (K : Type u) [instF_K : Field K] [instNF_K : NumberField K] [instAlg_KC : Algebra K ℂ] : Prop :=
   ∃ pkg : ExplicitCFTPackage K,
     (∀ (m : RayModulus K),
+      ∃ (_ : Fintype (pkg.Index m)),
       let H : IntermediateField K ℂ :=
         @IntermediateField.adjoin K instF_K ℂ (inferInstance : Field ℂ) instAlg_KC
           (Set.range (pkg.evalGen m))

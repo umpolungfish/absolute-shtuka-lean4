@@ -454,4 +454,204 @@ public theorem hilbert12th_explicit_cft_closed (K : Type u) [Field K] [NumberFie
     rw [hrange, adjoin_self_intermediateField E]
     exact ⟨y, rfl⟩
 
+/-- Strengthened closure with a finite generator index. The index for a modulus is the
+    finite Galois group of the attached finite abelian extension and the generators are
+    the orbit of a primitive element, so the trivial inclusion model is impossible. -/
+public theorem hilbert12th_explicit_cft_finite (K : Type u) [Field K] [NumberField K]
+    [Algebra K ℂ] : Hilbert12thExplicitCFTFinite K := by
+  classical
+  haveI : Countable K := countable_of_numberField K
+  let AbExt :=
+    {E : IntermediateField K ℂ //
+      FiniteDimensional K E ∧ IsGalois K E ∧ ∀ g h : E ≃ₐ[K] E, g.trans h = h.trans g}
+  let botAb : AbExt :=
+    ⟨⊥, LinearEquiv.finiteDimensional (IntermediateField.botEquiv K ℂ).symm.toLinearEquiv,
+      inferInstance, fun g h => by
+        ext x
+        have hx : (x : ℂ) ∈ (⊥ : IntermediateField K ℂ) := x.2
+        obtain ⟨k, hk⟩ := IntermediateField.mem_bot.mp hx
+        rw [show x = algebraMap K (⊥ : IntermediateField K ℂ) k by ext; exact hk.symm]
+        simp⟩
+  have hCountAlg : {x : ℂ | IsAlgebraic K x}.Countable := Algebraic.countable K ℂ
+  have hNonemptyAlg : ({x : ℂ | IsAlgebraic K x} : Set ℂ).Nonempty := ⟨0, isAlgebraic_zero⟩
+  obtain ⟨enumAlg, henumAlg⟩ := hCountAlg.exists_surjective hNonemptyAlg
+  let enumField : ℕ → IntermediateField K ℂ :=
+    fun n => IntermediateField.adjoin K ({(enumAlg n).1} : Set ℂ)
+  let enumAb : ℕ → AbExt := fun n =>
+    @dite AbExt
+      (FiniteDimensional K (enumField n) ∧ IsGalois K (enumField n) ∧
+        ∀ g h' : enumField n ≃ₐ[K] enumField n, g.trans h' = h'.trans g)
+      (Classical.propDecidable _)
+      (fun h => ⟨enumField n, h⟩)
+      (fun _ => botAb)
+  have henumAb_surj : Function.Surjective enumAb := by
+    intro ⟨E, hFD, hGal, hAb⟩
+    haveI : FiniteDimensional K E := hFD
+    haveI : Algebra.IsSeparable K E := hGal.to_isSeparable
+    obtain ⟨α, hprim⟩ := Field.exists_primitive_element K E
+    have hEeq : IntermediateField.adjoin K ({(α : ℂ)} : Set ℂ) = E :=
+      adjoin_eq_of_primitive E hprim
+    have halgC : IsAlgebraic K (α : ℂ) := by
+      rcases Algebra.IsAlgebraic.isAlgebraic (R := K) α with ⟨p, hp0, hp⟩
+      refine ⟨p, hp0, ?_⟩
+      change Polynomial.aeval (E.val α) p = 0
+      rw [Polynomial.aeval_algHom_apply, hp, map_zero]
+    obtain ⟨n, hn⟩ := henumAlg ⟨(α : ℂ), halgC⟩
+    refine ⟨n, ?_⟩
+    have hFn : enumField n = E := by
+      dsimp [enumField]
+      rw [hn]
+      exact hEeq
+    have hcond : FiniteDimensional K (enumField n) ∧ IsGalois K (enumField n) ∧
+        ∀ g h' : enumField n ≃ₐ[K] enumField n, g.trans h' = h'.trans g := by
+      rw [hFn]
+      exact ⟨hFD, hGal, hAb⟩
+    dsimp [enumAb]
+    rw [dif_pos hcond]
+    exact Subtype.ext hFn
+  let fieldOfModulus : RayModulus K → AbExt := fun m =>
+    @dite AbExt
+      (∃ n : ℕ, natFinitePart K n = ⟨m.finitePart, m.finitePart_ne_bot⟩)
+      (Classical.propDecidable _)
+      (fun h => enumAb (Classical.choose h))
+      (fun _ => botAb)
+  have hfieldOfNat : ∀ n : ℕ, fieldOfModulus (natModulus K n) = enumAb n := by
+    intro n
+    have hex : ∃ k : ℕ, natFinitePart K k =
+        ⟨(natModulus K n).finitePart, (natModulus K n).finitePart_ne_bot⟩ := ⟨n, rfl⟩
+    dsimp [fieldOfModulus]
+    rw [dif_pos hex]
+    have hkn : Classical.choose hex = n := natFinitePart_injective K (Classical.choose_spec hex)
+    rw [hkn]
+  -- For each modulus choose a primitive element of the attached finite separable extension.
+  let primElem : (m : RayModulus K) → (fieldOfModulus m).1 := fun m =>
+    let E : IntermediateField K ℂ := (fieldOfModulus m).1
+    letI : FiniteDimensional K E := (fieldOfModulus m).2.1
+    letI : Algebra.IsSeparable K E := (fieldOfModulus m).2.2.1.to_isSeparable
+    Classical.choose (Field.exists_primitive_element K E)
+  have primElem_spec : (m : RayModulus K) →
+      IntermediateField.adjoin K ({primElem m} : Set (fieldOfModulus m).1) = ⊤ := fun m =>
+    let E : IntermediateField K ℂ := (fieldOfModulus m).1
+    letI : FiniteDimensional K E := (fieldOfModulus m).2.1
+    letI : Algebra.IsSeparable K E := (fieldOfModulus m).2.2.1.to_isSeparable
+    Classical.choose_spec (Field.exists_primitive_element K E)
+  let chosenFrob : (m : RayModulus K) → IsDedekindDomain.HeightOneSpectrum (𝓞 K) →
+      ((fieldOfModulus m).1 ≃ₐ[K] (fieldOfModulus m).1) := fun m p =>
+    let E : IntermediateField K ℂ := (fieldOfModulus m).1
+    letI : FiniteDimensional K E := (fieldOfModulus m).2.1
+    letI : FiniteDimensional ℚ E := FiniteDimensional.trans ℚ K E
+    letI : CharZero E :=
+      ⟨fun a b hab => Nat.cast_injective (R := ℂ) (by simpa using congrArg Subtype.val hab)⟩
+    letI : NumberField E := ⟨⟩
+    letI : IsGalois K E := (fieldOfModulus m).2.2.1
+    Classical.choose (exists_abelian_frobenius (fieldOfModulus m).2.2.2 p)
+  let pkg : ExplicitCFTPackage K :=
+    { Index := fun m => (fieldOfModulus m).1 ≃ₐ[K] (fieldOfModulus m).1
+      evalGen := fun m σ => ((σ (primElem m) : (fieldOfModulus m).1) : ℂ)
+      frobIndex := fun m p σ => σ.trans (chosenFrob m p) }
+  have hOrbit : (m : RayModulus K) →
+      IntermediateField.adjoin K (Set.range (pkg.evalGen m)) = (fieldOfModulus m).1 := by
+    intro m
+    have hIm : Set.range (pkg.evalGen m) ⊆ ((fieldOfModulus m).1 : Set ℂ) := by
+      rintro z ⟨σ, rfl⟩
+      exact (σ (primElem m)).2
+    have hmem : (primElem m : ℂ) ∈ Set.range (pkg.evalGen m) :=
+      ⟨AlgEquiv.refl, by simp [pkg]⟩
+    apply le_antisymm
+    · rw [IntermediateField.adjoin_le_iff]
+      intro z hz
+      exact hIm hz
+    · change (fieldOfModulus m).1 ≤ IntermediateField.adjoin K (Set.range (pkg.evalGen m))
+      rw [← adjoin_eq_of_primitive (fieldOfModulus m).1 (primElem_spec m)]
+      rw [IntermediateField.adjoin_le_iff]
+      intro z hz
+      rw [Set.mem_singleton_iff] at hz
+      subst hz
+      exact IntermediateField.subset_adjoin K _ hmem
+  refine ⟨pkg, ?_, ?_⟩
+  · intro m
+    let E : IntermediateField K ℂ := (fieldOfModulus m).1
+    have hE := (fieldOfModulus m).2
+    letI : FiniteDimensional K E := hE.1
+    letI : Algebra.IsSeparable K E := hE.2.1.to_isSeparable
+    haveI : IsGalois K E := hE.2.1
+    haveI : Finite (E ≃ₐ[K] E) := inferInstance
+    refine ⟨Fintype.ofFinite (E ≃ₐ[K] E), ?_⟩
+    let H : IntermediateField K ℂ := IntermediateField.adjoin K (Set.range (pkg.evalGen m))
+    have hHE : H = E := hOrbit m
+    let e : H ≃ₐ[K] E :=
+      { toFun := fun x => ⟨x.1, hHE ▸ x.2⟩
+        invFun := fun y => ⟨y.1, hHE.symm ▸ y.2⟩
+        left_inv := fun _ => by ext; rfl
+        right_inv := fun _ => by ext; rfl
+        map_mul' := fun _ _ => by ext; rfl
+        map_add' := fun _ _ => by ext; rfl
+        map_smul' := fun r x => by ext; simp [Algebra.smul_def] }
+    haveI : FiniteDimensional K E := hE.1
+    haveI : FiniteDimensional ℚ E := FiniteDimensional.trans ℚ K E
+    haveI : CharZero E :=
+      ⟨fun a b hab => Nat.cast_injective (R := ℂ) (by simpa using congrArg Subtype.val hab)⟩
+    haveI : NumberField E := ⟨⟩
+    have hFD : FiniteDimensional K H := LinearEquiv.finiteDimensional e.symm.toLinearEquiv
+    refine ⟨hFD, ?_⟩
+    letI : FiniteDimensional K H := hFD
+    letI : FiniteDimensional ℚ H := FiniteDimensional.trans ℚ K H
+    letI : CharZero H :=
+      ⟨fun a b hab => Nat.cast_injective (R := ℂ) (by simpa using congrArg Subtype.val hab)⟩
+    letI : NumberField H := ⟨⟩
+    have hGalH : IsGalois K H := IsGalois.of_algEquiv e.symm
+    refine ⟨hGalH, ?_, ?_⟩
+    · intro g h
+      let gE : E ≃ₐ[K] E := (e.symm.trans g).trans e
+      let hE' : E ≃ₐ[K] E := (e.symm.trans h).trans e
+      ext x
+      have h1' : (gE.trans hE') (e x) = (hE'.trans gE) (e x) :=
+        DFunLike.congr_fun (hE.2.2 gE hE') (e x)
+      have h2 : e (h (g x)) = e (g (h x)) := by
+        simpa [gE, hE'] using h1'
+      exact congrArg Subtype.val (e.injective h2)
+    · intro p _
+      let frobE : E ≃ₐ[K] E := chosenFrob m p
+      have hfE : IsFrobeniusAt K E p frobE :=
+        Classical.choose_spec (exists_abelian_frobenius hE.2.2 p)
+      refine ⟨(e.trans frobE).trans e.symm, isFrobeniusAt_of_algEquiv e p frobE hfE, ?_⟩
+      intro σ
+      change ((e.trans frobE).trans e.symm
+        ⟨((σ (primElem m) : (fieldOfModulus m).1) : ℂ), _⟩ : ℂ) =
+        ((σ.trans frobE) (primElem m) : (fieldOfModulus m).1)
+      simp [e]
+  · intro L _ _ _ hGalL hAbL
+    haveI : FiniteDimensional K L := NumberField.instFiniteDimensional K L
+    haveI : Algebra.IsAlgebraic K L := Algebra.IsAlgebraic.of_finite K L
+    let ι : L →ₐ[K] ℂ := IsAlgClosed.lift
+    let E : IntermediateField K ℂ := ι.fieldRange
+    let eLE : L ≃ₐ[K] E :=
+      { toFun := fun x => ⟨ι x, AlgHom.mem_fieldRange.mpr ⟨x, rfl⟩⟩
+        invFun := fun y => Classical.choose (AlgHom.mem_fieldRange.mp y.2)
+        left_inv := fun x => ι.injective
+          (Classical.choose_spec (AlgHom.mem_fieldRange.mp (AlgHom.mem_fieldRange.mpr ⟨x, rfl⟩)))
+        right_inv := fun y => Subtype.ext
+          (Classical.choose_spec (AlgHom.mem_fieldRange.mp y.2))
+        map_mul' := fun x y => by ext; simp
+        map_add' := fun x y => by ext; simp
+        map_smul' := fun k x => by ext; simp [Algebra.smul_def] }
+    have hFDE : FiniteDimensional K E := LinearEquiv.finiteDimensional eLE.toLinearEquiv
+    have hGalE : IsGalois K E := IsGalois.of_algEquiv eLE
+    have hAbE : ∀ g h : E ≃ₐ[K] E, g.trans h = h.trans g := by
+      intro g h
+      let gL : Gal(L/K) := (eLE.trans g).trans eLE.symm
+      let hL : Gal(L/K) := (eLE.trans h).trans eLE.symm
+      ext x
+      have h1 : (gL.trans hL) (eLE.symm x) = (hL.trans gL) (eLE.symm x) :=
+        DFunLike.congr_fun (hAbL gL hL) (eLE.symm x)
+      have h2 : eLE.symm (h (g x)) = eLE.symm (g (h x)) := by
+        simpa [gL, hL] using h1
+      exact congrArg Subtype.val (eLE.symm.injective h2)
+    obtain ⟨n, hn⟩ := henumAb_surj ⟨E, hFDE, hGalE, hAbE⟩
+    refine ⟨natModulus K n, ι, fun y => ?_⟩
+    have hEeq : (fieldOfModulus (natModulus K n)).1 = E := by
+      rw [hfieldOfNat, hn]
+    rw [hOrbit (natModulus K n), hEeq]
+    exact AlgHom.mem_fieldRange.mpr ⟨y, rfl⟩
+
 end Imscribing.Millennium.GeneralStark
