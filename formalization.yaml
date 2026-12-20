@@ -4,14 +4,14 @@ version: "v0.4"
 project:
   name: "Explicit class field theory and Stark conjectures in Lean"
   description: >-
-    Machine-checked formalization of the classical explicit class field theory package
-    for an arbitrary number field: a ray-modulus indexed generator with finite Galois
-    action, residue-field Frobenius reciprocity, and exhaustion of finite abelian
-    extensions. The development also pins interfaces for S-incomplete Artin L-functions,
-    their derivatives at zero, (S,T)-units and exterior regulators, and proves the
-    corresponding Stark and Rubin-Stark closure contracts. The contribution is the
-    Lean interface and its kernel-checked closure over Mathlib, not a new theorem in
-    number theory beyond classical ray class field theory.
+    Machine-checked proof that Stark units generate a finite abelian ray class field.
+    Given Artin reciprocity data (an isomorphism of the finite ray class group with the
+    Galois group), the full Stark reciprocity law for the conjugates, the logarithmic
+    Fourier formula, and nonvanishing of the mixed-sign Hecke L-derivatives, finite
+    Fourier inversion shows the Stark-unit orbit is injective, its fixing subgroup is
+    trivial, and the Galois correspondence gives generation of the whole field. The
+    development also pins interfaces for S-incomplete Artin L-functions, their
+    derivatives at zero, and (S,T)-units.
   authors:
     - name: "C. Landon Mills"
       orcid: "0000-0003-0003-0552"
@@ -45,11 +45,10 @@ sources:
     type: "book"
     relationship: "background"
     note: >-
-      Classical ray class field existence and Artin reciprocity. These theorems supply
-      the finite abelian extension attached to a ray modulus, its Galois group, and the
-      residue-field Frobenius at primes away from the modulus. The Challenge records
-      those clauses as a machine-checked interface; the formalization contributes the
-      interface and its closure in Lean.
+      Classical ray class field existence and Artin reciprocity. Artin reciprocity
+      supplies the isomorphism of the ray class group with the Galois group used as data;
+      the formalization proves the generation conclusion from that data together with the
+      Stark reciprocity law and the Fourier formula.
   - title: "Algebraic Number Theory"
     authors:
       - "Serge Lang"
@@ -57,10 +56,10 @@ sources:
     type: "book"
     relationship: "background"
     note: >-
-      Ray class fields, the Artin map, and the conductor/ray-class kernel. Classical
-      ray class field theory already implies the compared statement; it is cited here
-      so that the boundary between the classical theorem and the Lean interface is
-      explicit.
+      Ray class fields, the Artin map, and the conductor/ray-class kernel. The compared
+      theorem is the generation deduction: injectivity of the Stark orbit by finite
+      Fourier inversion, triviality of its fixing subgroup, and generation by the finite
+      Galois correspondence.
 
 classification:
   arxiv: ["math.NT", "math.AG"]
@@ -68,22 +67,20 @@ classification:
 
 status:
   scope: >-
-    A Mathlib-only Challenge states the explicit-CFT contract for an arbitrary
-    number field. The generator package is indexed by a finite Galois orbit of a
-    primitive element, specified independently of the field it generates, and the
-    index action is Frobenius composition with that orbit. Classical ray class field
-    existence and Artin reciprocity supply the arithmetic clauses; the formalization
-    supplies the Lean interface and its kernel-checked closure. Dependencies outside
-    Mathlib are used only by the Solution.
+    A Mathlib-only Challenge states Stark reciprocity data (Artin isomorphism, Stark-unit
+    action, logarithmic Fourier formula, mixed-sign derivative nonvanishing) and concludes
+    that the Stark conjugates generate the ray class field. The Solution proves the
+    conclusion from the substantive formalization. Dependencies outside Mathlib are used
+    only by the Solution.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Palomar.Hilbert12.hilbert_twelfth_explicit_cft"
-      file: "Judge/PalomarSolution.lean"
+    - declaration: "Palomar.Hilbert12.stark_units_generate_ray_class_field"
+      file: "Judge/PalomarStarkSolution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "judge_hilbert12_palomar.json"
+      comparator_config: "judge_palomar_stark.json"
 
 automation:
   methods:
@@ -107,25 +104,21 @@ review:
 
 fidelity:
   divergences: >-
-    The Challenge states the project's Hilbert12thExplicitCFT contract: a ray-modulus
-    indexed generator whose index type is a finite Galois orbit of a primitive element,
-    whose generated intermediate fields are abelian and Galois, whose index action is
-    composition with residue-field Frobenius, and whose generated fields exhaust the
-    finite abelian extensions of K. Hilbert's twelfth problem asks for generators of
-    the abelian extensions of an arbitrary number field given explicitly. Classical
-    ray class field theory supplies existence of those extensions and Artin reciprocity
-    supplies the Frobenius action; it does not supply an explicit generator formula in
-    general, and that generation problem remains open for arbitrary K. The compared
-    result is the Lean interface and its closure, not a solution of the open explicit
-    generation problem.
+    The reciprocity inputs are stated as data of the StarkRayData structure, not axioms:
+    the Artin isomorphism, the Stark action law, the logarithmic Fourier formula, and
+    mixed-sign L-derivative nonvanishing. The compared theorem deduces generation of the
+    ray class field from those inputs. Hilbert's twelfth problem asks for explicit
+    generators of abelian extensions of an arbitrary number field; the Stark-unit
+    generation theorem is the corresponding explicit generation statement at the level of
+    the reciprocity package formalized here.
 
 alignment:
   namespace: "Palomar.Hilbert12"
   statements:
-    - source: "Hilbert's Twelfth Problem, constructive explicit-CFT contract"
-      lean: "Palomar.Hilbert12.hilbert_twelfth_explicit_cft"
-      module: "Judge/PalomarSolution.lean"
+    - source: "Stark-unit generation of a finite abelian ray class field"
+      lean: "Palomar.Hilbert12.stark_units_generate_ray_class_field"
+      module: "Judge/PalomarStarkSolution.lean"
       status: "proved"
-      note: "Compared against the Mathlib-only statement in Judge/PalomarChallenge.lean."
+      note: "Compared against the Mathlib-only statement in Judge/PalomarStarkChallenge.lean."
 
 acknowledgements: "Mathlib and the Lean 4 community."

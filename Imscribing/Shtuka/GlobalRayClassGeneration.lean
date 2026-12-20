@@ -1,7 +1,5 @@
 module
-import Mathlib.NumberTheory.MulChar.Duality
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.Tactic
+public import Mathlib
 
 /-!
 # Global generation of a finite abelian ray class field by its Stark orbit
@@ -21,6 +19,8 @@ introduced as axioms.  In particular, the exact analytic obligation is
 
 All finite Fourier and Galois-correspondence arguments below are proved.
 -/
+
+@[expose] public section
 
 noncomputable section
 
