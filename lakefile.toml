@@ -51,6 +51,7 @@ globs = [
   "Imscribing.Init.Paraconsistent",
   "Imscribing.LefschetzWeilBridge",
   "Imscribing.LefschetzZeta",
+  "Imscribing.NumbersAsPlasmaTensors",
   "Imscribing.PlasmaCarrierEquiv",
   "Imscribing.PlasmaHolonomicAugmentation",
   "Imscribing.PlasmaInclosure",
