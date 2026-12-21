@@ -8,6 +8,7 @@ nonvanishing, the Stark conjugates generate the whole ray class field.
 Restated against Mathlib alone; proved by Judge.PalomarStarkSolution.
 -/
 public import Mathlib
+public import Imscribing.Millennium.StarkClassNumberField
 set_option maxSynthPendingDepth 3
 
 @[expose] public section
@@ -163,6 +164,12 @@ theorem stark_units_generate_ray_class_field
 
 /-- The 398 reduced forms fall into exactly 64 reduction cycles. -/
 theorem cycle_count_2048 : (dedupN (reducedForms.map cycleMin)).length = 64 := by
+  sorry
+
+/-- The class number of `F = ℚ(√4190205)` is 64: the arithmetic interpretation of
+    the 64 reduction cycles. -/
+theorem class_number_2048 :
+    NumberField.classNumber Imscribing.Millennium.StarkClassNumberField.F = 64 := by
   sorry
 
 end Palomar.Hilbert12

@@ -10,16 +10,18 @@
 -- onto every displacement direction, i.e., maximal and symmetric information.
 
 module
-import Imscribing.Paraconsistent.QuantumClassicalInterface
-import Imscribing.Paraconsistent.QCI_Sequences
-import Mathlib.Data.Fintype.Basic
+public import Imscribing.Paraconsistent.QuantumClassicalInterface
+public import Imscribing.Paraconsistent.QCI_Sequences
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 namespace Imscribing.Paraconsistent.SICPOVM_Bridge
 
 open Belnap
 open Imscribing.Paraconsistent
 
-private instance : Fintype Belnap where
+instance : Fintype Belnap where
   elems := {.N, .T, .F, .B}
   complete x := by cases x <;> simp [Finset.mem_insert, Finset.mem_singleton]
 

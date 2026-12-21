@@ -1,10 +1,12 @@
 module
-import Mathlib
-import Imscribing.Millennium.LValOne
-import Imscribing.Millennium.StarkGaussSum
-import Imscribing.Millennium.SIC_D2048_StarkCharacter
-import Imscribing.Millennium.LFuncDerivZero
-import Imscribing.Millennium.StarkCharFilter
+public import Mathlib
+public import Imscribing.Millennium.LValOne
+public import Imscribing.Millennium.StarkGaussSum
+public import Imscribing.Millennium.SIC_D2048_StarkCharacter
+public import Imscribing.Millennium.LFuncDerivZero
+public import Imscribing.Millennium.StarkCharFilter
+
+@[expose] public section
 
 /-!
 # StarkRungOne: rung-1 specialization to the Stark character

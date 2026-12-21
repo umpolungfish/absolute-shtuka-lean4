@@ -3,7 +3,8 @@
   "solution_module": "Judge.PalomarStarkSolution",
   "theorem_names": [
     "Palomar.Hilbert12.stark_units_generate_ray_class_field",
-    "Palomar.Hilbert12.cycle_count_2048"
+    "Palomar.Hilbert12.cycle_count_2048",
+    "Palomar.Hilbert12.class_number_2048"
   ],
   "definition_names": [],
   "permitted_axioms": [

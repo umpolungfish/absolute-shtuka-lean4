@@ -3,9 +3,11 @@
 -- Author: Lando (x) phi_c_critical-boundary Operator
 
 module
-import Imscribing.Paraconsistent.Belnap
-import Imscribing.Primitives.Core
-import Imscribing.Primitives.Imscription
+public import Imscribing.Paraconsistent.Belnap
+public import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Imscription
+
+@[expose] public section
 
 namespace Imscribing.Paraconsistent
 

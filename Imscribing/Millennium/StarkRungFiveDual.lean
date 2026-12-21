@@ -2,7 +2,9 @@
 Copyright (c) 2026 Imscribing. All rights reserved.
 -/
 module
-import Imscribing.Millennium.StarkRungFiveAsympt
+public import Imscribing.Millennium.StarkRungFiveAsympt
+
+@[expose] public section
 
 /-!
 # StarkRungFiveDual — dual-side limits of the Landsberg–Schaar mechanism

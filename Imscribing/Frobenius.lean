@@ -11,9 +11,11 @@
 -- Reference: PRIMITIVE_THEOREMS §23, PRIMITIVE_PREDICTIONS P-169–P-173.
 
 module
-import Imscribing.Primitives.Core
-import Imscribing.Primitives.Imscription
-import Imscribing.Algebra
+public import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Imscription
+public import Imscribing.Algebra
+
+@[expose] public section
 
 namespace Imscribing.Frobenius
 

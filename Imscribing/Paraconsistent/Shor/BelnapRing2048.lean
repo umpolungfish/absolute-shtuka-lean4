@@ -16,14 +16,16 @@ is precisely characterized as the open representation problem.
 -/
 
 module
-import Mathlib.Tactic
-import Imscribing.Paraconsistent.Belnap
-import Imscribing.Paraconsistent.Shor.BelnapNFiducial
-import Imscribing.Paraconsistent.Shor.SIC_Multilattice_Proof
-import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge
-import Imscribing.Paraconsistent.MajoranaFixed
-import Imscribing.Primitives.Core
-import Imscribing.Primitives.Imscription
+public import Mathlib.Tactic
+public import Imscribing.Paraconsistent.Belnap
+public import Imscribing.Paraconsistent.Shor.BelnapNFiducial
+public import Imscribing.Paraconsistent.Shor.SIC_Multilattice_Proof
+public import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge
+public import Imscribing.Paraconsistent.MajoranaFixed
+public import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Imscription
+
+@[expose] public section
 
 namespace Imscribing.Paraconsistent.Shor.Ring2048
 

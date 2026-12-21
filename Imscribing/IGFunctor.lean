@@ -21,10 +21,12 @@
 --   igProtoCopy_isDagger is the one non-derived structural axiom in this file.
 
 module
-import Imscribing.IGMorphism
-import Imscribing.Frobenius
-import Mathlib.CategoryTheory.Category.Preorder
-import Mathlib.Order.Hom.Basic
+public import Imscribing.IGMorphism
+public import Imscribing.Frobenius
+public import Mathlib.CategoryTheory.Category.Preorder
+public import Mathlib.Order.Hom.Basic
+
+@[expose] public section
 
 namespace Imscribing
 

@@ -1,7 +1,9 @@
 module
-import Mathlib
-import Imscribing.Millennium.StarkClassNumberField
-import Imscribing.Millennium.SIC_D2048_StarkCharacter
+public import Mathlib
+public import Imscribing.Millennium.StarkClassNumberField
+public import Imscribing.Millennium.SIC_D2048_StarkCharacter
+
+@[expose] public section
 
 open NumberField Polynomial RingOfIntegers
 open Imscribing.Millennium.StarkClassNumberField
@@ -169,7 +171,7 @@ theorem eq_of_associated_ideal {I J : Ideal (𝓞 K)} (h : Associated I J) : I =
       simp
     rw [Ideal.one_eq_top] at h2
     have hle : (u : Ideal (𝓞 K)) * ((u⁻¹ : (Ideal (𝓞 K))ˣ) : Ideal (𝓞 K)) ≤
-        (u : Ideal (𝓞 K)) := Ideal.mul_le_right
+        (u : Ideal (𝓞 K)) := Ideal.mul_le_left
     rw [h2] at hle
     exact top_le_iff.mp hle
   rw [hu1, Ideal.mul_top] at hu
@@ -198,7 +200,7 @@ theorem mem_prime_of_mem_normalizedFactors {p : ℕ} (hp : p.Prime) {k : ℕ}
 `f`, every ideal of norm `p ^ k` (k > 0) is a power of `P`. -/
 theorem eq_pow_of_absNorm_eq_pow {p : ℕ} (hp : p.Prime)
     {f : ℕ} (P : Ideal (𝓞 K)) (hP : P.IsPrime) (hmem : (algebraMap ℤ (𝓞 K) p) ∈ P)
-    (hf : (Ideal.span {(↑p : ℤ)}).inertiaDeg P = f)
+    (hf : Ideal.inertiaDeg' (Ideal.span {(↑p : ℤ)}) P = f)
     (huniq : ∀ Q : Ideal (𝓞 K), Q.IsPrime → (algebraMap ℤ (𝓞 K) p) ∈ Q → Q = P)
     {k : ℕ} (I : Ideal (𝓞 K)) (hI : Ideal.absNorm I = p ^ k) (hk : 0 < k) :
     ∃ c : ℕ, I = P ^ c ∧ f * c = k := by
@@ -246,7 +248,7 @@ theorem eq_pow_of_absNorm_eq_pow {p : ℕ} (hp : p.Prime)
 the count of ideals of norm `p ^ k` is `1` if `f ∣ k`, else `0`. -/
 theorem idealCnt_pow_unique {p : ℕ} (hp : p.Prime)
     (P : Ideal (𝓞 K)) (hP : P.IsPrime) (hmem : (algebraMap ℤ (𝓞 K) p) ∈ P)
-    (hf : (Ideal.span {(↑p : ℤ)}).inertiaDeg P = f)
+    (hf : Ideal.inertiaDeg' (Ideal.span {(↑p : ℤ)}) P = f)
     (huniq : ∀ Q : Ideal (𝓞 K), Q.IsPrime → (algebraMap ℤ (𝓞 K) p) ∈ Q → Q = P)
     (k : ℕ) :
     Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = p ^ k} = if f ∣ k then 1 else 0 := by
@@ -293,8 +295,8 @@ theorem idealCnt_pow_two_primes {p : ℕ} (hp : p.Prime)
     (A B : Ideal (𝓞 K)) (hA : A.IsPrime) (hB : B.IsPrime)
     (hAmem : (algebraMap ℤ (𝓞 K) p) ∈ A) (hBmem : (algebraMap ℤ (𝓞 K) p) ∈ B)
     (hAB : A ≠ B)
-    (hfA : (Ideal.span {(↑p : ℤ)}).inertiaDeg A = 1)
-    (hfB : (Ideal.span {(↑p : ℤ)}).inertiaDeg B = 1)
+    (hfA : Ideal.inertiaDeg' (Ideal.span {(↑p : ℤ)}) A = 1)
+    (hfB : Ideal.inertiaDeg' (Ideal.span {(↑p : ℤ)}) B = 1)
     (huniq : ∀ Q : Ideal (𝓞 K), Q.IsPrime → (algebraMap ℤ (𝓞 K) p) ∈ Q → Q = A ∨ Q = B)
     (k : ℕ) :
     Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = p ^ k} = k + 1 := by
@@ -468,10 +470,11 @@ theorem idealCnt_pow_single {p : ℕ} [Fact (Nat.Prime p)] (hp : p.Prime) (θ : 
     rw [Ideal.under_def] at h1
     rw [← Ideal.mem_comap, ← h1]
     exact Ideal.mem_span_singleton_self (↑p : ℤ)
-  have hfP : (Ideal.span {(↑p : ℤ)}).inertiaDeg
-      ((NumberField.Ideal.primesOverSpanEquivMonicFactorsMod hexp').symm ⟨Q, hQmem⟩ :
-        Ideal (𝓞 K)) = natDegree Q :=
-    NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply' hexp' hQmem
+  have hfP : Ideal.inertiaDeg' (Ideal.span {(↑p : ℤ)}) ((NumberField.Ideal.primesOverSpanEquivMonicFactorsMod hexp').symm ⟨Q, hQmem⟩ :
+        Ideal (𝓞 K)) = natDegree Q := by
+
+    rw [Ideal.inertiaDeg'_eq_inertiaDeg]
+    exact NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply' hexp' hQmem
   have huniq : ∀ Q' : Ideal (𝓞 K), Q'.IsPrime → (algebraMap ℤ (𝓞 K) p) ∈ Q' →
       Q' = ((NumberField.Ideal.primesOverSpanEquivMonicFactorsMod hexp').symm ⟨Q, hQmem⟩ :
         Ideal (𝓞 K)) := by
@@ -540,15 +543,17 @@ theorem idealCnt_pow_double {p : ℕ} [Fact (Nat.Prime p)] (hp : p.Prime) (θ : 
     rw [Ideal.under_def] at h1
     rw [← Ideal.mem_comap, ← h1]
     exact Ideal.mem_span_singleton_self (↑p : ℤ)
-  have hfA : (Ideal.span {(↑p : ℤ)}).inertiaDeg
-      ((NumberField.Ideal.primesOverSpanEquivMonicFactorsMod hexp').symm ⟨Q1, hQ1mem⟩ :
+  have hfA : Ideal.inertiaDeg' (Ideal.span {(↑p : ℤ)}) ((NumberField.Ideal.primesOverSpanEquivMonicFactorsMod hexp').symm ⟨Q1, hQ1mem⟩ :
         Ideal (𝓞 K)) = 1 := by
+
+    rw [Ideal.inertiaDeg'_eq_inertiaDeg]
     have h1 := NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply'
       hexp' hQ1mem
     rw [h1, hd1]
-  have hfB : (Ideal.span {(↑p : ℤ)}).inertiaDeg
-      ((NumberField.Ideal.primesOverSpanEquivMonicFactorsMod hexp').symm ⟨Q2, hQ2mem⟩ :
+  have hfB : Ideal.inertiaDeg' (Ideal.span {(↑p : ℤ)}) ((NumberField.Ideal.primesOverSpanEquivMonicFactorsMod hexp').symm ⟨Q2, hQ2mem⟩ :
         Ideal (𝓞 K)) = 1 := by
+
+    rw [Ideal.inertiaDeg'_eq_inertiaDeg]
     have h1 := NumberField.Ideal.inertiaDeg_primesOverSpanEquivMonicFactorsMod_symm_apply'
       hexp' hQ2mem
     rw [h1, hd2]

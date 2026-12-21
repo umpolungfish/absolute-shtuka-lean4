@@ -23,14 +23,16 @@ FSPLIT/FFUSE pairs: [(4, 11)]
 -/
 
 module
-import Mathlib
-import Imscribing.IGMorphism
-import Imscribing.IGFunctor
-import Imscribing.Paraconsistent.Shor.BelnapNFiducial
-import Imscribing.Paraconsistent.Shor.BelnapRing2048
-import Imscribing.Paraconsistent.Shor.SIC_Multilattice_Proof
-import Imscribing.Millennium.SIC_POVM_Stark
-import Imscribing.Millennium.ZaunerEmbeddingEquivalence
+public import Mathlib
+public import Imscribing.IGMorphism
+public import Imscribing.IGFunctor
+public import Imscribing.Paraconsistent.Shor.BelnapNFiducial
+public import Imscribing.Paraconsistent.Shor.BelnapRing2048
+public import Imscribing.Paraconsistent.Shor.SIC_Multilattice_Proof
+public import Imscribing.Millennium.SIC_POVM_Stark
+public import Imscribing.Millennium.ZaunerEmbeddingEquivalence
+
+@[expose] public section
 
 namespace Imscribing.Millennium.ZaunerTransportMap
 
@@ -53,7 +55,7 @@ noncomputable section
 -- ================================================================
 
 /-- ω_d = exp(2πi/d) written in the canonical `exp(θ·i)` form with real phase. -/
-private theorem omega_d_eq (d : ℕ) :
+theorem omega_d_eq (d : ℕ) :
     omega_d d = Complex.exp (((2 * Real.pi / d : ℝ) : ℂ) * Complex.I) := by
   unfold omega_d
   congr 1
@@ -61,7 +63,7 @@ private theorem omega_d_eq (d : ℕ) :
   ring
 
 /-- ω_d lies on the unit circle: |ω_d|² = 1. -/
-private theorem omega_d_normSq (d : ℕ) : Complex.normSq (omega_d d) = 1 := by
+theorem omega_d_normSq (d : ℕ) : Complex.normSq (omega_d d) = 1 := by
   rw [omega_d_eq, Complex.normSq_eq_norm_sq, Complex.norm_exp, Complex.mul_I_re,
       Complex.ofReal_im, neg_zero, Real.exp_zero, one_pow]
 
@@ -69,7 +71,7 @@ private theorem omega_d_normSq (d : ℕ) : Complex.normSq (omega_d d) = 1 := by
     phase character ω_d is genuinely non-real (its imaginary part `sin(2π/d)`
     is strictly positive). No real-valued character can carry the displacement
     phase — the four-valued F-branch cannot represent it. -/
-private theorem omega_d_not_real (d : ℕ) (hd : 2 < d) :
+theorem omega_d_not_real (d : ℕ) (hd : 2 < d) :
     ¬ ∃ (r : ℝ), omega_d d = (r : ℂ) := by
   rintro ⟨r, hr⟩
   have him : (omega_d d).im = Real.sin (2 * Real.pi / d) := by
@@ -96,8 +98,8 @@ def zauner_d : ℕ := dim2048_d
 def zauner_n : ℕ := dim2048_n
 
 -- NeZero for zauner_d = 2048
-private theorem zauner_d_pos : 0 < zauner_d := by unfold zauner_d dim2048_d; decide
-private instance : NeZero zauner_d := ⟨Nat.ne_of_gt zauner_d_pos⟩
+theorem zauner_d_pos : 0 < zauner_d := by unfold zauner_d dim2048_d; decide
+instance : NeZero zauner_d := ⟨Nat.ne_of_gt zauner_d_pos⟩
 
 /-- The Weyl-Heisenberg index type for d=2048. -/
 def WHIdx2048 : Type := WHIdx zauner_n
@@ -235,7 +237,7 @@ noncomputable def transport_b_fiducial : hilbert_2048 :=
 
 /-- The explicit amplitude of the transported fiducial at coordinate `k`:
     `ω_d^{|k|} / √d`, where `|k|` is the Hamming weight of `k`'s bit-vector. -/
-private theorem transport_b_fiducial_apply (k : Fin zauner_d) :
+theorem transport_b_fiducial_apply (k : Fin zauner_d) :
     transport_b_fiducial k
       = omega_d zauner_d ^ (∑ i : Fin zauner_n, (k.val >>> i.val) % 2)
         * ((Real.sqrt (zauner_d : ℝ))⁻¹ : ℂ) :=
@@ -243,7 +245,7 @@ private theorem transport_b_fiducial_apply (k : Fin zauner_d) :
 
 /-- Each transport amplitude has squared modulus `1/d`: the phase `ω_d^m`
     is a unit, and the shared scale `(√d)⁻¹` contributes `1/d`. -/
-private theorem amp_mul_star (m : ℕ) :
+theorem amp_mul_star (m : ℕ) :
     (omega_d zauner_d ^ m * ((Real.sqrt (zauner_d : ℝ))⁻¹ : ℂ))
       * star (omega_d zauner_d ^ m * ((Real.sqrt (zauner_d : ℝ))⁻¹ : ℂ))
       = (((zauner_d : ℝ)⁻¹ : ℝ) : ℂ) := by
@@ -282,7 +284,7 @@ theorem transport_preserves_norm_sq :
 
 /-- For register `i < 11`, the coordinate `2^i < 2048` carries bit `i` set:
     a valid index into ℂ^2048 used as the bit-`i`-present probe. -/
-private theorem two_pow_lt_zauner_d (i : Fin zauner_n) : 2 ^ i.val < zauner_d :=
+theorem two_pow_lt_zauner_d (i : Fin zauner_n) : 2 ^ i.val < zauner_d :=
   lt_of_lt_of_le (Nat.pow_lt_pow_right (by norm_num) i.isLt) (le_of_eq rfl)
 
 /-- The reduction (descent) map ψ: ℂ^2048 → B^⊕11. For each register `i` it
@@ -587,83 +589,83 @@ theorem evalf_character_obstruction (n : ℕ) (hn : 1 < n) :
 
 /-- Stage imscriptions (per-node cumulative type) for the 13-opcode protocol. -/
 -- Stage 0: VINIT — initial object, ground of distinction
-private def s0 : Imscription :=
+def s0 : Imscription :=
   { dim := array, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
 
 -- Stage 1: IMSCRIB — self-imscription of the grammar skeleton
-private def s1 : Imscription :=
+def s1 : Imscription :=
   { dim := array, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := measure, crit := woe, chir := fee, stoi := hung, prot := awe }
 
 -- Stage 2: IFIX — irreversible fixation #1
-private def s2 : Imscription :=
+def s2 : Imscription :=
   { dim := array, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := measure, crit := woe, chir := fee, stoi := hung, prot := ah }
 
 -- Stage 3: IFIX — irreversible fixation #2
-private def s3 : Imscription :=
+def s3 : Imscription :=
   { dim := array, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := measure, crit := woe, chir := fee, stoi := hung, prot := ah }
 
 -- Stage 4: FSPLIT — range decomposition
-private def s4 : Imscription :=
+def s4 : Imscription :=
   { dim := array, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := woe, chir := fee, stoi := hung, prot := ah }
 
 -- Stage 5: EVALT — criticality gate open
-private def s5 : Imscription :=
+def s5 : Imscription :=
   { dim := array, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := fee, stoi := hung, prot := ah }
 
 -- Stage 6: AFWD — forward morphism (bidirectional)
-private def s6 : Imscription :=
+def s6 : Imscription :=
   { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := fee, stoi := hung, prot := ah }
 
 -- Stage 7: CLINK — composition
-private def s7 : Imscription :=
+def s7 : Imscription :=
   { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := fee, stoi := hung, prot := ah }
 
 -- Stage 8: EVALF — chirality check
-private def s8 : Imscription :=
+def s8 : Imscription :=
   { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := sure, stoi := hung, prot := ah }
 
 -- Stage 9: ENGAGR — engage paradox, B-state
-private def s9 : Imscription :=
+def s9 : Imscription :=
   { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := sure, stoi := up, prot := ah }
 
 -- Stage 10: AREV — reverse morphism
-private def s10 : Imscription :=
+def s10 : Imscription :=
   { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := sure, stoi := up, prot := ah }
 
 -- Stage 11: FFUSE — fuse μ
-private def s11 : Imscription :=
+def s11 : Imscription :=
   { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := sure, stoi := hung, prot := ah }
 
 -- Stage 12: TANCH — terminal object
-private def s12 : Imscription :=
+def s12 : Imscription :=
   { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := sure, stoi := hung, prot := ah }
 
 /-- Label imscriptions (per-node delta) for the 13-opcode protocol. -/
-private def l0 : Imscription :=
+def l0 : Imscription :=
   { dim := array, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
-private def l1 : Imscription :=
+def l1 : Imscription :=
   { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := measure, crit := woe, chir := fee, stoi := hung, prot := awe }
-private def l2 : Imscription :=
+def l2 : Imscription :=
   { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := ah }
-private def l3 : Imscription :=
+def l3 : Imscription :=
   { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := ah }
-private def l4 : Imscription :=
+def l4 : Imscription :=
   { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := thigh, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
-private def l5 : Imscription :=
+def l5 : Imscription :=
   { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := monad, chir := fee, stoi := hung, prot := awe }
-private def l6 : Imscription :=
+def l6 : Imscription :=
   { dim := dead, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
-private def l7 : Imscription :=
+def l7 : Imscription :=
   { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
-private def l8 : Imscription :=
+def l8 : Imscription :=
   { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := sure, stoi := hung, prot := awe }
-private def l9 : Imscription :=
+def l9 : Imscription :=
   { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := up, prot := awe }
-private def l10 : Imscription :=
+def l10 : Imscription :=
   { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
-private def l11 : Imscription :=
+def l11 : Imscription :=
   { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
-private def l12 : Imscription :=
+def l12 : Imscription :=
   { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
 
 -- ================================================================

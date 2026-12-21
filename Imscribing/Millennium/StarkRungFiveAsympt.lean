@@ -1,8 +1,10 @@
 module
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
-import Imscribing.Millennium.StarkRungFiveTheta
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+public import Imscribing.Millennium.StarkRungFiveTheta
+
+@[expose] public section
 
 /-!
 # StarkRungFiveAsympt — real theta asymptotics bricks
@@ -152,7 +154,6 @@ theorem gaussSumInt_eq (a : ℝ) (ha : 0 < a) :
       ring
     rw [hsq]
   have h := tsum_int_eq_zero_add_two_mul_tsum_pnat heven (summable_gaussReal a ha)
-  simp only [] at h
   have h0 : exp (-π * a * ((0:ℤ) : ℝ) ^ 2) = 1 := by simp
   rw [h0] at h
   simp only [nsmul_eq_mul] at h

@@ -2,10 +2,12 @@
 -- Consciousness score implementation from Imscribing grammar (§VIII).
 
 module
-import Imscribing.Primitives.Core
-import Imscribing.Primitives.Imscription
-import Imscribing.Primitives.Catalog
-import Mathlib.Data.Real.Basic
+public import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Imscription
+public import Imscribing.Primitives.Catalog
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
 
 namespace Imscribing.Consciousness
 

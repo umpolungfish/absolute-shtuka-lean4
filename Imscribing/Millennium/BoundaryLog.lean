@@ -1,5 +1,7 @@
 module
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 open scoped Topology
 open Filter Finset Metric Function
@@ -10,7 +12,7 @@ namespace BoundaryBrick
 
 /-! ### Finset helper -/
 
-private theorem sumRangeAdd (f : ℕ → ℂ) (m n : ℕ) :
+theorem sumRangeAdd (f : ℕ → ℂ) (m n : ℕ) :
     ∑ x ∈ range (m + n), f x = (∑ x ∈ range m, f x) + ∑ x ∈ range n, f (m + x) := by
   induction n with
   | zero => simp
@@ -19,14 +21,14 @@ private theorem sumRangeAdd (f : ℕ → ℂ) (m n : ℕ) :
     rw [h, Finset.sum_range_succ, ih, Finset.sum_range_succ]
     abel
 
-private theorem honeDivSub {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) :
+theorem honeDivSub {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) :
     1 / x - 1 / y = (y - x) / (x * y) := by
   field_simp [hx, hy]
 
 /-! ### The boundary brick -/
 
 /-- The map `y ↦ y + 1/2` sends the left-neighborhood of `1/2` into the left-neighborhood of `1`. -/
-private theorem shiftTendsto : Tendsto (fun y : ℝ => y + 1/2) (𝓝[<](1/2:ℝ)) (𝓝[<](1:ℝ)) := by
+theorem shiftTendsto : Tendsto (fun y : ℝ => y + 1/2) (𝓝[<](1/2:ℝ)) (𝓝[<](1:ℝ)) := by
   refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
   · have h2 : Continuous (fun y : ℝ => y + 1/2) := continuous_id.add continuous_const
     have h3 : Tendsto (fun y : ℝ => y + 1/2) (𝓝 ((1:ℝ)/2)) (𝓝 ((1:ℝ)/2 + 1/2)) :=
@@ -38,7 +40,7 @@ private theorem shiftTendsto : Tendsto (fun y : ℝ => y + 1/2) (𝓝[<](1/2:ℝ
     linarith
 
 /-- The scalar factor `1/(y+1/2)` tends to `1` in `ℂ` as `y → 1/2` from below. -/
-private theorem invTendsto :
+theorem invTendsto :
     Tendsto (fun y : ℝ => Complex.ofReal (1 / (y + 1/2 : ℝ))) (𝓝[<](1/2:ℝ)) (𝓝 ((1:ℂ))) := by
   have hcon : ContinuousOn (fun y : ℝ => 1 / (y + 1/2)) (Set.Ioi (0:ℝ)) := by
     refine ContinuousOn.div continuousOn_const
@@ -54,7 +56,7 @@ private theorem invTendsto :
   exact (Complex.continuous_ofReal.continuousAt.tendsto.comp hc)
 
 /-- The interior log argument is continuous in `y`. -/
-private theorem subMulContinuous {u : ℂ} :
+theorem subMulContinuous {u : ℂ} :
     Continuous (fun y : ℝ => ((1:ℂ) - Complex.ofReal (y + 1/2) * u)) := by
   continuity
 

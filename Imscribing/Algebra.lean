@@ -3,11 +3,13 @@
 -- Lattice structure, weighted Euclidean distance, probes.
 
 module
-import Imscribing.Primitives.Core
-import Imscribing.Primitives.Imscription
-import Imscribing.Primitives.Crystal
-import Imscribing.Consciousness
-import Mathlib.Data.Real.Basic
+public import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Imscription
+public import Imscribing.Primitives.Crystal
+public import Imscribing.Consciousness
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
 
 namespace Imscribing.Primitives
 

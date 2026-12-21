@@ -11,11 +11,13 @@ CLINK atoms instantiated here:
 -/
 
 module
-import Mathlib
-import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Imscribing.Millennium.StarkClassNumberField
-import Imscribing.Millennium.StarkClassNumberCertificate
+public import Mathlib
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Imscribing.Millennium.StarkClassNumberField
+public import Imscribing.Millennium.StarkClassNumberCertificate
+
+@[expose] public section
 
 namespace Imscribing.Millennium.StarkClassNumberLink
 
@@ -79,7 +81,10 @@ noncomputable def omegaOCoords (a b : ℤ) : 𝓞 F :=
 
 lemma coe_omegaOCoords (a b : ℤ) :
     algebraMap (𝓞 F) F (omegaOCoords a b) = omegaCoords a b := by
-  simp [omegaOCoords, omegaCoords, omegaO]
+  change (algebraMap (𝓞 F) F) (algebraMap ℤ (𝓞 F) a + algebraMap ℤ (𝓞 F) b * omegaO) =
+    (a : F) + (b : F) * omegaF
+  rw [map_add, map_mul]
+  rfl
 
 lemma omegaOCoords_mul (a b c d : ℤ) :
     omegaOCoords a b * omegaOCoords c d =
@@ -331,6 +336,7 @@ lemma omega_mul_formSpan (f : ℕ × ℕ × ℤ) (hf : f ∈ reducedForms) :
       have hkdivF : (((f.2.1 : ℤ) / 2 : ℤ) : F) = (((f.2.1 / 2 : ℕ) : ℤ) : F) := by
         exact_mod_cast hkdiv
       rw [hkdivF]
+      push_cast at hkcF ⊢
       ring_nf at hw hkcF ⊢
       linear_combination hw + hkcF
     have heq : omegaO * al =

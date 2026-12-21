@@ -1,7 +1,9 @@
 module
-import Mathlib
-import Imscribing.Millennium.BoundaryLog
-import Imscribing.Millennium.StarkLogRung
+public import Mathlib
+public import Imscribing.Millennium.BoundaryLog
+public import Imscribing.Millennium.StarkLogRung
+
+@[expose] public section
 
 /-!
 # StarkCharFilter: the character filter over the roots of unity
@@ -26,7 +28,7 @@ open StarkLogRung
 /-! ## Folded helper lemmas -/
 
 /-- Finite sums of convergent sequences converge to the sum of the limits. -/
-private theorem tendsto_finset_sum {ι : Type*} {α : Type*} [TopologicalSpace α]
+theorem tendsto_finset_sum {ι : Type*} {α : Type*} [TopologicalSpace α]
     [AddCommMonoid α] [ContinuousAdd α] (s : Finset ι) (F : ι → ℕ → α) (x : ι → α)
     (h : ∀ i ∈ s, Filter.Tendsto (F i) Filter.atTop (𝓝 (x i))) :
     Filter.Tendsto (fun K => ∑ i ∈ s, F i K) Filter.atTop (𝓝 (∑ i ∈ s, x i)) := by
@@ -39,7 +41,7 @@ private theorem tendsto_finset_sum {ι : Type*} {α : Type*} [TopologicalSpace �
       (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
 /-- Real part of the boundary limit at a nontrivial root of unity, as a value. -/
-private theorem reLogRootExp {f : ℕ} (hf : 0 < f) {r : ℕ} (hr : 0 < r) (hrf : r < f) :
+theorem reLogRootExp {f : ℕ} (hf : 0 < f) {r : ℕ} (hr : 0 < r) (hrf : r < f) :
     (-(Complex.log (1 - rootExp r f))).re
       = -(Real.log (2 * Real.sin (Real.pi * (r : ℝ) / (f : ℝ)))) := by
   have hπ : (0:ℝ) < Real.pi := Real.pi_pos
@@ -62,7 +64,7 @@ private theorem reLogRootExp {f : ℕ} (hf : 0 < f) {r : ℕ} (hr : 0 < r) (hrf 
   rw [hexp, re_neg_log_one_sub_exp_mul_I hp hlt, hhalf]
 
 /-- Real part of a real-scalar multiple. -/
-private theorem reCLM_const_mul (a : ℝ) (z : ℂ) :
+theorem reCLM_const_mul (a : ℝ) (z : ℂ) :
     Complex.reCLM ((a : ℂ) * z) = a * Complex.reCLM z := by
   have hcoe : ∀ w : ℂ, Complex.reCLM w = w.re := fun _ => rfl
   rw [hcoe, hcoe]
@@ -106,7 +108,7 @@ theorem charFilterRealLimit {f : ℕ} [NeZero f] (hf : 0 < f) (χ : ZMod f → �
       Filter.atTop
       (𝓝 (Complex.reCLM (∑ j ∈ Finset.univ, ((χ j : ℝ) : ℂ) *
         -(Complex.log (1 - rootExp j.val f))))) := by
-    simpa only [Function.comp_apply] using
+    simpa [Function.comp_def] using
       Filter.Tendsto.comp hg.tendsto (charFilterLimit hf χ hχ0)
   have hval : ∀ j ∈ (Finset.univ : Finset (ZMod f)),
       Complex.reCLM (((χ j : ℝ) : ℂ) * -(Complex.log (1 - rootExp j.val f)))

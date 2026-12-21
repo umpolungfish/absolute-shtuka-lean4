@@ -19,11 +19,13 @@
 -- where SpinState = OrbitalState (reused from OrbitalBelnap.lean).
 
 module
-import Imscribing.Paraconsistent.OrbitalBelnap
-import Imscribing.Paraconsistent.Belnap
-import Imscribing.Primitives.Imscription
-import Mathlib.Data.Finset.Basic
-import Mathlib.Tactic
+public import Imscribing.Paraconsistent.OrbitalBelnap
+public import Imscribing.Paraconsistent.Belnap
+public import Imscribing.Primitives.Imscription
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Imscribing.Paraconsistent.Orbital
 open Imscribing.Paraconsistent

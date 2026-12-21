@@ -1,6 +1,8 @@
 module
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Imscribing.Millennium.StarkRungFourGaussSign
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Imscribing.Millennium.StarkRungFourGaussSign
+
+@[expose] public section
 
 /-!
 # StarkRungFiveTheta — the theta-transformation brick (foundation of the

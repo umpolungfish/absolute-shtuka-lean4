@@ -27,9 +27,11 @@
 -- IGProtocol arrow labels, endpoints, and tensor operands.
 
 module
-import Imscribing.Primitives.Imscription
-import Imscribing.CLINK
-import Imscribing.Consciousness
+public import Imscribing.Primitives.Imscription
+public import Imscribing.CLINK
+public import Imscribing.Consciousness
+
+@[expose] public section
 
 namespace Imscribing
 
@@ -99,7 +101,7 @@ def IGProtocol.isFrobenius : IGProtocol a b → Bool
 -- Reading: ∋^ˌ[ 𐑣 —(𐑾)→ 𐑥 —(𐑦)→ { 𐑷 | 𐑯 } ]_𐑫
 -- ─────────────────────────────────────────────────────────────────────────────
 
-private def litanyBase : Imscription := {
+def litanyBase : Imscription := {
   dim  := dead,       top  := judge,       rel  := ado
   pol  := church,        fid  := age,            kin  := egg
   gran := bib,        gram := measure,         crit := woe
@@ -118,9 +120,9 @@ def litany_nothing : Imscription := litanyBase
 def litany_self : Imscription := { litanyBase with pol := nun, chir := wool }
 
 -- Transition labels (dominant dimension annotates the arrow character):
-private def lbl_face : Imscription := { litanyBase with rel := ian }
+def lbl_face : Imscription := { litanyBase with rel := ian }
   -- ian label: bidirectional confrontation — I will face my fear
-private def lbl_witness : Imscription := { litanyBase with dim := if', top := are }
+def lbl_witness : Imscription := { litanyBase with dim := if', top := are }
   -- if' label: holographic witnessing — inner eye to see its path
 
 /-- The Litany Against Fear as a well-typed IGProtocol.

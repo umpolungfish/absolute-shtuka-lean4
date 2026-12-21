@@ -1,7 +1,9 @@
 module
-import Mathlib
-import Imscribing.Millennium.StarkClassNumberField
-import Imscribing.Millennium.SIC_D2048_StarkCharacter
+public import Mathlib
+public import Imscribing.Millennium.StarkClassNumberField
+public import Imscribing.Millennium.SIC_D2048_StarkCharacter
+
+@[expose] public section
 
 /-!
 # Ideal counting core for the Stark zeta factorization
@@ -205,7 +207,7 @@ theorem idealCnt_mul (m n : ℕ) (hcop : Nat.Coprime m n) :
         (Submodule.mem_sup_right ((le_sup_right : B ≤ I ⊔ B) hb))
     have hle2 : I ≤ (I ⊔ A) * (I ⊔ B) := by
       have h1 : I ≤ (I ⊔ A) ⊓ (I ⊔ B) := le_inf le_sup_left le_sup_left
-      rwa [Ideal.inf_eq_mul_of_isCoprime hcopAB] at h1
+      rwa [(Ideal.mul_eq_inf_of_isCoprime hcopAB).symm] at h1
     exact le_antisymm hle2 hle1
   have hstep : ∀ I : Ideal (𝓞 K), Ideal.absNorm I = m * n →
       Ideal.absNorm (I ⊔ A) = m ∧ Ideal.absNorm (I ⊔ B) = n := by
@@ -231,7 +233,6 @@ theorem idealCnt_mul (m n : ℕ) (hcop : Nat.Coprime m n) :
       rwa [gcd_mul_pow n m r (Nat.Coprime.symm hcop) hr] at hd
     have hprod : Ideal.absNorm (I ⊔ A) * Ideal.absNorm (I ⊔ B) = m * n := by
       have h1c := congrArg (fun J : Ideal (𝓞 K) => Ideal.absNorm J) (hrec I hI)
-      simp only [] at h1c
       rw [map_mul Ideal.absNorm] at h1c
       rw [← h1c, hI]
     have hprod' : Ideal.absNorm (I ⊔ B) * Ideal.absNorm (I ⊔ A) = n * m := by
@@ -257,7 +258,7 @@ theorem idealCnt_mul (m n : ℕ) (hcop : Nat.Coprime m n) :
       rw [map_mul Ideal.absNorm J₁ J₂, hJ₁, hJ₂]
     refine ⟨⟨J₁ * J₂, hnorm⟩, ?_⟩
     have hsupL : (J₁ * J₂) ⊔ A = J₁ := by
-      refine le_antisymm (sup_le Ideal.mul_le_right (hA_le J₁ hJ₁)) ?_
+      refine le_antisymm (sup_le Ideal.mul_le_left (hA_le J₁ hJ₁)) ?_
       intro x hx
       obtain ⟨a, ha, b, hb, hab⟩ := hbez
       have e1 : x = x * a + x * b := by
@@ -271,7 +272,7 @@ theorem idealCnt_mul (m n : ℕ) (hcop : Nat.Coprime m n) :
         Ideal.mul_le.mpr fun r hrs s hsb => Ideal.mul_mem_mul hrs (hB_le J₂ hJ₂ hsb)
       exact hJB (Ideal.mul_mem_mul hx hb)
     have hsupR : (J₁ * J₂) ⊔ B = J₂ := by
-      refine le_antisymm (sup_le Ideal.mul_le_left (hB_le J₂ hJ₂)) ?_
+      refine le_antisymm (sup_le Ideal.mul_le_right (hB_le J₂ hJ₂)) ?_
       intro x hx
       obtain ⟨a, ha, b, hb, hab⟩ := hbez
       have e1 : x = x * a + x * b := by

@@ -7,8 +7,10 @@
 --   𝓕₅ (5 values): T, P, ≺, K
 
 module
-import Mathlib.Order.Lattice
-import Mathlib.Order.BoundedOrder.Basic
+public import Mathlib.Order.Lattice
+public import Mathlib.Order.BoundedOrder.Basic
+
+@[expose] public section
 
 namespace Imscribing.Primitives
 

@@ -1,5 +1,7 @@
 module
-import Imscribing.Millennium.StarkRungFourContinued
+public import Imscribing.Millennium.StarkRungFourContinued
+
+@[expose] public section
 
 /-!
 # StarkRungFourGaussSign — the Gauss-sign brick (K3b)
@@ -40,24 +42,24 @@ namespace Imscribing.Millennium.StarkGaussSign
 /-! ## The positive square root of `con` -/
 
 /-- The positive square root of `con` inside `ℂ`. -/
-private def ciota : ℂ := ((Real.sqrt (con : ℝ) : ℝ) : ℂ)
+def ciota : ℂ := ((Real.sqrt (con : ℝ) : ℝ) : ℂ)
 
-private theorem ciota_re : ciota.re = Real.sqrt (con : ℝ) := by
+theorem ciota_re : ciota.re = Real.sqrt (con : ℝ) := by
   rw [ciota, Complex.ofReal_re]
 
-private theorem ciota_im_zero : ciota.im = 0 := by
+theorem ciota_im_zero : ciota.im = 0 := by
   rw [ciota, Complex.ofReal_im]
 
-private theorem ciota_eq : ciota = ((Real.sqrt (con : ℝ) : ℝ) : ℂ) := rfl
+theorem ciota_eq : ciota = ((Real.sqrt (con : ℝ) : ℝ) : ℂ) := rfl
 
-private theorem ciota_sq : ciota * ciota = (con : ℂ) := by
+theorem ciota_sq : ciota * ciota = (con : ℂ) := by
   rw [ciota_eq, ← Complex.ofReal_mul,
     Real.mul_self_sqrt (by exact_mod_cast con_pos.le), Complex.ofReal_natCast]
 
 /-! ## Small arithmetic and analytic helpers -/
 
 /-- `exp(2πi·r/f) ≠ 1` for a proper nonzero residue `r mod f`. -/
-private theorem rootExp_ne_one {f : ℕ} (hf : 1 < f) (r : ℕ) (hr : r % f ≠ 0) :
+theorem rootExp_ne_one {f : ℕ} (hf : 1 < f) (r : ℕ) (hr : r % f ≠ 0) :
     rootExp r f ≠ 1 := by
   haveI : NeZero f := ⟨by linarith⟩
   intro h1
@@ -101,14 +103,14 @@ private theorem rootExp_ne_one {f : ℕ} (hf : 1 < f) (r : ℕ) (hr : r % f ≠ 
 
 /-! ## The cast machinery -/
 
-private theorem castHom_val_mod {n p : ℕ} [NeZero n] (hp : p ∣ n) (x : ZMod n) :
+theorem castHom_val_mod {n p : ℕ} [NeZero n] (hp : p ∣ n) (x : ZMod n) :
     (ZMod.castHom hp (ZMod p) x).val = x.val % p := by
   have h1 : ZMod.castHom hp (ZMod p) x = ZMod.cast x := ZMod.castHom_apply x
   have h2 : ZMod.cast x = ((x.val : ℕ) : ZMod p) :=
     (ZMod.natCast_val (R := ZMod p) x).symm
   rw [h1, h2, ZMod.val_natCast]
 
-private theorem castHom_val_eq {n p : ℕ} [NeZero n] (hp : p ∣ n) (x y : ZMod n) :
+theorem castHom_val_eq {n p : ℕ} [NeZero n] (hp : p ∣ n) (x y : ZMod n) :
     ZMod.castHom hp (ZMod p) x = ZMod.castHom hp (ZMod p) y ↔ x.val % p = y.val % p := by
   haveI hnp : NeZero p :=
     ⟨Nat.ne_of_gt (Nat.pos_of_dvd_of_pos hp (Nat.pos_of_ne_zero (NeZero.ne n)))⟩
@@ -123,17 +125,17 @@ private theorem castHom_val_eq {n p : ℕ} [NeZero n] (hp : p ∣ n) (x y : ZMod
       exact h
     exact ZMod.val_injective p h1
 
-private theorem castHom_comp_gen {N p q : ℕ} (hp : p ∣ q) (hq : q ∣ N) (y : ZMod N) :
+theorem castHom_comp_gen {N p q : ℕ} (hp : p ∣ q) (hq : q ∣ N) (y : ZMod N) :
     ZMod.castHom hp (ZMod p) (ZMod.castHom hq (ZMod q) y)
       = ZMod.castHom (dvd_trans hp hq) (ZMod p) y := by
   exact congrArg (fun g : ZMod N →+* ZMod p => g y) (ZMod.castHom_comp hp hq)
 
 /-- Dependence of a function on `ZMod con` only through the cast into `ZMod d`. -/
-private def castDep (d : ℕ) (hd : d ∣ con) (f : ZMod con → ℂ) : Prop :=
+def castDep (d : ℕ) (hd : d ∣ con) (f : ZMod con → ℂ) : Prop :=
   ∀ x y : ZMod con,
     ZMod.castHom hd (ZMod d) x = ZMod.castHom hd (ZMod d) y → f x = f y
 
-private theorem castDep_trans {d e : ℕ} (hdc : d ∣ con) (hde : d ∣ e) (hee : e ∣ con)
+theorem castDep_trans {d e : ℕ} (hdc : d ∣ con) (hde : d ∣ e) (hee : e ∣ con)
     {f : ZMod con → ℂ} (hf : castDep d hdc f) : castDep e hee f := by
   intro x y hxy
   refine hf x y ?_
@@ -143,30 +145,30 @@ private theorem castDep_trans {d e : ℕ} (hdc : d ∣ con) (hde : d ∣ e) (hee
     _ = (y.val % e) % d := congrArg (fun a : ℕ => a % d) hxy'
     _ = y.val % d := Nat.mod_mod_of_dvd y.val hde
 
-private theorem castDep_mul {d : ℕ} (hd : d ∣ con) {f g : ZMod con → ℂ}
+theorem castDep_mul {d : ℕ} (hd : d ∣ con) {f g : ZMod con → ℂ}
     (hf : castDep d hd f) (hg : castDep d hd g) : castDep d hd (fun y => f y * g y) := by
   intro x y hxy
   show f x * g x = f y * g y
   rw [hf x y hxy, hg x y hxy]
 
 /-- The Legendre symbol at `p`, read on `ZMod con` through the cast. -/
-private def chiP (p : ℕ) : ZMod con → ℂ :=
+def chiP (p : ℕ) : ZMod con → ℂ :=
   fun y => ((jacobiSym (y.val : ℤ) p : ℤ) : ℂ)
 
-private theorem chiP_cast (p : ℕ) (hp : p ∣ con) (y : ZMod con) :
+theorem chiP_cast (p : ℕ) (hp : p ∣ con) (y : ZMod con) :
     chiP p y = ((jacobiSym (((ZMod.castHom hp (ZMod p)) y).val : ℤ) p : ℤ) : ℂ) := by
   rw [chiP, castHom_val_mod]
   have hmod : ((y.val % p : ℕ) : ℤ) = (y.val : ℤ) % (p : ℤ) := by push_cast; rfl
   rw [hmod, ← jacobiSym.mod_left (y.val : ℤ) p]
 
-private theorem chiP_dep (p : ℕ) (hp : p ∣ con) : castDep p hp (chiP p) := by
+theorem chiP_dep (p : ℕ) (hp : p ∣ con) : castDep p hp (chiP p) := by
   intro x y hxy
   have hv : x.val % p = y.val % p := by
     rw [← castHom_val_mod hp x, hxy, castHom_val_mod hp y]
   rw [chiP_cast p hp x, chiP_cast p hp y, castHom_val_mod, castHom_val_mod, hv]
 
 /-- Mathlib's standard additive character is the `rootExp` root of unity. -/
-private theorem stdAddChar_rootExp {N : ℕ} [NeZero N] (j : ZMod N) :
+theorem stdAddChar_rootExp {N : ℕ} [NeZero N] (j : ZMod N) :
     stdAddChar (N := N) j = rootExp j.val N := by
   have hj : ((j.val : ℤ) : ZMod N) = j := by simp
   have h1 := stdAddChar_coe (N := N) (j.val : ℤ)
@@ -177,7 +179,7 @@ private theorem stdAddChar_rootExp {N : ℕ} [NeZero N] (j : ZMod N) :
   ring_nf
 
 /-- Fiber decomposition of a finite sum: group the terms by the value of `h`. -/
-private theorem sum_fiber_eq {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β]
+theorem sum_fiber_eq {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β]
     (h : α → β) (F : α → ℂ) :
     ∑ x, F x = ∑ y, ∑ x ∈ Finset.univ.filter (fun x => h x = y), F x := by
   classical
@@ -197,7 +199,7 @@ residue class modulo `d`, where `d` is coprime to `m ≥ 2`, then
 `∑_x f(x)·ψ(x) = 0`: reindexing along the Chinese-remainder equivalence
 `ZMod (d*m) ≃ ZMod d × ZMod m` splits off the character sum over the second
 coordinate, which vanishes because `ψ ∘ (t ↦ (0, t))` is nontrivial at `t = 1`. -/
-private theorem sum_mul_stdAddChar_eq_zero {d m : ℕ} [NeZero (d * m)]
+theorem sum_mul_stdAddChar_eq_zero {d m : ℕ} [NeZero (d * m)]
     (hcop : Nat.Coprime d m) (hm : 1 < m)
     {f : ZMod (d * m) → ℂ}
     (hf : ∀ x y : ZMod (d * m), ZMod.castHom (Nat.dvd_mul_right d m) (ZMod d) x
@@ -293,16 +295,16 @@ private theorem sum_mul_stdAddChar_eq_zero {d m : ℕ} [NeZero (d * m)]
 /-! ## The square-root count and the chirp identity -/
 
 /-- The number of square roots of `y` in `ZMod N`. -/
-private def sqFiber (N : ℕ) [NeZero N] (y : ZMod N) : ℕ :=
+def sqFiber (N : ℕ) [NeZero N] (y : ZMod N) : ℕ :=
   Fintype.card {x : ZMod N // x ^ 2 = y}
 
-private theorem sqFiber_filter (N : ℕ) [NeZero N] (y : ZMod N) :
+theorem sqFiber_filter (N : ℕ) [NeZero N] (y : ZMod N) :
     (Finset.univ.filter (fun x : ZMod N => x ^ 2 = y)).card = sqFiber N y := by
   rw [← Fintype.card_coe (Finset.univ.filter (fun x : ZMod N => x ^ 2 = y) : Finset (ZMod N))]
   refine Fintype.card_congr (Equiv.subtypeEquiv (Equiv.refl (ZMod N)) fun x => ?_)
   simp [Finset.mem_filter]
 
-private theorem castHom_congr {n m : ℕ} [NeZero n] [NeZero m] (h₁ h₂ : m ∣ n) (y : ZMod n) :
+theorem castHom_congr {n m : ℕ} [NeZero n] [NeZero m] (h₁ h₂ : m ∣ n) (y : ZMod n) :
     ZMod.castHom h₁ (ZMod m) y = ZMod.castHom h₂ (ZMod m) y := by
   refine ZMod.val_injective m ?_
   rw [castHom_val_mod]
@@ -310,7 +312,7 @@ private theorem castHom_congr {n m : ℕ} [NeZero n] [NeZero m] (h₁ h₂ : m �
 /-- **CRT multiplicativity of the square-root count.**  Via the Chinese-remainder
 ring equivalence `ZMod (d*c) ≃ ZMod d × ZMod c`, a square root of `y` splits into
 a square root of each component, bijectively. -/
-private theorem sqFiber_mul {d c : ℕ} [NeZero d] [NeZero c] [NeZero (d * c)]
+theorem sqFiber_mul {d c : ℕ} [NeZero d] [NeZero c] [NeZero (d * c)]
     (hcop : Nat.Coprime d c) (y : ZMod (d * c)) :
     sqFiber (d * c) y
       = sqFiber d (ZMod.castHom (Nat.dvd_mul_right d c) (ZMod d) y)
@@ -352,7 +354,7 @@ private theorem sqFiber_mul {d c : ℕ} [NeZero d] [NeZero c] [NeZero (d * c)]
     Fintype.card_prod]
 
 /-- **Per-prime square-root count** (Euler criterion): `#{x² = y} = 1 + χ_p(y)`. -/
-private theorem sqFiber_prime (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (y : ZMod p) :
+theorem sqFiber_prime (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (y : ZMod p) :
     (sqFiber p y : ℂ) = 1 + ((jacobiSym (y.val : ℤ) p : ℤ) : ℂ) := by
   classical
   haveI : NeZero p := ⟨Nat.ne_of_gt (‹Fact p.Prime›.1.pos)⟩
@@ -377,7 +379,7 @@ private theorem sqFiber_prime (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (y : ZMod 
   ring
 
 /-- Per-prime count read on `ZMod con` through the cast into `ZMod p`. -/
-private theorem sqFiber_prime_con (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (hpcon : p ∣ con)
+theorem sqFiber_prime_con (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (hpcon : p ∣ con)
     (y : ZMod con) :
     (sqFiber p (ZMod.castHom hpcon (ZMod p) y) : ℂ) = 1 + chiP p y := by
   rw [sqFiber_prime p hp, castHom_val_mod]
@@ -386,7 +388,7 @@ private theorem sqFiber_prime_con (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (hpcon
   rw [hmod, ← jacobiSym.mod_left (y.val : ℤ) p]
 
 /-- The Legendre symbol is multiplicative in the modulus. -/
-private theorem chiP_mul (d c : ℕ) [NeZero d] [NeZero c] (y : ZMod con) :
+theorem chiP_mul (d c : ℕ) [NeZero d] [NeZero c] (y : ZMod con) :
     chiP d y * chiP c y = chiP (d * c) y := by
   simp only [chiP]
   rw [jacobiSym.mul_right (y.val : ℤ) d c]
@@ -394,7 +396,7 @@ private theorem chiP_mul (d c : ℕ) [NeZero d] [NeZero c] (y : ZMod con) :
   rfl
 
 /-- Dependence of `y ↦ J(y.val | d)` through the cast into `ZMod d`. -/
-private theorem chiP_dc_dep {d c : ℕ} [NeZero (d * c)] (x y : ZMod (d * c)) :
+theorem chiP_dc_dep {d c : ℕ} [NeZero (d * c)] (x y : ZMod (d * c)) :
     ZMod.castHom (Nat.dvd_mul_right d c) (ZMod d) x
       = ZMod.castHom (Nat.dvd_mul_right d c) (ZMod d) y
     → (((jacobiSym (x.val : ℤ) d : ℤ) : ℂ)) = (((jacobiSym (y.val : ℤ) d : ℤ) : ℂ)) := by
@@ -409,7 +411,7 @@ private theorem chiP_dc_dep {d c : ℕ} [NeZero (d * c)] (x y : ZMod (d * c)) :
 
 /-- Divisor-vanishing, `con`-direct form: for `con = d * c` with `d` coprime to
 `c ≥ 2`, the character-weighted sum of the Legendre symbol at `d` vanishes. -/
-private theorem sum_chiP_mul_stdAddChar_eq_zero {d c : ℕ} [NeZero d] [NeZero c]
+theorem sum_chiP_mul_stdAddChar_eq_zero {d c : ℕ} [NeZero d] [NeZero c]
     (hdc : con = d * c) (hcop : Nat.Coprime d c) (hm : 1 < c) :
     ∑ y : ZMod con, chiP d y * stdAddChar (N := con) y = 0 := by
   haveI hNdc : NeZero (d * c) := ⟨fun h => con_ne_zero (by rw [hdc, h])⟩
@@ -449,7 +451,7 @@ private theorem sum_chiP_mul_stdAddChar_eq_zero {d c : ℕ} [NeZero d] [NeZero c
 
 /-- Pointwise expansion of the square-root count product into the sixteen
 Jacobi-symbol terms indexed by the divisors of `con`. -/
-private theorem chirp_expand (y : ZMod con) :
+theorem chirp_expand (y : ZMod con) :
     (1 + chiP 3 y) * (1 + chiP 5 y) * (1 + chiP 409 y) * (1 + chiP 683 y)
       = 1 + chiP 3 y + chiP 5 y + chiP 409 y + chiP 683 y
         + chiP 3 y * chiP 5 y + chiP 3 y * chiP 409 y + chiP 3 y * chiP 683 y
@@ -460,7 +462,7 @@ private theorem chirp_expand (y : ZMod con) :
   ring
 
 /-- The standard additive character is nonzero. -/
-private theorem stdAddChar_ne_zero (N : ℕ) [NeZero N] (hf : 1 < N) :
+theorem stdAddChar_ne_zero (N : ℕ) [NeZero N] (hf : 1 < N) :
     (stdAddChar (N := N)) ≠ 0 := by
   rw [AddChar.ne_zero_iff]
   refine ⟨((1 : ℕ) : ZMod N), fun h1 => ?_⟩

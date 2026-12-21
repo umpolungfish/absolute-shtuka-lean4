@@ -1,7 +1,9 @@
 module
-import Mathlib
-import Imscribing.Millennium.SIC_D12_ExistenceRing
-import Imscribing.Millennium.SIC_POVM_Stark
+public import Mathlib
+public import Imscribing.Millennium.SIC_D12_ExistenceRing
+public import Imscribing.Millennium.SIC_POVM_Stark
+
+@[expose] public section
 
 /-!
 # SIC_D12_Embedding - the capstone
@@ -58,7 +60,7 @@ lemma k16_eval_rat (q : ℚ) : k16Poly.eval ((q : ℚ) : ℝ) =
     ((q^16 - 10*q^14 + 40*q^12 - 90*q^10 + 126*q^8 - 96*q^6 + 25*q^4 + 2*q^2 + 1 : ℚ) : ℝ) := by
   rw [k16_eval]; push_cast; ring
 
-private lemma k16_poly_pos_of_int (a : ℤ) (d : ℕ) (hd : 0 < d)
+lemma k16_poly_pos_of_int (a : ℤ) (d : ℕ) (hd : 0 < d)
     (h : (0 : ℤ) < a^16 - 10*a^14*(d:ℤ)^2 + 40*a^12*(d:ℤ)^4 - 90*a^10*(d:ℤ)^6
         + 126*a^8*(d:ℤ)^8 - 96*a^6*(d:ℤ)^10 + 25*a^4*(d:ℤ)^12 + 2*a^2*(d:ℤ)^14 + (d:ℤ)^16) :
     (0 : ℚ) < ((a : ℚ) / d)^16 - 10*((a : ℚ) / d)^14 + 40*((a : ℚ) / d)^12 - 90*((a : ℚ) / d)^10
@@ -78,7 +80,7 @@ private lemma k16_poly_pos_of_int (a : ℤ) (d : ℕ) (hd : 0 < d)
   rw [heq]
   exact hq
 
-private lemma k16_poly_neg_of_int (a : ℤ) (d : ℕ) (hd : 0 < d)
+lemma k16_poly_neg_of_int (a : ℤ) (d : ℕ) (hd : 0 < d)
     (h : a^16 - 10*a^14*(d:ℤ)^2 + 40*a^12*(d:ℤ)^4 - 90*a^10*(d:ℤ)^6
         + 126*a^8*(d:ℤ)^8 - 96*a^6*(d:ℤ)^10 + 25*a^4*(d:ℤ)^12 + 2*a^2*(d:ℤ)^14 + (d:ℤ)^16 < (0 : ℤ)) :
     ((a : ℚ) / d)^16 - 10*((a : ℚ) / d)^14 + 40*((a : ℚ) / d)^12 - 90*((a : ℚ) / d)^10
@@ -548,7 +550,7 @@ lemma abs_evalQR_le (x B : ℝ) (hB : |x| ≤ B) (v : List ℚ) :
     have h3 : ((|c| : ℚ) : ℝ) = |(c:ℝ)| := Rat.cast_abs c
     linarith [h3.ge, h3.le]
 
-private lemma cert_pos_of_eval {v : List ℚ} {q : List ℚ} {pm : ℚ}
+lemma cert_pos_of_eval {v : List ℚ} {q : List ℚ} {pm : ℚ}
     (hval : evalR v = (g0 - ((certMid:ℚ):ℝ)) * evalQR g0 q + ((pm:ℚ):ℝ))
     (hmargin : 0 < pm - certHw * evalQQ certB (q.map (fun c => |c|))) :
     0 < evalR v := by
@@ -592,13 +594,13 @@ lemma evalR_kscale (c : ℚ) (v : K16) : evalR (kscale c v) = (c:ℝ) * evalR v 
 
 /-! ## 3d. Fast kernel-decidable integer-scaled ring `K16Z` -/
 
-@[irreducible] private def gcdSafe : ℕ → ℕ → ℕ → ℕ
+@[irreducible] def gcdSafe : ℕ → ℕ → ℕ → ℕ
   | 0, _, _ => 1
   | fuel + 1, a, b =>
     if a == 0 then b
     else gcdSafe fuel (b % a) a
 
-private lemma gcdSafe_pos (fuel a b : ℕ) (hb : 0 < b) : 0 < gcdSafe fuel a b := by
+lemma gcdSafe_pos (fuel a b : ℕ) (hb : 0 < b) : 0 < gcdSafe fuel a b := by
   induction fuel generalizing a b with
   | zero => simp [gcdSafe]
   | succ k ih =>
@@ -608,7 +610,7 @@ private lemma gcdSafe_pos (fuel a b : ℕ) (hb : 0 < b) : 0 < gcdSafe fuel a b :
     · have ha0 : a ≠ 0 := fun h => by simp [h] at ha
       exact ih (b % a) a (Nat.pos_of_ne_zero ha0)
 
-private lemma gcdSafe_dvd (fuel a b : ℕ) :
+lemma gcdSafe_dvd (fuel a b : ℕ) :
     gcdSafe fuel a b ∣ a ∧ gcdSafe fuel a b ∣ b := by
   induction fuel generalizing a b with
   | zero => unfold gcdSafe; exact ⟨one_dvd a, one_dvd b⟩
@@ -623,7 +625,7 @@ private lemma gcdSafe_dvd (fuel a b : ℕ) :
       conv_rhs => rw [hdiv]
       exact Nat.dvd_add (Nat.dvd_trans hd2 (Nat.dvd_mul_right a (b / a))) hd1
 
-private structure E8 where
+structure E8 where
   c0 : ℤ
   c1 : ℤ
   c2 : ℤ
@@ -634,31 +636,31 @@ private structure E8 where
   c7 : ℤ
 deriving DecidableEq
 
-private def zeroE8 : E8 := ⟨0, 0, 0, 0, 0, 0, 0, 0⟩
+def zeroE8 : E8 := ⟨0, 0, 0, 0, 0, 0, 0, 0⟩
 
-private def isZeroE8 (e : E8) : Bool :=
+def isZeroE8 (e : E8) : Bool :=
   e.c0 == 0 && e.c1 == 0 && e.c2 == 0 && e.c3 == 0 &&
   e.c4 == 0 && e.c5 == 0 && e.c6 == 0 && e.c7 == 0
 
-private def addE8 (a b : E8) : E8 :=
+def addE8 (a b : E8) : E8 :=
   ⟨a.c0 + b.c0, a.c1 + b.c1, a.c2 + b.c2, a.c3 + b.c3,
    a.c4 + b.c4, a.c5 + b.c5, a.c6 + b.c6, a.c7 + b.c7⟩
 
-private def subE8 (a b : E8) : E8 :=
+def subE8 (a b : E8) : E8 :=
   ⟨a.c0 - b.c0, a.c1 - b.c1, a.c2 - b.c2, a.c3 - b.c3,
    a.c4 - b.c4, a.c5 - b.c5, a.c6 - b.c6, a.c7 - b.c7⟩
 
-private def addScaleE8 (a : E8) (sa : ℤ) (b : E8) (sb : ℤ) : E8 :=
+def addScaleE8 (a : E8) (sa : ℤ) (b : E8) (sb : ℤ) : E8 :=
   ⟨sa * a.c0 + sb * b.c0, sa * a.c1 + sb * b.c1,
    sa * a.c2 + sb * b.c2, sa * a.c3 + sb * b.c3,
    sa * a.c4 + sb * b.c4, sa * a.c5 + sb * b.c5,
    sa * a.c6 + sb * b.c6, sa * a.c7 + sb * b.c7⟩
 
-private def scaleE8 (c : ℤ) (a : E8) : E8 :=
+def scaleE8 (c : ℤ) (a : E8) : E8 :=
   ⟨c * a.c0, c * a.c1, c * a.c2, c * a.c3,
    c * a.c4, c * a.c5, c * a.c6, c * a.c7⟩
 
-private def shiftX8 (e : E8) : E8 :=
+def shiftX8 (e : E8) : E8 :=
   ⟨-e.c7,
    e.c0 - 2 * e.c7,
    e.c1 - 25 * e.c7,
@@ -668,7 +670,7 @@ private def shiftX8 (e : E8) : E8 :=
    e.c5 - 40 * e.c7,
    e.c6 + 10 * e.c7⟩
 
-private def mul8 (a b : E8) : E8 :=
+def mul8 (a b : E8) : E8 :=
   let p0  := a.c0 * b.c0
   let p1  := a.c0 * b.c1 + a.c1 * b.c0
   let p2  := a.c0 * b.c2 + a.c1 * b.c1 + a.c2 * b.c0
@@ -688,36 +690,36 @@ private def mul8 (a b : E8) : E8 :=
   let hi1 : E8 := ⟨0, p8, p9, p10, p11, p12, p13, p14⟩
   addE8 lo (shiftX8 (shiftX8 (shiftX8 (shiftX8 (shiftX8 (shiftX8 (shiftX8 hi1)))))))
 
-private noncomputable def evalE8 (x : ℂ) (e : E8) : ℂ :=
+noncomputable def evalE8 (x : ℂ) (e : E8) : ℂ :=
   (e.c0 : ℂ) + x * ((e.c1 : ℂ) + x * ((e.c2 : ℂ) + x * ((e.c3 : ℂ) +
     x * ((e.c4 : ℂ) + x * ((e.c5 : ℂ) + x * ((e.c6 : ℂ) + x * (e.c7 : ℂ)))))))
 
-private lemma evalE8_zero (x : ℂ) : evalE8 x zeroE8 = 0 := by
+lemma evalE8_zero (x : ℂ) : evalE8 x zeroE8 = 0 := by
   simp [evalE8, zeroE8]
 
-private lemma isZeroE8_sound (x : ℂ) (e : E8) (h : isZeroE8 e = true) :
+lemma isZeroE8_sound (x : ℂ) (e : E8) (h : isZeroE8 e = true) :
     evalE8 x e = 0 := by
   simp only [isZeroE8, Bool.and_eq_true, beq_iff_eq] at h
   rcases h with ⟨⟨⟨⟨⟨⟨⟨h0, h1⟩, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩
   simp [evalE8, h0, h1, h2, h3, h4, h5, h6, h7]
 
-private lemma evalE8_addE8 (x : ℂ) (a b : E8) :
+lemma evalE8_addE8 (x : ℂ) (a b : E8) :
     evalE8 x (addE8 a b) = evalE8 x a + evalE8 x b := by
   simp only [evalE8, addE8]; push_cast; ring
 
-private lemma evalE8_subE8 (x : ℂ) (a b : E8) :
+lemma evalE8_subE8 (x : ℂ) (a b : E8) :
     evalE8 x (subE8 a b) = evalE8 x a - evalE8 x b := by
   simp only [evalE8, subE8]; push_cast; ring
 
-private lemma evalE8_addScaleE8 (x : ℂ) (a : E8) (sa : ℤ) (b : E8) (sb : ℤ) :
+lemma evalE8_addScaleE8 (x : ℂ) (a : E8) (sa : ℤ) (b : E8) (sb : ℤ) :
     evalE8 x (addScaleE8 a sa b sb) = (sa : ℂ) * evalE8 x a + (sb : ℂ) * evalE8 x b := by
   simp only [evalE8, addScaleE8]; push_cast; ring
 
-private lemma evalE8_scaleE8 (x : ℂ) (c : ℤ) (a : E8) :
+lemma evalE8_scaleE8 (x : ℂ) (c : ℤ) (a : E8) :
     evalE8 x (scaleE8 c a) = (c : ℂ) * evalE8 x a := by
   simp only [evalE8, scaleE8]; push_cast; ring
 
-private lemma g0C_sq_pow8 :
+lemma g0C_sq_pow8 :
     ((g0C : ℂ) ^ 2) ^ 8 = 10 * ((g0C : ℂ) ^ 2) ^ 7 - 40 * ((g0C : ℂ) ^ 2) ^ 6
       + 90 * ((g0C : ℂ) ^ 2) ^ 5 - 126 * ((g0C : ℂ) ^ 2) ^ 4 + 96 * ((g0C : ℂ) ^ 2) ^ 3
       - 25 * ((g0C : ℂ) ^ 2) ^ 2 - 2 * ((g0C : ℂ) ^ 2) - 1 := by
@@ -725,13 +727,13 @@ private lemma g0C_sq_pow8 :
   rw [evalK16Hi_redVec_val] at h
   linear_combination h
 
-private lemma evalE8_shiftX8 (e : E8) :
+lemma evalE8_shiftX8 (e : E8) :
     evalE8 (g0C ^ 2) (shiftX8 e) = g0C ^ 2 * evalE8 (g0C ^ 2) e := by
   simp only [evalE8, shiftX8]
   push_cast
   linear_combination -(e.c7 : ℂ) * g0C_sq_pow8
 
-private lemma evalE8_mul8 (a b : E8) :
+lemma evalE8_mul8 (a b : E8) :
     evalE8 (g0C ^ 2) (mul8 a b) = evalE8 (g0C ^ 2) a * evalE8 (g0C ^ 2) b := by
   dsimp only [mul8]
   rw [evalE8_addE8]
@@ -740,35 +742,35 @@ private lemma evalE8_mul8 (a b : E8) :
   push_cast
   ring
 
-private structure K16Z where
+structure K16Z where
   even : E8
   odd  : E8
   den  : ℕ
 deriving DecidableEq
 
-private structure K16Z.Valid (v : K16Z) : Prop where
+structure K16Z.Valid (v : K16Z) : Prop where
   den_pos : 0 < v.den
 
-private def zeroK16Z : K16Z := ⟨zeroE8, zeroE8, 1⟩
-private def oneK16Z : K16Z := ⟨⟨1, 0, 0, 0, 0, 0, 0, 0⟩, zeroE8, 1⟩
+def zeroK16Z : K16Z := ⟨zeroE8, zeroE8, 1⟩
+def oneK16Z : K16Z := ⟨⟨1, 0, 0, 0, 0, 0, 0, 0⟩, zeroE8, 1⟩
 
-private def isZeroKZ (v : K16Z) : Bool :=
+def isZeroKZ (v : K16Z) : Bool :=
   isZeroE8 v.even && isZeroE8 v.odd
 
-private def isOneKZ (v : K16Z) : Bool :=
+def isOneKZ (v : K16Z) : Bool :=
   v.den != 0 &&
   v.even.c0 == (v.den : ℤ) &&
   v.even.c1 == 0 && v.even.c2 == 0 && v.even.c3 == 0 &&
   v.even.c4 == 0 && v.even.c5 == 0 && v.even.c6 == 0 && v.even.c7 == 0 &&
   isZeroE8 v.odd
 
-private def kscaleZ (c : ℤ) (v : K16Z) : K16Z :=
+def kscaleZ (c : ℤ) (v : K16Z) : K16Z :=
   { v with even := scaleE8 c v.even, odd := scaleE8 c v.odd }
 
-private def div2Z (v : K16Z) : K16Z :=
+def div2Z (v : K16Z) : K16Z :=
   { v with den := 2 * v.den }
 
-@[irreducible] private def kaddZ (x y : K16Z) : K16Z :=
+@[irreducible] def kaddZ (x y : K16Z) : K16Z :=
   if x.den == y.den then
     { even := addE8 x.even y.even, odd := addE8 x.odd y.odd, den := x.den }
   else
@@ -779,7 +781,7 @@ private def div2Z (v : K16Z) : K16Z :=
       odd  := addScaleE8 x.odd  (sx : ℤ) y.odd  (sy : ℤ)
       den  := sx * x.den }
 
-@[irreducible] private def kmulZ (a b : K16Z) : K16Z :=
+@[irreducible] def kmulZ (a b : K16Z) : K16Z :=
   if (isZeroE8 a.even && isZeroE8 a.odd) || (isZeroE8 b.even && isZeroE8 b.odd) then
     zeroK16Z
   else if isOneKZ a then b
@@ -802,10 +804,10 @@ private def div2Z (v : K16Z) : K16Z :=
     let pm := mul8 (addE8 a.even a.odd) (addE8 b.even b.odd)
     ⟨addE8 pe (shiftX8 po), subE8 (subE8 pm pe) po, a.den * b.den⟩
 
-@[irreducible] private def gcdAcc (g : ℕ) (z : ℤ) : ℕ :=
+@[irreducible] def gcdAcc (g : ℕ) (z : ℤ) : ℕ :=
   if g ≤ 1 then g else if z = 0 then g else gcdSafe 256 z.natAbs g
 
-@[irreducible] private def gcdE8 (g : ℕ) (e : E8) : ℕ :=
+@[irreducible] def gcdE8 (g : ℕ) (e : E8) : ℕ :=
   let g1 := gcdAcc g  e.c0
   let g2 := gcdAcc g1 e.c1
   let g3 := gcdAcc g2 e.c2
@@ -815,27 +817,27 @@ private def div2Z (v : K16Z) : K16Z :=
   let g7 := gcdAcc g6 e.c6
   gcdAcc g7 e.c7
 
-private def divE8 (e : E8) (g : ℤ) : E8 :=
+def divE8 (e : E8) (g : ℤ) : E8 :=
   ⟨e.c0 / g, e.c1 / g, e.c2 / g, e.c3 / g,
    e.c4 / g, e.c5 / g, e.c6 / g, e.c7 / g⟩
 
-@[irreducible] private def reduceDen (v : K16Z) : K16Z :=
+@[irreducible] def reduceDen (v : K16Z) : K16Z :=
   let g := gcdE8 (gcdE8 v.den v.even) v.odd
   if g ≤ 1 then v
   else { even := divE8 v.even (g : ℤ), odd := divE8 v.odd (g : ℤ), den := v.den / g }
 
-private noncomputable def evalK16Z (g : ℂ) (v : K16Z) : ℂ :=
+noncomputable def evalK16Z (g : ℂ) (v : K16Z) : ℂ :=
   ((v.den : ℂ)⁻¹) * (evalE8 (g ^ 2) v.even + g * evalE8 (g ^ 2) v.odd)
 
-private lemma evalK16Z_zero (g : ℂ) : evalK16Z g zeroK16Z = 0 := by
+lemma evalK16Z_zero (g : ℂ) : evalK16Z g zeroK16Z = 0 := by
   simp [evalK16Z, zeroK16Z, evalE8_zero]
 
-private lemma isZeroKZ_sound (g : ℂ) (v : K16Z) (h : isZeroKZ v = true) :
+lemma isZeroKZ_sound (g : ℂ) (v : K16Z) (h : isZeroKZ v = true) :
     evalK16Z g v = 0 := by
   simp only [isZeroKZ, Bool.and_eq_true] at h
   simp only [evalK16Z, isZeroE8_sound _ _ h.1, isZeroE8_sound _ _ h.2, mul_zero, add_zero]
 
-private lemma isOneKZ_sound (g : ℂ) (v : K16Z) (h : isOneKZ v = true) :
+lemma isOneKZ_sound (g : ℂ) (v : K16Z) (h : isOneKZ v = true) :
     evalK16Z g v = 1 := by
   simp only [isOneKZ, Bool.and_eq_true, bne_iff_ne, beq_iff_eq] at h
   rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨hden, h0⟩, h1⟩, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, hodd⟩
@@ -847,17 +849,17 @@ private lemma isOneKZ_sound (g : ℂ) (v : K16Z) (h : isOneKZ v = true) :
   simp only [mul_zero, add_zero]
   field_simp [hdnz]
 
-private lemma zeroK16Z_valid : zeroK16Z.Valid := ⟨by simp [zeroK16Z]⟩
-private lemma oneK16Z_valid : oneK16Z.Valid := ⟨by simp [oneK16Z]⟩
+lemma zeroK16Z_valid : zeroK16Z.Valid := ⟨by simp [zeroK16Z]⟩
+lemma oneK16Z_valid : oneK16Z.Valid := ⟨by simp [oneK16Z]⟩
 
-private lemma kscaleZ_valid (c : ℤ) (v : K16Z) (hv : v.Valid) : (kscaleZ c v).Valid := ⟨hv.den_pos⟩
-private lemma div2Z_valid (v : K16Z) (hv : v.Valid) : (div2Z v).Valid := by
+lemma kscaleZ_valid (c : ℤ) (v : K16Z) (hv : v.Valid) : (kscaleZ c v).Valid := ⟨hv.den_pos⟩
+lemma div2Z_valid (v : K16Z) (hv : v.Valid) : (div2Z v).Valid := by
   refine ⟨?_⟩
   have hv' := hv.den_pos
   dsimp only [div2Z]
   omega
 
-private lemma kaddZ_valid (x y : K16Z) (hx : x.Valid) (hy : y.Valid) : (kaddZ x y).Valid := by
+lemma kaddZ_valid (x y : K16Z) (hx : x.Valid) (hy : y.Valid) : (kaddZ x y).Valid := by
   refine ⟨?_⟩
   have hx' := hx.den_pos
   have hy' := hy.den_pos
@@ -870,7 +872,7 @@ private lemma kaddZ_valid (x y : K16Z) (hx : x.Valid) (hy : y.Valid) : (kaddZ x 
     have hsx_pos : 0 < y.den / d := Nat.div_pos (Nat.le_of_dvd hy' hg2) hd_pos
     exact Nat.mul_pos hsx_pos hx'
 
-private lemma kmulZ_valid (a b : K16Z) (ha : a.Valid) (hb : b.Valid) : (kmulZ a b).Valid := by
+lemma kmulZ_valid (a b : K16Z) (ha : a.Valid) (hb : b.Valid) : (kmulZ a b).Valid := by
   have ha' := ha.den_pos
   have hb' := hb.den_pos
   unfold kmulZ
@@ -880,19 +882,19 @@ private lemma kmulZ_valid (a b : K16Z) (ha : a.Valid) (hb : b.Valid) : (kmulZ a 
     | exact hb
     | exact ⟨Nat.mul_pos ha' hb'⟩
 
-private lemma evalK16Z_kscaleZ (g : ℂ) (c : ℤ) (v : K16Z) :
+lemma evalK16Z_kscaleZ (g : ℂ) (c : ℤ) (v : K16Z) :
     evalK16Z g (kscaleZ c v) = (c : ℂ) * evalK16Z g v := by
   simp only [evalK16Z, kscaleZ, evalE8_scaleE8]
   ring
 
-private lemma evalK16Z_div2Z (g : ℂ) (v : K16Z) :
+lemma evalK16Z_div2Z (g : ℂ) (v : K16Z) :
     evalK16Z g (div2Z v) = (1 / 2 : ℂ) * evalK16Z g v := by
   simp only [evalK16Z, div2Z]
   rw [Nat.cast_mul, mul_inv]
   push_cast
   ring
 
-private lemma evalK16Z_kaddZ (g : ℂ) (x y : K16Z) (hx : x.Valid) (hy : y.Valid) :
+lemma evalK16Z_kaddZ (g : ℂ) (x y : K16Z) (hx : x.Valid) (hy : y.Valid) :
     evalK16Z g (kaddZ x y) = evalK16Z g x + evalK16Z g y := by
   have hx := hx.den_pos
   have hy := hy.den_pos
@@ -922,7 +924,7 @@ private lemma evalK16Z_kaddZ (g : ℂ) (x y : K16Z) (hx : x.Valid) (hy : y.Valid
     field_simp [hx0, hy0, hsx0]
     linear_combination -(evalE8 (g ^ 2) y.even + g * evalE8 (g ^ 2) y.odd) * hden_eqC
 
-private lemma evalK16Z_kmulZ (a b : K16Z) (ha : a.Valid) (hb : b.Valid) :
+lemma evalK16Z_kmulZ (a b : K16Z) (ha : a.Valid) (hb : b.Valid) :
     evalK16Z g0C (kmulZ a b) = evalK16Z g0C a * evalK16Z g0C b := by
   have ha := ha.den_pos
   have hb := hb.den_pos
@@ -960,14 +962,14 @@ private lemma evalK16Z_kmulZ (a b : K16Z) (ha : a.Valid) (hb : b.Valid) :
   · simp only [evalK16Z, evalE8_addE8, evalE8_subE8, evalE8_shiftX8, evalE8_mul8, Nat.cast_mul]
     field_simp [ha0, hb0]; try ring
 
-private lemma gcdAcc_dvd_left (g : ℕ) (z : ℤ) : gcdAcc g z ∣ g := by
+lemma gcdAcc_dvd_left (g : ℕ) (z : ℤ) : gcdAcc g z ∣ g := by
   unfold gcdAcc
   split_ifs
   · exact dvd_refl g
   · exact dvd_refl g
   · exact (gcdSafe_dvd 256 z.natAbs g).2
 
-private lemma gcdAcc_dvd_right {g : ℕ} (hg : 0 < g) (z : ℤ) : gcdAcc g z ∣ z.natAbs := by
+lemma gcdAcc_dvd_right {g : ℕ} (hg : 0 < g) (z : ℤ) : gcdAcc g z ∣ z.natAbs := by
   unfold gcdAcc
   split_ifs with h1 h2
   · have : g = 1 := by omega
@@ -975,14 +977,14 @@ private lemma gcdAcc_dvd_right {g : ℕ} (hg : 0 < g) (z : ℤ) : gcdAcc g z ∣
   · subst h2; simp
   · exact (gcdSafe_dvd 256 z.natAbs g).1
 
-private lemma gcdAcc_pos {g : ℕ} (hg : 0 < g) (z : ℤ) : 0 < gcdAcc g z := by
+lemma gcdAcc_pos {g : ℕ} (hg : 0 < g) (z : ℤ) : 0 < gcdAcc g z := by
   unfold gcdAcc
   split_ifs
   · exact hg
   · exact hg
   · exact gcdSafe_pos 256 z.natAbs g hg
 
-private lemma gcdE8_dvd_init (g : ℕ) (e : E8) : gcdE8 g e ∣ g := by
+lemma gcdE8_dvd_init (g : ℕ) (e : E8) : gcdE8 g e ∣ g := by
   unfold gcdE8
   exact Nat.dvd_trans (gcdAcc_dvd_left _ _)
     (Nat.dvd_trans (gcdAcc_dvd_left _ _)
@@ -992,12 +994,12 @@ private lemma gcdE8_dvd_init (g : ℕ) (e : E8) : gcdE8 g e ∣ g := by
     (Nat.dvd_trans (gcdAcc_dvd_left _ _)
     (Nat.dvd_trans (gcdAcc_dvd_left _ _) (gcdAcc_dvd_left _ _)))))))
 
-private lemma gcdE8_pos {g : ℕ} (hg : 0 < g) (e : E8) : 0 < gcdE8 g e := by
+lemma gcdE8_pos {g : ℕ} (hg : 0 < g) (e : E8) : 0 < gcdE8 g e := by
   unfold gcdE8
   exact gcdAcc_pos (gcdAcc_pos (gcdAcc_pos (gcdAcc_pos
     (gcdAcc_pos (gcdAcc_pos (gcdAcc_pos (gcdAcc_pos hg _) _) _) _) _) _) _) _
 
-private lemma gcdE8_dvd_all {g : ℕ} (hg : 0 < g) (e : E8) :
+lemma gcdE8_dvd_all {g : ℕ} (hg : 0 < g) (e : E8) :
     gcdE8 g e ∣ e.c0.natAbs ∧ gcdE8 g e ∣ e.c1.natAbs ∧
     gcdE8 g e ∣ e.c2.natAbs ∧ gcdE8 g e ∣ e.c3.natAbs ∧
     gcdE8 g e ∣ e.c4.natAbs ∧ gcdE8 g e ∣ e.c5.natAbs ∧
@@ -1040,7 +1042,7 @@ private lemma gcdE8_dvd_all {g : ℕ} (hg : 0 < g) (e : E8) :
           Nat.dvd_trans d87 (gcdAcc_dvd_right h6p _),
           gcdAcc_dvd_right h7p _⟩
 
-private lemma int_cast_ediv_mul {z : ℤ} {d : ℕ} (h : d ∣ z.natAbs) :
+lemma int_cast_ediv_mul {z : ℤ} {d : ℕ} (h : d ∣ z.natAbs) :
     ((z / (d : ℤ) : ℤ) : ℂ) * (d : ℂ) = (z : ℂ) := by
   have hd : (d : ℤ) ∣ z := by
     rcases h with ⟨k, hk⟩
@@ -1050,7 +1052,7 @@ private lemma int_cast_ediv_mul {z : ℤ} {d : ℕ} (h : d ∣ z.natAbs) :
   have heq : (z / (d : ℤ)) * (d : ℤ) = z := Int.ediv_mul_cancel hd
   exact_mod_cast heq
 
-private lemma evalE8_divE8 (x : ℂ) (e : E8) {d : ℕ}
+lemma evalE8_divE8 (x : ℂ) (e : E8) {d : ℕ}
     (hd : d ∣ e.c0.natAbs ∧ d ∣ e.c1.natAbs ∧ d ∣ e.c2.natAbs ∧ d ∣ e.c3.natAbs ∧
           d ∣ e.c4.natAbs ∧ d ∣ e.c5.natAbs ∧ d ∣ e.c6.natAbs ∧ d ∣ e.c7.natAbs) :
     (d : ℂ) * evalE8 x (divE8 e (d : ℤ)) = evalE8 x e := by
@@ -1066,7 +1068,7 @@ private lemma evalE8_divE8 (x : ℂ) (e : E8) {d : ℕ}
   have e7 := int_cast_ediv_mul h7
   linear_combination e0 + x * e1 + x^2 * e2 + x^3 * e3 + x^4 * e4 + x^5 * e5 + x^6 * e6 + x^7 * e7
 
-private lemma reduceDen_valid (v : K16Z) (hv : v.Valid) : (reduceDen v).Valid := by
+lemma reduceDen_valid (v : K16Z) (hv : v.Valid) : (reduceDen v).Valid := by
   refine ⟨?_⟩
   have hv' := hv.den_pos
   unfold reduceDen
@@ -1080,7 +1082,7 @@ private lemma reduceDen_valid (v : K16Z) (hv : v.Valid) : (reduceDen v).Valid :=
     have hg_dvd  : g ∣ v.den := Nat.dvd_trans (gcdE8_dvd_init _ _) (gcdE8_dvd_init _ _)
     exact Nat.div_pos (Nat.le_of_dvd hv' hg_dvd) hg_pos
 
-private lemma evalK16Z_reduceDen (x : ℂ) (v : K16Z) (hv : v.Valid) :
+lemma evalK16Z_reduceDen (x : ℂ) (v : K16Z) (hv : v.Valid) :
     evalK16Z x (reduceDen v) = evalK16Z x v := by
   have hv := hv.den_pos
   unfold reduceDen
@@ -1116,7 +1118,7 @@ private lemma evalK16Z_reduceDen (x : ℂ) (v : K16Z) (hv : v.Valid) :
     rw [← hdm, ← he1, ← ho1]
     ring
 
-private def singlePairK16Z (i : ℕ) (nd : ℤ × ℕ) : K16Z :=
+def singlePairK16Z (i : ℕ) (nd : ℤ × ℕ) : K16Z :=
   let n := nd.1
   let d := nd.2
   match i with
@@ -1137,23 +1139,23 @@ private def singlePairK16Z (i : ℕ) (nd : ℤ × ℕ) : K16Z :=
   | 14 => ⟨⟨0,0,0,0,0,0,0,n⟩, zeroE8, d⟩
   | _  => ⟨zeroE8, ⟨0,0,0,0,0,0,0,n⟩, d⟩
 
-private def ofPairListAux : ℕ → List (ℤ × ℕ) → K16Z
+def ofPairListAux : ℕ → List (ℤ × ℕ) → K16Z
   | _, [] => zeroK16Z
   | i, p :: ps =>
     if p.1 == 0 then ofPairListAux (i + 1) ps
     else kaddZ (singlePairK16Z i p) (ofPairListAux (i + 1) ps)
 
-@[irreducible] private def ofPairList (ps : List (ℤ × ℕ)) : K16Z := ofPairListAux 0 ps
+@[irreducible] def ofPairList (ps : List (ℤ × ℕ)) : K16Z := ofPairListAux 0 ps
 
-private def pairsValid (ps : List (ℤ × ℕ)) : Bool :=
+def pairsValid (ps : List (ℤ × ℕ)) : Bool :=
   ps.length ≤ 16 && ps.all fun p => decide (0 < p.2)
 
-private lemma singlePairK16Z_valid (i : ℕ) (nd : ℤ × ℕ) (hd : 0 < nd.2) :
+lemma singlePairK16Z_valid (i : ℕ) (nd : ℤ × ℕ) (hd : 0 < nd.2) :
     (singlePairK16Z i nd).Valid := by
   rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ <;>
     exact ⟨hd⟩
 
-private lemma ofPairListAux_valid (i : ℕ) (ps : List (ℤ × ℕ)) (hps : ∀ p ∈ ps, 0 < p.2) :
+lemma ofPairListAux_valid (i : ℕ) (ps : List (ℤ × ℕ)) (hps : ∀ p ∈ ps, 0 < p.2) :
     (ofPairListAux i ps).Valid := by
   induction ps generalizing i with
   | nil => simp only [ofPairListAux]; exact zeroK16Z_valid
@@ -1164,17 +1166,17 @@ private lemma ofPairListAux_valid (i : ℕ) (ps : List (ℤ × ℕ)) (hps : ∀ 
     · exact kaddZ_valid _ _ (singlePairK16Z_valid i p (hps p (by simp)))
         (ih (i + 1) (fun q hq => hps q (List.mem_cons_of_mem _ hq)))
 
-private lemma pairsValid_spec {ps : List (ℤ × ℕ)} (h : pairsValid ps = true) :
+lemma pairsValid_spec {ps : List (ℤ × ℕ)} (h : pairsValid ps = true) :
     ps.length ≤ 16 ∧ ∀ p ∈ ps, 0 < p.2 := by
   simp only [pairsValid, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
   exact h
 
-private lemma ofPairList_valid (ps : List (ℤ × ℕ)) (h : pairsValid ps = true) :
+lemma ofPairList_valid (ps : List (ℤ × ℕ)) (h : pairsValid ps = true) :
     (ofPairList ps).Valid := by
   unfold ofPairList
   exact ofPairListAux_valid 0 ps (pairsValid_spec h).2
 
-private lemma evalK16Z_singlePairK16Z (g : ℂ) (i : ℕ) (nd : ℤ × ℕ)
+lemma evalK16Z_singlePairK16Z (g : ℂ) (i : ℕ) (nd : ℤ × ℕ)
     (hi : i < 16) (hd : 0 < nd.2) :
     evalK16Z g (singlePairK16Z i nd) = (((nd.1 : ℚ) / (nd.2 : ℚ) : ℚ) : ℂ) * g ^ i := by
   have hdnz : (nd.2 : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hd.ne'
@@ -1184,7 +1186,7 @@ private lemma evalK16Z_singlePairK16Z (g : ℂ) (i : ℕ) (nd : ℤ × ℕ)
       field_simp [hdnz]
       try ring
 
-private lemma evalK16Z_ofPairListAux (i : ℕ) (ps : List (ℤ × ℕ))
+lemma evalK16Z_ofPairListAux (i : ℕ) (ps : List (ℤ × ℕ))
     (hlen : i + ps.length ≤ 16) (hps : ∀ p ∈ ps, 0 < p.2) :
     evalK16Z g0C (ofPairListAux i ps) =
       g0C ^ i * evalK16 g0C (ps.map fun p => (p.1 : ℚ) / (p.2 : ℚ)) := by
@@ -1206,14 +1208,14 @@ private lemma evalK16Z_ofPairListAux (i : ℕ) (ps : List (ℤ × ℕ))
           ih (i + 1) hrem hps', List.map_cons, evalK16_cons]
       ring
 
-private lemma evalK16Z_ofPairList (ps : List (ℤ × ℕ)) (h : pairsValid ps = true) :
+lemma evalK16Z_ofPairList (ps : List (ℤ × ℕ)) (h : pairsValid ps = true) :
     evalK16Z g0C (ofPairList ps) = evalK16 g0C (ps.map fun p => (p.1 : ℚ) / (p.2 : ℚ)) := by
   unfold ofPairList
   have hs := pairsValid_spec h
   have h1 := evalK16Z_ofPairListAux 0 ps (by simpa using hs.1) hs.2
   simpa using h1
 
-private def eqK16Z (a b : K16Z) : Bool :=
+def eqK16Z (a b : K16Z) : Bool :=
   a.den != 0 && b.den != 0 &&
   a.even.c0 * (b.den : ℤ) == b.even.c0 * (a.den : ℤ) &&
   a.even.c1 * (b.den : ℤ) == b.even.c1 * (a.den : ℤ) &&
@@ -1232,7 +1234,7 @@ private def eqK16Z (a b : K16Z) : Bool :=
   a.odd.c6  * (b.den : ℤ) == b.odd.c6  * (a.den : ℤ) &&
   a.odd.c7  * (b.den : ℤ) == b.odd.c7  * (a.den : ℤ)
 
-private lemma eqK16Z_sound (g : ℂ) (a b : K16Z) (h : eqK16Z a b = true) :
+lemma eqK16Z_sound (g : ℂ) (a b : K16Z) (h : eqK16Z a b = true) :
     evalK16Z g a = evalK16Z g b := by
   simp only [eqK16Z, Bool.and_eq_true, bne_iff_ne, beq_iff_eq] at h
   rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨ha0, hb0⟩, he0⟩, he1⟩, he2⟩, he3⟩, he4⟩, he5⟩, he6⟩, he7⟩,
@@ -1262,298 +1264,298 @@ private lemma eqK16Z_sound (g : ℂ) (a b : K16Z) (h : eqK16Z a b = true) :
     g * (c_o0 + g^2 * c_o1 + g^4 * c_o2 + g^6 * c_o3 +
       g^8 * c_o4 + g^10 * c_o5 + g^12 * c_o6 + g^14 * c_o7)
 
-private def M0P : List (ℤ × ℕ) := [(563, 8541), (1207, 17082), (13, 657), (-3322, 8541), (971, 5694), (57245, 34164), (-2560, 8541), (-21838, 8541), (461, 1898), (67735, 34164), (-77, 657), (-8159, 8541), (263, 8541), (8899, 34164), (-3, 949), (-953, 34164)]
-private def M1P : List (ℤ × ℕ) := [(475, 2847), (-8243, 34164), (686, 2847), (13475, 11388), (-2713, 5694), (-7255, 2628), (638, 2847), (2107, 657), (-31, 5694), (-18479, 8541), (-61, 949), (7919, 8541), (203, 5694), (-199, 876), (-5, 949), (769, 34164)]
-private def M2P : List (ℤ × ℕ) := [(2113, 17082), (2581, 34164), (-6467, 8541), (26231, 17082), (11477, 5694), (-189017, 34164), (-20656, 8541), (123533, 17082), (4717, 2847), (-176809, 34164), (-6203, 8541), (78887, 34164), (1565, 8541), (-9917, 17082), (-53, 2847), (997, 17082)]
-private def M3P : List (ℤ × ℕ) := [(-595, 5694), (1445, 8541), (26, 219), (1462, 2847), (971, 949), (-8261, 2628), (-5120, 2847), (37946, 8541), (1383, 949), (-111655, 34164), (-154, 219), (25361, 17082), (526, 2847), (-4279, 11388), (-18, 949), (1289, 34164)]
-private def M4P : List (ℤ × ℕ) := [(74, 657), (10475, 34164), (5791, 8541), (-12439, 34164), (-15361, 5694), (-13645, 34164), (30896, 8541), (16033, 17082), (-7483, 2847), (-13333, 17082), (10207, 8541), (3130, 8541), (-2617, 8541), (-3131, 34164), (89, 2847), (307, 34164)]
-private def M5P : List (ℤ × ℕ) := [(257, 1898), (3241, 34164), (-285, 949), (-9307, 5694), (-100, 2847), (12299, 2628), (1922, 2847), (-97933, 17082), (-2059, 2847), (135319, 34164), (1184, 2847), (-58867, 34164), (-243, 1898), (2429, 5694), (14, 949), (-727, 17082)]
-private def M6P : List (ℤ × ℕ) := [(563, 8541), (-1207, 17082), (13, 657), (3322, 8541), (971, 5694), (-57245, 34164), (-2560, 8541), (21838, 8541), (461, 1898), (-67735, 34164), (-77, 657), (8159, 8541), (263, 8541), (-8899, 34164), (-3, 949), (953, 34164)]
-private def M7P : List (ℤ × ℕ) := [(475, 2847), (8243, 34164), (686, 2847), (-13475, 11388), (-2713, 5694), (7255, 2628), (638, 2847), (-2107, 657), (-31, 5694), (18479, 8541), (-61, 949), (-7919, 8541), (203, 5694), (199, 876), (-5, 949), (-769, 34164)]
-private def M8P : List (ℤ × ℕ) := [(2113, 17082), (-2581, 34164), (-6467, 8541), (-26231, 17082), (11477, 5694), (189017, 34164), (-20656, 8541), (-123533, 17082), (4717, 2847), (176809, 34164), (-6203, 8541), (-78887, 34164), (1565, 8541), (9917, 17082), (-53, 2847), (-997, 17082)]
-private def M9P : List (ℤ × ℕ) := [(-595, 5694), (-1445, 8541), (26, 219), (-1462, 2847), (971, 949), (8261, 2628), (-5120, 2847), (-37946, 8541), (1383, 949), (111655, 34164), (-154, 219), (-25361, 17082), (526, 2847), (4279, 11388), (-18, 949), (-1289, 34164)]
-private def M10P : List (ℤ × ℕ) := [(74, 657), (-10475, 34164), (5791, 8541), (12439, 34164), (-15361, 5694), (13645, 34164), (30896, 8541), (-16033, 17082), (-7483, 2847), (13333, 17082), (10207, 8541), (-3130, 8541), (-2617, 8541), (3131, 34164), (89, 2847), (-307, 34164)]
-private def M11P : List (ℤ × ℕ) := [(257, 1898), (-3241, 34164), (-285, 949), (9307, 5694), (-100, 2847), (-12299, 2628), (1922, 2847), (97933, 17082), (-2059, 2847), (-135319, 34164), (1184, 2847), (58867, 34164), (-243, 1898), (-2429, 5694), (14, 949), (727, 17082)]
-private def C3WP : List (ℤ × ℕ) := [(0, 1), (1193, 5694), (0, 1), (-17467, 11388), (0, 1), (4171, 876), (0, 1), (-5974, 949), (0, 1), (995, 219), (0, 1), (-23483, 11388), (0, 1), (3031, 5694), (0, 1), (-4, 73)]
-private def CM2P : List (ℤ × ℕ) := [(0, 1), (-10, 657), (0, 1), (32693, 34164), (0, 1), (-20632, 8541), (0, 1), (92687, 34164), (0, 1), (-15242, 8541), (0, 1), (25267, 34164), (0, 1), (-455, 2628), (0, 1), (281, 17082)]
-private def CM4P : List (ℤ × ℕ) := [(-862, 8541), (-1240, 8541), (-1889, 8541), (4730, 8541), (614, 949), (-35599, 34164), (-4474, 8541), (34961, 34164), (707, 2847), (-5360, 8541), (-452, 8541), (2116, 8541), (-83, 17082), (-1889, 34164), (2, 949), (43, 8541)]
-private def CM6P : List (ℤ × ℕ) := [(0, 1), (-1207, 17082), (0, 1), (3322, 8541), (0, 1), (-57245, 34164), (0, 1), (21838, 8541), (0, 1), (-67735, 34164), (0, 1), (8159, 8541), (0, 1), (-8899, 34164), (0, 1), (953, 34164)]
-private def CM7P : List (ℤ × ℕ) := [(791, 5694), (1370, 8541), (-275, 2847), (-51613, 34164), (-779, 949), (118127, 34164), (3878, 2847), (-31912, 8541), (-2953, 2847), (20602, 8541), (2713, 5694), (-33731, 34164), (-114, 949), (1951, 8541), (34, 2847), (-367, 17082)]
-private def CM8P : List (ℤ × ℕ) := [(1187, 17082), (10, 657), (-2734, 8541), (-32693, 34164), (-1171, 5694), (20632, 8541), (8326, 8541), (-92687, 34164), (-5501, 5694), (15242, 8541), (4553, 8541), (-25267, 34164), (-2713, 17082), (455, 2628), (17, 949), (-281, 17082)]
-private def CM10P : List (ℤ × ℕ) := [(0, 1), (1240, 8541), (0, 1), (-4730, 8541), (0, 1), (35599, 34164), (0, 1), (-34961, 34164), (0, 1), (5360, 8541), (0, 1), (-2116, 8541), (0, 1), (1889, 34164), (0, 1), (-43, 8541)]
-private def CM11P : List (ℤ × ℕ) := [(791, 5694), (-1370, 8541), (-275, 2847), (51613, 34164), (-779, 949), (-118127, 34164), (3878, 2847), (31912, 8541), (-2953, 2847), (-20602, 8541), (2713, 5694), (33731, 34164), (-114, 949), (-1951, 8541), (34, 2847), (367, 17082)]
-private def OA5P : List (ℤ × ℕ) := [(35618, 1971), (-4688, 219), (-17576, 1971), (386432, 1971), (-50492, 657), (-915736, 1971), (266240, 1971), (1015792, 1971), (-23972, 219), (-661880, 1971), (104104, 1971), (272288, 1971), (-27352, 1971), (-63688, 1971), (104, 73), (2024, 657)]
-private def OB5P : List (ℤ × ℕ) := [(11831611, 17739), (-1770304, 1971), (-5786560, 17739), (142747840, 17739), (-16623520, 5913), (-347570528, 17739), (87654400, 17739), (393909824, 17739), (-7892320, 1971), (-260311840, 17739), (34274240, 17739), (108681280, 17739), (-9005120, 17739), (-25833056, 17739), (34240, 657), (832096, 5913)]
-private def REP1P : List (ℤ × ℕ) := [(-2344, 657), (0, 1), (-52148, 657), (0, 1), (22516, 219), (0, 1), (-11668, 657), (0, 1), (-2276, 73), (0, 1), (21616, 657), (0, 1), (-8632, 657), (0, 1), (124, 73), (0, 1)]
-private def IMP1P : List (ℤ × ℕ) := [(0, 1), (13004, 657), (0, 1), (-128776, 657), (0, 1), (276842, 657), (0, 1), (-282160, 657), (0, 1), (174598, 657), (0, 1), (-68192, 657), (0, 1), (14878, 657), (0, 1), (-1322, 657)]
-private def REP3P : List (ℤ × ℕ) := [(-35188, 6351), (0, 1), (27040, 6351), (0, 1), (77680, 2117), (0, 1), (-409600, 6351), (0, 1), (110640, 2117), (0, 1), (-160160, 6351), (0, 1), (42080, 6351), (0, 1), (-1440, 2117), (0, 1)]
-private def IMP3P : List (ℤ × ℕ) := [(0, 1), (-10300, 2117), (0, 1), (-30482, 2117), (0, 1), (282594, 2117), (0, 1), (-420652, 2117), (0, 1), (316380, 2117), (0, 1), (-146066, 2117), (0, 1), (37196, 2117), (0, 1), (-3732, 2117)]
-private def REX31P : List (ℤ × ℕ) := [(123404, 19053), (142814, 19053), (581008, 19053), (-514748, 19053), (-847792, 19053), (1119508, 19053), (125728, 19053), (-380708, 6351), (289048, 19053), (701600, 19053), (-286048, 19053), (-89458, 6351), (115672, 19053), (6102, 2117), (-15328, 19053), (-4430, 19053)]
-private def IMX31P : List (ℤ × ℕ) := [(22424, 6351), (-246574, 19053), (-244672, 6351), (-471242, 6351), (2148944, 19053), (648700, 2117), (-2459392, 19053), (-7324850, 19053), (1629976, 19053), (1688624, 6351), (-681056, 19053), (-2170456, 19053), (159392, 19053), (515060, 19053), (-15040, 19053), (-48926, 19053)]
-private def X15RAP : List (ℤ × ℕ) := [(3131, 3942), (-187, 438), (-2873, 3942), (34649, 7884), (-16507, 2628), (-70933, 7884), (21760, 1971), (17158, 1971), (-7837, 876), (-10085, 1971), (17017, 3942), (14681, 7884), (-4471, 3942), (-1469, 3942), (17, 146), (20, 657)]
-private def X15RBP : List (ℤ × ℕ) := [(-689, 3942), (-133, 438), (845, 3942), (20653, 7884), (4855, 2628), (-52667, 7884), (-6400, 1971), (15443, 1971), (2305, 876), (-20855, 3942), (-5005, 3942), (17797, 7884), (1315, 3942), (-1082, 1971), (-5, 146), (71, 1314)]
-private def X15IAP : List (ℤ × ℕ) := [(1049, 7884), (-4231, 3942), (11879, 3942), (-25859, 7884), (-31787, 7884), (34219, 1971), (154, 219), (-94357, 3942), (9821, 7884), (137273, 7884), (-183, 146), (-61837, 7884), (329, 657), (15599, 7884), (-259, 3942), (-1567, 7884)]
-private def X15IBP : List (ℤ × ℕ) := [(637, 7884), (-2729, 3942), (-5909, 3942), (-16753, 7884), (59297, 7884), (39829, 3942), (-2542, 219), (-53759, 3942), (71065, 7884), (77437, 7884), (-635, 146), (-34619, 7884), (781, 657), (8707, 7884), (-503, 3942), (-875, 7884)]
-private def C2VP : List (ℤ × ℕ) := [(2492, 657), (1472, 657), (-114, 73), (-15802, 657), (-8734, 657), (30662, 657), (4886, 219), (-27904, 657), (-11114, 657), (15688, 657), (1700, 219), (-5414, 657), (-1328, 657), (976, 657), (46, 219), (-68, 657)]
-private def S2VP : List (ℤ × ℕ) := [(98, 657), (-3776, 657), (-8624, 657), (-11542, 657), (3276, 73), (63124, 657), (-38764, 657), (-88360, 657), (9256, 219), (64934, 657), (-12362, 657), (-29366, 657), (3104, 657), (7418, 657), (-104, 219), (-746, 657)]
-private def RHOP : List (ℤ × ℕ) := [(-166, 8541), (-45166, 8541), (126736, 8541), (-138577, 8541), (-385784, 8541), (51221, 657), (52320, 949), (-900742, 8541), (-325252, 8541), (649414, 8541), (47408, 2847), (-290561, 8541), (-11768, 2847), (73102, 8541), (3520, 8541), (-7346, 8541)]
-private def IN15P : List (ℤ × ℕ) := [(94328, 657), (0, 1), (35152, 657), (0, 1), (100984, 219), (0, 1), (-532480, 657), (0, 1), (47944, 73), (0, 1), (-208208, 657), (0, 1), (54704, 657), (0, 1), (-624, 73), (0, 1)]
-private def IN0VP : List (ℤ × ℕ) := [(6884, 219), (-6872, 219), (-1352, 219), (52126, 219), (-3884, 73), (-155078, 219), (20480, 219), (201568, 219), (-5532, 73), (-145252, 219), (8008, 219), (66002, 219), (-2104, 219), (-17068, 219), (72, 73), (1760, 219)]
-private def IN1VP : List (ℤ × ℕ) := [(11008, 657), (8404, 657), (-26128, 657), (-136426, 657), (-12668, 657), (405626, 657), (94448, 657), (-170642, 219), (-97720, 657), (359830, 657), (56152, 657), (-53074, 219), (-17572, 657), (13384, 219), (2056, 657), (-4066, 657)]
-private def IN5VP : List (ℤ × ℕ) := [(1808, 73), (-21224, 657), (9160, 219), (10748, 73), (24320, 657), (-86216, 219), (-114928, 657), (325442, 657), (114316, 657), (-25510, 73), (-64160, 657), (102400, 657), (19676, 657), (-26000, 657), (-2272, 657), (2642, 657)]
-private def ID5VP : List (ℤ × ℕ) := [(-10867, 94608), (-505, 2628), (3211, 23652), (37807, 23652), (18449, 15768), (-201535, 47304), (-12160, 5913), (121829, 23652), (8759, 5256), (-167525, 47304), (-19019, 23652), (36373, 23652), (4997, 23652), (-18007, 47304), (-19, 876), (599, 15768)]
-private def qD5VP : List (ℤ × ℕ) := [(-3023589581615134542292430327135074393176486042285387571502028268586717399874994297779411975200959529595980916061849762573144665431782713713547456020819652373917369271578700550929, 3027456000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (2783356669763656427705102486796544729520180184519510963844941585594544388439647675430956727675691071812524727369813614051886018310712415948782795322212744374305762251, 1513728000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (-12004074854448982753577870345020080278332705053456516645495230088658069065600616221027012608275910072070269713268440723624171048258621092450265400300747, 28032000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (-4467752233952390216566133335153046408809540281819335394739883768237536293443241712807009107915697398810467384512338090600123838831404302846189, 378432000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (1906693923419300238276042956539044240207419252479478734594748047124074480640730626064726228735445189305726565728042729018609096191, 189216000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (2294057204894192392677567157378501613270629129615187661280885968090520577866685398264119370431242836783341853616178971, 94608000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (-306729164216687637216937218438608533924327649149891107527805030763902142536199892991476593802034538455283, 15768000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (-555392071701695224353683104703461067760868587611036227770237084674496766955698042472220746269, 23652000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (208983086274214064984314677326958888028411971978478629133817258224440831748189711, 11826000000000000000000000000000000000000000000000000000000000000000000000000), (77577609908506604620133134686082789812926368334374645786303991754091, 5913000000000000000000000000000000000000000000000000000000000000), (-9281203363151576496764116710034656867372087261954927043, 985500000000000000000000000000000000000000000000000), (-6595983615481826891653701049872298274383949, 1478250000000000000000000000000000000000), (2202375362317192995111972537631, 739125000000000000000000000), (85197850250978537, 123187500000000), (-832096, 1971)]
-private def pmD5VP : ℤ × ℕ := (1807266389474393169463221095636145088761517713394781840741812909554574943730942386088216222579327249739900192511668332463083909660776407716462799335623264130438461401940038276832427146233, 224256000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
+def M0P : List (ℤ × ℕ) := [(563, 8541), (1207, 17082), (13, 657), (-3322, 8541), (971, 5694), (57245, 34164), (-2560, 8541), (-21838, 8541), (461, 1898), (67735, 34164), (-77, 657), (-8159, 8541), (263, 8541), (8899, 34164), (-3, 949), (-953, 34164)]
+def M1P : List (ℤ × ℕ) := [(475, 2847), (-8243, 34164), (686, 2847), (13475, 11388), (-2713, 5694), (-7255, 2628), (638, 2847), (2107, 657), (-31, 5694), (-18479, 8541), (-61, 949), (7919, 8541), (203, 5694), (-199, 876), (-5, 949), (769, 34164)]
+def M2P : List (ℤ × ℕ) := [(2113, 17082), (2581, 34164), (-6467, 8541), (26231, 17082), (11477, 5694), (-189017, 34164), (-20656, 8541), (123533, 17082), (4717, 2847), (-176809, 34164), (-6203, 8541), (78887, 34164), (1565, 8541), (-9917, 17082), (-53, 2847), (997, 17082)]
+def M3P : List (ℤ × ℕ) := [(-595, 5694), (1445, 8541), (26, 219), (1462, 2847), (971, 949), (-8261, 2628), (-5120, 2847), (37946, 8541), (1383, 949), (-111655, 34164), (-154, 219), (25361, 17082), (526, 2847), (-4279, 11388), (-18, 949), (1289, 34164)]
+def M4P : List (ℤ × ℕ) := [(74, 657), (10475, 34164), (5791, 8541), (-12439, 34164), (-15361, 5694), (-13645, 34164), (30896, 8541), (16033, 17082), (-7483, 2847), (-13333, 17082), (10207, 8541), (3130, 8541), (-2617, 8541), (-3131, 34164), (89, 2847), (307, 34164)]
+def M5P : List (ℤ × ℕ) := [(257, 1898), (3241, 34164), (-285, 949), (-9307, 5694), (-100, 2847), (12299, 2628), (1922, 2847), (-97933, 17082), (-2059, 2847), (135319, 34164), (1184, 2847), (-58867, 34164), (-243, 1898), (2429, 5694), (14, 949), (-727, 17082)]
+def M6P : List (ℤ × ℕ) := [(563, 8541), (-1207, 17082), (13, 657), (3322, 8541), (971, 5694), (-57245, 34164), (-2560, 8541), (21838, 8541), (461, 1898), (-67735, 34164), (-77, 657), (8159, 8541), (263, 8541), (-8899, 34164), (-3, 949), (953, 34164)]
+def M7P : List (ℤ × ℕ) := [(475, 2847), (8243, 34164), (686, 2847), (-13475, 11388), (-2713, 5694), (7255, 2628), (638, 2847), (-2107, 657), (-31, 5694), (18479, 8541), (-61, 949), (-7919, 8541), (203, 5694), (199, 876), (-5, 949), (-769, 34164)]
+def M8P : List (ℤ × ℕ) := [(2113, 17082), (-2581, 34164), (-6467, 8541), (-26231, 17082), (11477, 5694), (189017, 34164), (-20656, 8541), (-123533, 17082), (4717, 2847), (176809, 34164), (-6203, 8541), (-78887, 34164), (1565, 8541), (9917, 17082), (-53, 2847), (-997, 17082)]
+def M9P : List (ℤ × ℕ) := [(-595, 5694), (-1445, 8541), (26, 219), (-1462, 2847), (971, 949), (8261, 2628), (-5120, 2847), (-37946, 8541), (1383, 949), (111655, 34164), (-154, 219), (-25361, 17082), (526, 2847), (4279, 11388), (-18, 949), (-1289, 34164)]
+def M10P : List (ℤ × ℕ) := [(74, 657), (-10475, 34164), (5791, 8541), (12439, 34164), (-15361, 5694), (13645, 34164), (30896, 8541), (-16033, 17082), (-7483, 2847), (13333, 17082), (10207, 8541), (-3130, 8541), (-2617, 8541), (3131, 34164), (89, 2847), (-307, 34164)]
+def M11P : List (ℤ × ℕ) := [(257, 1898), (-3241, 34164), (-285, 949), (9307, 5694), (-100, 2847), (-12299, 2628), (1922, 2847), (97933, 17082), (-2059, 2847), (-135319, 34164), (1184, 2847), (58867, 34164), (-243, 1898), (-2429, 5694), (14, 949), (727, 17082)]
+def C3WP : List (ℤ × ℕ) := [(0, 1), (1193, 5694), (0, 1), (-17467, 11388), (0, 1), (4171, 876), (0, 1), (-5974, 949), (0, 1), (995, 219), (0, 1), (-23483, 11388), (0, 1), (3031, 5694), (0, 1), (-4, 73)]
+def CM2P : List (ℤ × ℕ) := [(0, 1), (-10, 657), (0, 1), (32693, 34164), (0, 1), (-20632, 8541), (0, 1), (92687, 34164), (0, 1), (-15242, 8541), (0, 1), (25267, 34164), (0, 1), (-455, 2628), (0, 1), (281, 17082)]
+def CM4P : List (ℤ × ℕ) := [(-862, 8541), (-1240, 8541), (-1889, 8541), (4730, 8541), (614, 949), (-35599, 34164), (-4474, 8541), (34961, 34164), (707, 2847), (-5360, 8541), (-452, 8541), (2116, 8541), (-83, 17082), (-1889, 34164), (2, 949), (43, 8541)]
+def CM6P : List (ℤ × ℕ) := [(0, 1), (-1207, 17082), (0, 1), (3322, 8541), (0, 1), (-57245, 34164), (0, 1), (21838, 8541), (0, 1), (-67735, 34164), (0, 1), (8159, 8541), (0, 1), (-8899, 34164), (0, 1), (953, 34164)]
+def CM7P : List (ℤ × ℕ) := [(791, 5694), (1370, 8541), (-275, 2847), (-51613, 34164), (-779, 949), (118127, 34164), (3878, 2847), (-31912, 8541), (-2953, 2847), (20602, 8541), (2713, 5694), (-33731, 34164), (-114, 949), (1951, 8541), (34, 2847), (-367, 17082)]
+def CM8P : List (ℤ × ℕ) := [(1187, 17082), (10, 657), (-2734, 8541), (-32693, 34164), (-1171, 5694), (20632, 8541), (8326, 8541), (-92687, 34164), (-5501, 5694), (15242, 8541), (4553, 8541), (-25267, 34164), (-2713, 17082), (455, 2628), (17, 949), (-281, 17082)]
+def CM10P : List (ℤ × ℕ) := [(0, 1), (1240, 8541), (0, 1), (-4730, 8541), (0, 1), (35599, 34164), (0, 1), (-34961, 34164), (0, 1), (5360, 8541), (0, 1), (-2116, 8541), (0, 1), (1889, 34164), (0, 1), (-43, 8541)]
+def CM11P : List (ℤ × ℕ) := [(791, 5694), (-1370, 8541), (-275, 2847), (51613, 34164), (-779, 949), (-118127, 34164), (3878, 2847), (31912, 8541), (-2953, 2847), (-20602, 8541), (2713, 5694), (33731, 34164), (-114, 949), (-1951, 8541), (34, 2847), (367, 17082)]
+def OA5P : List (ℤ × ℕ) := [(35618, 1971), (-4688, 219), (-17576, 1971), (386432, 1971), (-50492, 657), (-915736, 1971), (266240, 1971), (1015792, 1971), (-23972, 219), (-661880, 1971), (104104, 1971), (272288, 1971), (-27352, 1971), (-63688, 1971), (104, 73), (2024, 657)]
+def OB5P : List (ℤ × ℕ) := [(11831611, 17739), (-1770304, 1971), (-5786560, 17739), (142747840, 17739), (-16623520, 5913), (-347570528, 17739), (87654400, 17739), (393909824, 17739), (-7892320, 1971), (-260311840, 17739), (34274240, 17739), (108681280, 17739), (-9005120, 17739), (-25833056, 17739), (34240, 657), (832096, 5913)]
+def REP1P : List (ℤ × ℕ) := [(-2344, 657), (0, 1), (-52148, 657), (0, 1), (22516, 219), (0, 1), (-11668, 657), (0, 1), (-2276, 73), (0, 1), (21616, 657), (0, 1), (-8632, 657), (0, 1), (124, 73), (0, 1)]
+def IMP1P : List (ℤ × ℕ) := [(0, 1), (13004, 657), (0, 1), (-128776, 657), (0, 1), (276842, 657), (0, 1), (-282160, 657), (0, 1), (174598, 657), (0, 1), (-68192, 657), (0, 1), (14878, 657), (0, 1), (-1322, 657)]
+def REP3P : List (ℤ × ℕ) := [(-35188, 6351), (0, 1), (27040, 6351), (0, 1), (77680, 2117), (0, 1), (-409600, 6351), (0, 1), (110640, 2117), (0, 1), (-160160, 6351), (0, 1), (42080, 6351), (0, 1), (-1440, 2117), (0, 1)]
+def IMP3P : List (ℤ × ℕ) := [(0, 1), (-10300, 2117), (0, 1), (-30482, 2117), (0, 1), (282594, 2117), (0, 1), (-420652, 2117), (0, 1), (316380, 2117), (0, 1), (-146066, 2117), (0, 1), (37196, 2117), (0, 1), (-3732, 2117)]
+def REX31P : List (ℤ × ℕ) := [(123404, 19053), (142814, 19053), (581008, 19053), (-514748, 19053), (-847792, 19053), (1119508, 19053), (125728, 19053), (-380708, 6351), (289048, 19053), (701600, 19053), (-286048, 19053), (-89458, 6351), (115672, 19053), (6102, 2117), (-15328, 19053), (-4430, 19053)]
+def IMX31P : List (ℤ × ℕ) := [(22424, 6351), (-246574, 19053), (-244672, 6351), (-471242, 6351), (2148944, 19053), (648700, 2117), (-2459392, 19053), (-7324850, 19053), (1629976, 19053), (1688624, 6351), (-681056, 19053), (-2170456, 19053), (159392, 19053), (515060, 19053), (-15040, 19053), (-48926, 19053)]
+def X15RAP : List (ℤ × ℕ) := [(3131, 3942), (-187, 438), (-2873, 3942), (34649, 7884), (-16507, 2628), (-70933, 7884), (21760, 1971), (17158, 1971), (-7837, 876), (-10085, 1971), (17017, 3942), (14681, 7884), (-4471, 3942), (-1469, 3942), (17, 146), (20, 657)]
+def X15RBP : List (ℤ × ℕ) := [(-689, 3942), (-133, 438), (845, 3942), (20653, 7884), (4855, 2628), (-52667, 7884), (-6400, 1971), (15443, 1971), (2305, 876), (-20855, 3942), (-5005, 3942), (17797, 7884), (1315, 3942), (-1082, 1971), (-5, 146), (71, 1314)]
+def X15IAP : List (ℤ × ℕ) := [(1049, 7884), (-4231, 3942), (11879, 3942), (-25859, 7884), (-31787, 7884), (34219, 1971), (154, 219), (-94357, 3942), (9821, 7884), (137273, 7884), (-183, 146), (-61837, 7884), (329, 657), (15599, 7884), (-259, 3942), (-1567, 7884)]
+def X15IBP : List (ℤ × ℕ) := [(637, 7884), (-2729, 3942), (-5909, 3942), (-16753, 7884), (59297, 7884), (39829, 3942), (-2542, 219), (-53759, 3942), (71065, 7884), (77437, 7884), (-635, 146), (-34619, 7884), (781, 657), (8707, 7884), (-503, 3942), (-875, 7884)]
+def C2VP : List (ℤ × ℕ) := [(2492, 657), (1472, 657), (-114, 73), (-15802, 657), (-8734, 657), (30662, 657), (4886, 219), (-27904, 657), (-11114, 657), (15688, 657), (1700, 219), (-5414, 657), (-1328, 657), (976, 657), (46, 219), (-68, 657)]
+def S2VP : List (ℤ × ℕ) := [(98, 657), (-3776, 657), (-8624, 657), (-11542, 657), (3276, 73), (63124, 657), (-38764, 657), (-88360, 657), (9256, 219), (64934, 657), (-12362, 657), (-29366, 657), (3104, 657), (7418, 657), (-104, 219), (-746, 657)]
+def RHOP : List (ℤ × ℕ) := [(-166, 8541), (-45166, 8541), (126736, 8541), (-138577, 8541), (-385784, 8541), (51221, 657), (52320, 949), (-900742, 8541), (-325252, 8541), (649414, 8541), (47408, 2847), (-290561, 8541), (-11768, 2847), (73102, 8541), (3520, 8541), (-7346, 8541)]
+def IN15P : List (ℤ × ℕ) := [(94328, 657), (0, 1), (35152, 657), (0, 1), (100984, 219), (0, 1), (-532480, 657), (0, 1), (47944, 73), (0, 1), (-208208, 657), (0, 1), (54704, 657), (0, 1), (-624, 73), (0, 1)]
+def IN0VP : List (ℤ × ℕ) := [(6884, 219), (-6872, 219), (-1352, 219), (52126, 219), (-3884, 73), (-155078, 219), (20480, 219), (201568, 219), (-5532, 73), (-145252, 219), (8008, 219), (66002, 219), (-2104, 219), (-17068, 219), (72, 73), (1760, 219)]
+def IN1VP : List (ℤ × ℕ) := [(11008, 657), (8404, 657), (-26128, 657), (-136426, 657), (-12668, 657), (405626, 657), (94448, 657), (-170642, 219), (-97720, 657), (359830, 657), (56152, 657), (-53074, 219), (-17572, 657), (13384, 219), (2056, 657), (-4066, 657)]
+def IN5VP : List (ℤ × ℕ) := [(1808, 73), (-21224, 657), (9160, 219), (10748, 73), (24320, 657), (-86216, 219), (-114928, 657), (325442, 657), (114316, 657), (-25510, 73), (-64160, 657), (102400, 657), (19676, 657), (-26000, 657), (-2272, 657), (2642, 657)]
+def ID5VP : List (ℤ × ℕ) := [(-10867, 94608), (-505, 2628), (3211, 23652), (37807, 23652), (18449, 15768), (-201535, 47304), (-12160, 5913), (121829, 23652), (8759, 5256), (-167525, 47304), (-19019, 23652), (36373, 23652), (4997, 23652), (-18007, 47304), (-19, 876), (599, 15768)]
+def qD5VP : List (ℤ × ℕ) := [(-3023589581615134542292430327135074393176486042285387571502028268586717399874994297779411975200959529595980916061849762573144665431782713713547456020819652373917369271578700550929, 3027456000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (2783356669763656427705102486796544729520180184519510963844941585594544388439647675430956727675691071812524727369813614051886018310712415948782795322212744374305762251, 1513728000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (-12004074854448982753577870345020080278332705053456516645495230088658069065600616221027012608275910072070269713268440723624171048258621092450265400300747, 28032000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (-4467752233952390216566133335153046408809540281819335394739883768237536293443241712807009107915697398810467384512338090600123838831404302846189, 378432000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (1906693923419300238276042956539044240207419252479478734594748047124074480640730626064726228735445189305726565728042729018609096191, 189216000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (2294057204894192392677567157378501613270629129615187661280885968090520577866685398264119370431242836783341853616178971, 94608000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (-306729164216687637216937218438608533924327649149891107527805030763902142536199892991476593802034538455283, 15768000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (-555392071701695224353683104703461067760868587611036227770237084674496766955698042472220746269, 23652000000000000000000000000000000000000000000000000000000000000000000000000000000000000), (208983086274214064984314677326958888028411971978478629133817258224440831748189711, 11826000000000000000000000000000000000000000000000000000000000000000000000000), (77577609908506604620133134686082789812926368334374645786303991754091, 5913000000000000000000000000000000000000000000000000000000000000), (-9281203363151576496764116710034656867372087261954927043, 985500000000000000000000000000000000000000000000000), (-6595983615481826891653701049872298274383949, 1478250000000000000000000000000000000000), (2202375362317192995111972537631, 739125000000000000000000000), (85197850250978537, 123187500000000), (-832096, 1971)]
+def pmD5VP : ℤ × ℕ := (1807266389474393169463221095636145088761517713394781840741812909554574943730942386088216222579327249739900192511668332463083909660776407716462799335623264130438461401940038276832427146233, 224256000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
 
-private lemma M0P_eq : M0P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M0 := by
+lemma M0P_eq : M0P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M0 := by
   simp only [M0P, M0, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma M1P_eq : M1P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M1 := by
+lemma M1P_eq : M1P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M1 := by
   simp only [M1P, M1, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma M2P_eq : M2P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M2 := by
+lemma M2P_eq : M2P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M2 := by
   simp only [M2P, M2, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma M3P_eq : M3P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M3 := by
+lemma M3P_eq : M3P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M3 := by
   simp only [M3P, M3, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma M4P_eq : M4P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M4 := by
+lemma M4P_eq : M4P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M4 := by
   simp only [M4P, M4, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma M5P_eq : M5P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M5 := by
+lemma M5P_eq : M5P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M5 := by
   simp only [M5P, M5, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma M6P_eq : M6P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M6 := by
+lemma M6P_eq : M6P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M6 := by
   simp only [M6P, M6, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma M7P_eq : M7P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M7 := by
+lemma M7P_eq : M7P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M7 := by
   simp only [M7P, M7, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma M8P_eq : M8P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M8 := by
+lemma M8P_eq : M8P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M8 := by
   simp only [M8P, M8, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma M9P_eq : M9P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M9 := by
+lemma M9P_eq : M9P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M9 := by
   simp only [M9P, M9, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma M10P_eq : M10P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M10 := by
+lemma M10P_eq : M10P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M10 := by
   simp only [M10P, M10, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma M11P_eq : M11P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M11 := by
+lemma M11P_eq : M11P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = M11 := by
   simp only [M11P, M11, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma C3WP_eq : C3WP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = C3W := by
+lemma C3WP_eq : C3WP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = C3W := by
   simp only [C3WP, C3W, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma CM2P_eq : CM2P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM2 := by
+lemma CM2P_eq : CM2P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM2 := by
   simp only [CM2P, CM2, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma CM4P_eq : CM4P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM4 := by
+lemma CM4P_eq : CM4P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM4 := by
   simp only [CM4P, CM4, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma CM6P_eq : CM6P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM6 := by
+lemma CM6P_eq : CM6P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM6 := by
   simp only [CM6P, CM6, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma CM7P_eq : CM7P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM7 := by
+lemma CM7P_eq : CM7P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM7 := by
   simp only [CM7P, CM7, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma CM8P_eq : CM8P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM8 := by
+lemma CM8P_eq : CM8P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM8 := by
   simp only [CM8P, CM8, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma CM10P_eq : CM10P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM10 := by
+lemma CM10P_eq : CM10P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM10 := by
   simp only [CM10P, CM10, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma CM11P_eq : CM11P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM11 := by
+lemma CM11P_eq : CM11P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = CM11 := by
   simp only [CM11P, CM11, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma OA5P_eq : OA5P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = OA5 := by
+lemma OA5P_eq : OA5P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = OA5 := by
   simp only [OA5P, OA5, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma OB5P_eq : OB5P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = OB5 := by
+lemma OB5P_eq : OB5P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = OB5 := by
   simp only [OB5P, OB5, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma REP1P_eq : REP1P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = REP1 := by
+lemma REP1P_eq : REP1P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = REP1 := by
   simp only [REP1P, REP1, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma IMP1P_eq : IMP1P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IMP1 := by
+lemma IMP1P_eq : IMP1P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IMP1 := by
   simp only [IMP1P, IMP1, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma REP3P_eq : REP3P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = REP3 := by
+lemma REP3P_eq : REP3P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = REP3 := by
   simp only [REP3P, REP3, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma IMP3P_eq : IMP3P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IMP3 := by
+lemma IMP3P_eq : IMP3P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IMP3 := by
   simp only [IMP3P, IMP3, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma REX31P_eq : REX31P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = REX31 := by
+lemma REX31P_eq : REX31P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = REX31 := by
   simp only [REX31P, REX31, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma IMX31P_eq : IMX31P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IMX31 := by
+lemma IMX31P_eq : IMX31P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IMX31 := by
   simp only [IMX31P, IMX31, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma X15RAP_eq : X15RAP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = X15RA := by
+lemma X15RAP_eq : X15RAP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = X15RA := by
   simp only [X15RAP, X15RA, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma X15RBP_eq : X15RBP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = X15RB := by
+lemma X15RBP_eq : X15RBP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = X15RB := by
   simp only [X15RBP, X15RB, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma X15IAP_eq : X15IAP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = X15IA := by
+lemma X15IAP_eq : X15IAP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = X15IA := by
   simp only [X15IAP, X15IA, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma X15IBP_eq : X15IBP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = X15IB := by
+lemma X15IBP_eq : X15IBP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = X15IB := by
   simp only [X15IBP, X15IB, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma C2VP_eq : C2VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = C2V := by
+lemma C2VP_eq : C2VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = C2V := by
   simp only [C2VP, C2V, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma S2VP_eq : S2VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = S2V := by
+lemma S2VP_eq : S2VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = S2V := by
   simp only [S2VP, S2V, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma RHOP_eq : RHOP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = RHO := by
+lemma RHOP_eq : RHOP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = RHO := by
   simp only [RHOP, RHO, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma IN15P_eq : IN15P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IN15 := by
+lemma IN15P_eq : IN15P.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IN15 := by
   simp only [IN15P, IN15, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma IN0VP_eq : IN0VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IN0V := by
+lemma IN0VP_eq : IN0VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IN0V := by
   simp only [IN0VP, IN0V, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma IN1VP_eq : IN1VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IN1V := by
+lemma IN1VP_eq : IN1VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IN1V := by
   simp only [IN1VP, IN1V, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma IN5VP_eq : IN5VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IN5V := by
+lemma IN5VP_eq : IN5VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = IN5V := by
   simp only [IN5VP, IN5V, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma ID5VP_eq : ID5VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = ID5V := by
+lemma ID5VP_eq : ID5VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = ID5V := by
   simp only [ID5VP, ID5V, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma qD5VP_eq : qD5VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = qD5V := by
+lemma qD5VP_eq : qD5VP.map (fun p => (p.1 : ℚ) / (p.2 : ℚ)) = qD5V := by
   simp only [qD5VP, qD5V, List.map_cons, List.map_nil, List.cons.injEq, and_true]; repeat constructor
   all_goals norm_num
-private lemma pmD5VP_eq : (pmD5VP.1 : ℚ) / (pmD5VP.2 : ℚ) = pmD5V := by
+lemma pmD5VP_eq : (pmD5VP.1 : ℚ) / (pmD5VP.2 : ℚ) = pmD5V := by
   simp only [pmD5VP, pmD5V]; norm_num
 
-private def M0Z : K16Z := ofPairList M0P
-private def M1Z : K16Z := ofPairList M1P
-private def M2Z : K16Z := ofPairList M2P
-private def M3Z : K16Z := ofPairList M3P
-private def M4Z : K16Z := ofPairList M4P
-private def M5Z : K16Z := ofPairList M5P
-private def M6Z : K16Z := ofPairList M6P
-private def M7Z : K16Z := ofPairList M7P
-private def M8Z : K16Z := ofPairList M8P
-private def M9Z : K16Z := ofPairList M9P
-private def M10Z : K16Z := ofPairList M10P
-private def M11Z : K16Z := ofPairList M11P
-private def C3WZ : K16Z := ofPairList C3WP
-private def CM2Z : K16Z := ofPairList CM2P
-private def CM4Z : K16Z := ofPairList CM4P
-private def CM6Z : K16Z := ofPairList CM6P
-private def CM7Z : K16Z := ofPairList CM7P
-private def CM8Z : K16Z := ofPairList CM8P
-private def CM10Z : K16Z := ofPairList CM10P
-private def CM11Z : K16Z := ofPairList CM11P
-private def OA5Z : K16Z := ofPairList OA5P
-private def OB5Z : K16Z := ofPairList OB5P
-private def REP1Z : K16Z := ofPairList REP1P
-private def IMP1Z : K16Z := ofPairList IMP1P
-private def REP3Z : K16Z := ofPairList REP3P
-private def IMP3Z : K16Z := ofPairList IMP3P
-private def REX31Z : K16Z := ofPairList REX31P
-private def IMX31Z : K16Z := ofPairList IMX31P
-private def X15RAZ : K16Z := ofPairList X15RAP
-private def X15RBZ : K16Z := ofPairList X15RBP
-private def X15IAZ : K16Z := ofPairList X15IAP
-private def X15IBZ : K16Z := ofPairList X15IBP
-private def C2HZ  : K16Z := div2Z (ofPairList C2VP)
-private def S2HZ  : K16Z := div2Z (ofPairList S2VP)
-private def RHOZ : K16Z := ofPairList RHOP
-private def IN15Z : K16Z := ofPairList IN15P
-private def IN0VZ : K16Z := ofPairList IN0VP
-private def IN1VZ : K16Z := ofPairList IN1VP
-private def IN5VZ : K16Z := ofPairList IN5VP
-private def ID5VZ : K16Z := ofPairList ID5VP
+def M0Z : K16Z := ofPairList M0P
+def M1Z : K16Z := ofPairList M1P
+def M2Z : K16Z := ofPairList M2P
+def M3Z : K16Z := ofPairList M3P
+def M4Z : K16Z := ofPairList M4P
+def M5Z : K16Z := ofPairList M5P
+def M6Z : K16Z := ofPairList M6P
+def M7Z : K16Z := ofPairList M7P
+def M8Z : K16Z := ofPairList M8P
+def M9Z : K16Z := ofPairList M9P
+def M10Z : K16Z := ofPairList M10P
+def M11Z : K16Z := ofPairList M11P
+def C3WZ : K16Z := ofPairList C3WP
+def CM2Z : K16Z := ofPairList CM2P
+def CM4Z : K16Z := ofPairList CM4P
+def CM6Z : K16Z := ofPairList CM6P
+def CM7Z : K16Z := ofPairList CM7P
+def CM8Z : K16Z := ofPairList CM8P
+def CM10Z : K16Z := ofPairList CM10P
+def CM11Z : K16Z := ofPairList CM11P
+def OA5Z : K16Z := ofPairList OA5P
+def OB5Z : K16Z := ofPairList OB5P
+def REP1Z : K16Z := ofPairList REP1P
+def IMP1Z : K16Z := ofPairList IMP1P
+def REP3Z : K16Z := ofPairList REP3P
+def IMP3Z : K16Z := ofPairList IMP3P
+def REX31Z : K16Z := ofPairList REX31P
+def IMX31Z : K16Z := ofPairList IMX31P
+def X15RAZ : K16Z := ofPairList X15RAP
+def X15RBZ : K16Z := ofPairList X15RBP
+def X15IAZ : K16Z := ofPairList X15IAP
+def X15IBZ : K16Z := ofPairList X15IBP
+def C2HZ  : K16Z := div2Z (ofPairList C2VP)
+def S2HZ  : K16Z := div2Z (ofPairList S2VP)
+def RHOZ : K16Z := ofPairList RHOP
+def IN15Z : K16Z := ofPairList IN15P
+def IN0VZ : K16Z := ofPairList IN0VP
+def IN1VZ : K16Z := ofPairList IN1VP
+def IN5VZ : K16Z := ofPairList IN5VP
+def ID5VZ : K16Z := ofPairList ID5VP
 
-private lemma M0Z_valid : M0Z.Valid := ofPairList_valid M0P (by decide)
-private lemma M1Z_valid : M1Z.Valid := ofPairList_valid M1P (by decide)
-private lemma M3Z_valid : M3Z.Valid := ofPairList_valid M3P (by decide)
-private lemma M9Z_valid : M9Z.Valid := ofPairList_valid M9P (by decide)
-private lemma C3WZ_valid : C3WZ.Valid := ofPairList_valid C3WP (by decide)
-private lemma CM2Z_valid : CM2Z.Valid := ofPairList_valid CM2P (by decide)
-private lemma CM4Z_valid : CM4Z.Valid := ofPairList_valid CM4P (by decide)
-private lemma CM6Z_valid : CM6Z.Valid := ofPairList_valid CM6P (by decide)
-private lemma CM7Z_valid : CM7Z.Valid := ofPairList_valid CM7P (by decide)
-private lemma CM8Z_valid : CM8Z.Valid := ofPairList_valid CM8P (by decide)
-private lemma CM10Z_valid : CM10Z.Valid := ofPairList_valid CM10P (by decide)
-private lemma CM11Z_valid : CM11Z.Valid := ofPairList_valid CM11P (by decide)
-private lemma OA5Z_valid : OA5Z.Valid := ofPairList_valid OA5P (by decide)
-private lemma OB5Z_valid : OB5Z.Valid := ofPairList_valid OB5P (by decide)
-private lemma REP1Z_valid : REP1Z.Valid := ofPairList_valid REP1P (by decide)
-private lemma IMP1Z_valid : IMP1Z.Valid := ofPairList_valid IMP1P (by decide)
-private lemma REP3Z_valid : REP3Z.Valid := ofPairList_valid REP3P (by decide)
-private lemma IMP3Z_valid : IMP3Z.Valid := ofPairList_valid IMP3P (by decide)
-private lemma REX31Z_valid : REX31Z.Valid := ofPairList_valid REX31P (by decide)
-private lemma IMX31Z_valid : IMX31Z.Valid := ofPairList_valid IMX31P (by decide)
-private lemma X15RAZ_valid : X15RAZ.Valid := ofPairList_valid X15RAP (by decide)
-private lemma X15RBZ_valid : X15RBZ.Valid := ofPairList_valid X15RBP (by decide)
-private lemma X15IAZ_valid : X15IAZ.Valid := ofPairList_valid X15IAP (by decide)
-private lemma X15IBZ_valid : X15IBZ.Valid := ofPairList_valid X15IBP (by decide)
-private lemma RHOZ_valid : RHOZ.Valid := ofPairList_valid RHOP (by decide)
-private lemma IN15Z_valid : IN15Z.Valid := ofPairList_valid IN15P (by decide)
-private lemma IN0VZ_valid : IN0VZ.Valid := ofPairList_valid IN0VP (by decide)
-private lemma IN1VZ_valid : IN1VZ.Valid := ofPairList_valid IN1VP (by decide)
-private lemma IN5VZ_valid : IN5VZ.Valid := ofPairList_valid IN5VP (by decide)
-private lemma ID5VZ_valid : ID5VZ.Valid := ofPairList_valid ID5VP (by decide)
-private lemma C2HZ_valid  : C2HZ.Valid  := div2Z_valid _ (ofPairList_valid C2VP (by decide))
-private lemma S2HZ_valid  : S2HZ.Valid  := div2Z_valid _ (ofPairList_valid S2VP (by decide))
+lemma M0Z_valid : M0Z.Valid := ofPairList_valid M0P (by decide)
+lemma M1Z_valid : M1Z.Valid := ofPairList_valid M1P (by decide)
+lemma M3Z_valid : M3Z.Valid := ofPairList_valid M3P (by decide)
+lemma M9Z_valid : M9Z.Valid := ofPairList_valid M9P (by decide)
+lemma C3WZ_valid : C3WZ.Valid := ofPairList_valid C3WP (by decide)
+lemma CM2Z_valid : CM2Z.Valid := ofPairList_valid CM2P (by decide)
+lemma CM4Z_valid : CM4Z.Valid := ofPairList_valid CM4P (by decide)
+lemma CM6Z_valid : CM6Z.Valid := ofPairList_valid CM6P (by decide)
+lemma CM7Z_valid : CM7Z.Valid := ofPairList_valid CM7P (by decide)
+lemma CM8Z_valid : CM8Z.Valid := ofPairList_valid CM8P (by decide)
+lemma CM10Z_valid : CM10Z.Valid := ofPairList_valid CM10P (by decide)
+lemma CM11Z_valid : CM11Z.Valid := ofPairList_valid CM11P (by decide)
+lemma OA5Z_valid : OA5Z.Valid := ofPairList_valid OA5P (by decide)
+lemma OB5Z_valid : OB5Z.Valid := ofPairList_valid OB5P (by decide)
+lemma REP1Z_valid : REP1Z.Valid := ofPairList_valid REP1P (by decide)
+lemma IMP1Z_valid : IMP1Z.Valid := ofPairList_valid IMP1P (by decide)
+lemma REP3Z_valid : REP3Z.Valid := ofPairList_valid REP3P (by decide)
+lemma IMP3Z_valid : IMP3Z.Valid := ofPairList_valid IMP3P (by decide)
+lemma REX31Z_valid : REX31Z.Valid := ofPairList_valid REX31P (by decide)
+lemma IMX31Z_valid : IMX31Z.Valid := ofPairList_valid IMX31P (by decide)
+lemma X15RAZ_valid : X15RAZ.Valid := ofPairList_valid X15RAP (by decide)
+lemma X15RBZ_valid : X15RBZ.Valid := ofPairList_valid X15RBP (by decide)
+lemma X15IAZ_valid : X15IAZ.Valid := ofPairList_valid X15IAP (by decide)
+lemma X15IBZ_valid : X15IBZ.Valid := ofPairList_valid X15IBP (by decide)
+lemma RHOZ_valid : RHOZ.Valid := ofPairList_valid RHOP (by decide)
+lemma IN15Z_valid : IN15Z.Valid := ofPairList_valid IN15P (by decide)
+lemma IN0VZ_valid : IN0VZ.Valid := ofPairList_valid IN0VP (by decide)
+lemma IN1VZ_valid : IN1VZ.Valid := ofPairList_valid IN1VP (by decide)
+lemma IN5VZ_valid : IN5VZ.Valid := ofPairList_valid IN5VP (by decide)
+lemma ID5VZ_valid : ID5VZ.Valid := ofPairList_valid ID5VP (by decide)
+lemma C2HZ_valid  : C2HZ.Valid  := div2Z_valid _ (ofPairList_valid C2VP (by decide))
+lemma S2HZ_valid  : S2HZ.Valid  := div2Z_valid _ (ofPairList_valid S2VP (by decide))
 
-private lemma M0Z_eval : evalK16Z g0C M0Z = evalK16 g0C M0 := by rw [M0Z, evalK16Z_ofPairList M0P (by decide), M0P_eq]
-private lemma M1Z_eval : evalK16Z g0C M1Z = evalK16 g0C M1 := by rw [M1Z, evalK16Z_ofPairList M1P (by decide), M1P_eq]
-private lemma M2Z_eval : evalK16Z g0C M2Z = evalK16 g0C M2 := by rw [M2Z, evalK16Z_ofPairList M2P (by decide), M2P_eq]
-private lemma M3Z_eval : evalK16Z g0C M3Z = evalK16 g0C M3 := by rw [M3Z, evalK16Z_ofPairList M3P (by decide), M3P_eq]
-private lemma M4Z_eval : evalK16Z g0C M4Z = evalK16 g0C M4 := by rw [M4Z, evalK16Z_ofPairList M4P (by decide), M4P_eq]
-private lemma M5Z_eval : evalK16Z g0C M5Z = evalK16 g0C M5 := by rw [M5Z, evalK16Z_ofPairList M5P (by decide), M5P_eq]
-private lemma M6Z_eval : evalK16Z g0C M6Z = evalK16 g0C M6 := by rw [M6Z, evalK16Z_ofPairList M6P (by decide), M6P_eq]
-private lemma M7Z_eval : evalK16Z g0C M7Z = evalK16 g0C M7 := by rw [M7Z, evalK16Z_ofPairList M7P (by decide), M7P_eq]
-private lemma M8Z_eval : evalK16Z g0C M8Z = evalK16 g0C M8 := by rw [M8Z, evalK16Z_ofPairList M8P (by decide), M8P_eq]
-private lemma M9Z_eval : evalK16Z g0C M9Z = evalK16 g0C M9 := by rw [M9Z, evalK16Z_ofPairList M9P (by decide), M9P_eq]
-private lemma M10Z_eval : evalK16Z g0C M10Z = evalK16 g0C M10 := by rw [M10Z, evalK16Z_ofPairList M10P (by decide), M10P_eq]
-private lemma M11Z_eval : evalK16Z g0C M11Z = evalK16 g0C M11 := by rw [M11Z, evalK16Z_ofPairList M11P (by decide), M11P_eq]
-private lemma C3WZ_eval : evalK16Z g0C C3WZ = evalK16 g0C C3W := by rw [C3WZ, evalK16Z_ofPairList C3WP (by decide), C3WP_eq]
-private lemma CM2Z_eval : evalK16Z g0C CM2Z = evalK16 g0C CM2 := by rw [CM2Z, evalK16Z_ofPairList CM2P (by decide), CM2P_eq]
-private lemma CM4Z_eval : evalK16Z g0C CM4Z = evalK16 g0C CM4 := by rw [CM4Z, evalK16Z_ofPairList CM4P (by decide), CM4P_eq]
-private lemma CM6Z_eval : evalK16Z g0C CM6Z = evalK16 g0C CM6 := by rw [CM6Z, evalK16Z_ofPairList CM6P (by decide), CM6P_eq]
-private lemma CM7Z_eval : evalK16Z g0C CM7Z = evalK16 g0C CM7 := by rw [CM7Z, evalK16Z_ofPairList CM7P (by decide), CM7P_eq]
-private lemma CM8Z_eval : evalK16Z g0C CM8Z = evalK16 g0C CM8 := by rw [CM8Z, evalK16Z_ofPairList CM8P (by decide), CM8P_eq]
-private lemma CM10Z_eval : evalK16Z g0C CM10Z = evalK16 g0C CM10 := by rw [CM10Z, evalK16Z_ofPairList CM10P (by decide), CM10P_eq]
-private lemma CM11Z_eval : evalK16Z g0C CM11Z = evalK16 g0C CM11 := by rw [CM11Z, evalK16Z_ofPairList CM11P (by decide), CM11P_eq]
-private lemma OA5Z_eval : evalK16Z g0C OA5Z = evalK16 g0C OA5 := by rw [OA5Z, evalK16Z_ofPairList OA5P (by decide), OA5P_eq]
-private lemma OB5Z_eval : evalK16Z g0C OB5Z = evalK16 g0C OB5 := by rw [OB5Z, evalK16Z_ofPairList OB5P (by decide), OB5P_eq]
-private lemma REP1Z_eval : evalK16Z g0C REP1Z = evalK16 g0C REP1 := by rw [REP1Z, evalK16Z_ofPairList REP1P (by decide), REP1P_eq]
-private lemma IMP1Z_eval : evalK16Z g0C IMP1Z = evalK16 g0C IMP1 := by rw [IMP1Z, evalK16Z_ofPairList IMP1P (by decide), IMP1P_eq]
-private lemma REP3Z_eval : evalK16Z g0C REP3Z = evalK16 g0C REP3 := by rw [REP3Z, evalK16Z_ofPairList REP3P (by decide), REP3P_eq]
-private lemma IMP3Z_eval : evalK16Z g0C IMP3Z = evalK16 g0C IMP3 := by rw [IMP3Z, evalK16Z_ofPairList IMP3P (by decide), IMP3P_eq]
-private lemma REX31Z_eval : evalK16Z g0C REX31Z = evalK16 g0C REX31 := by rw [REX31Z, evalK16Z_ofPairList REX31P (by decide), REX31P_eq]
-private lemma IMX31Z_eval : evalK16Z g0C IMX31Z = evalK16 g0C IMX31 := by rw [IMX31Z, evalK16Z_ofPairList IMX31P (by decide), IMX31P_eq]
-private lemma X15RAZ_eval : evalK16Z g0C X15RAZ = evalK16 g0C X15RA := by rw [X15RAZ, evalK16Z_ofPairList X15RAP (by decide), X15RAP_eq]
-private lemma X15RBZ_eval : evalK16Z g0C X15RBZ = evalK16 g0C X15RB := by rw [X15RBZ, evalK16Z_ofPairList X15RBP (by decide), X15RBP_eq]
-private lemma X15IAZ_eval : evalK16Z g0C X15IAZ = evalK16 g0C X15IA := by rw [X15IAZ, evalK16Z_ofPairList X15IAP (by decide), X15IAP_eq]
-private lemma X15IBZ_eval : evalK16Z g0C X15IBZ = evalK16 g0C X15IB := by rw [X15IBZ, evalK16Z_ofPairList X15IBP (by decide), X15IBP_eq]
-private lemma C2HZ_eval : evalK16Z g0C C2HZ = evalK16 g0C C2H := by
+lemma M0Z_eval : evalK16Z g0C M0Z = evalK16 g0C M0 := by rw [M0Z, evalK16Z_ofPairList M0P (by decide), M0P_eq]
+lemma M1Z_eval : evalK16Z g0C M1Z = evalK16 g0C M1 := by rw [M1Z, evalK16Z_ofPairList M1P (by decide), M1P_eq]
+lemma M2Z_eval : evalK16Z g0C M2Z = evalK16 g0C M2 := by rw [M2Z, evalK16Z_ofPairList M2P (by decide), M2P_eq]
+lemma M3Z_eval : evalK16Z g0C M3Z = evalK16 g0C M3 := by rw [M3Z, evalK16Z_ofPairList M3P (by decide), M3P_eq]
+lemma M4Z_eval : evalK16Z g0C M4Z = evalK16 g0C M4 := by rw [M4Z, evalK16Z_ofPairList M4P (by decide), M4P_eq]
+lemma M5Z_eval : evalK16Z g0C M5Z = evalK16 g0C M5 := by rw [M5Z, evalK16Z_ofPairList M5P (by decide), M5P_eq]
+lemma M6Z_eval : evalK16Z g0C M6Z = evalK16 g0C M6 := by rw [M6Z, evalK16Z_ofPairList M6P (by decide), M6P_eq]
+lemma M7Z_eval : evalK16Z g0C M7Z = evalK16 g0C M7 := by rw [M7Z, evalK16Z_ofPairList M7P (by decide), M7P_eq]
+lemma M8Z_eval : evalK16Z g0C M8Z = evalK16 g0C M8 := by rw [M8Z, evalK16Z_ofPairList M8P (by decide), M8P_eq]
+lemma M9Z_eval : evalK16Z g0C M9Z = evalK16 g0C M9 := by rw [M9Z, evalK16Z_ofPairList M9P (by decide), M9P_eq]
+lemma M10Z_eval : evalK16Z g0C M10Z = evalK16 g0C M10 := by rw [M10Z, evalK16Z_ofPairList M10P (by decide), M10P_eq]
+lemma M11Z_eval : evalK16Z g0C M11Z = evalK16 g0C M11 := by rw [M11Z, evalK16Z_ofPairList M11P (by decide), M11P_eq]
+lemma C3WZ_eval : evalK16Z g0C C3WZ = evalK16 g0C C3W := by rw [C3WZ, evalK16Z_ofPairList C3WP (by decide), C3WP_eq]
+lemma CM2Z_eval : evalK16Z g0C CM2Z = evalK16 g0C CM2 := by rw [CM2Z, evalK16Z_ofPairList CM2P (by decide), CM2P_eq]
+lemma CM4Z_eval : evalK16Z g0C CM4Z = evalK16 g0C CM4 := by rw [CM4Z, evalK16Z_ofPairList CM4P (by decide), CM4P_eq]
+lemma CM6Z_eval : evalK16Z g0C CM6Z = evalK16 g0C CM6 := by rw [CM6Z, evalK16Z_ofPairList CM6P (by decide), CM6P_eq]
+lemma CM7Z_eval : evalK16Z g0C CM7Z = evalK16 g0C CM7 := by rw [CM7Z, evalK16Z_ofPairList CM7P (by decide), CM7P_eq]
+lemma CM8Z_eval : evalK16Z g0C CM8Z = evalK16 g0C CM8 := by rw [CM8Z, evalK16Z_ofPairList CM8P (by decide), CM8P_eq]
+lemma CM10Z_eval : evalK16Z g0C CM10Z = evalK16 g0C CM10 := by rw [CM10Z, evalK16Z_ofPairList CM10P (by decide), CM10P_eq]
+lemma CM11Z_eval : evalK16Z g0C CM11Z = evalK16 g0C CM11 := by rw [CM11Z, evalK16Z_ofPairList CM11P (by decide), CM11P_eq]
+lemma OA5Z_eval : evalK16Z g0C OA5Z = evalK16 g0C OA5 := by rw [OA5Z, evalK16Z_ofPairList OA5P (by decide), OA5P_eq]
+lemma OB5Z_eval : evalK16Z g0C OB5Z = evalK16 g0C OB5 := by rw [OB5Z, evalK16Z_ofPairList OB5P (by decide), OB5P_eq]
+lemma REP1Z_eval : evalK16Z g0C REP1Z = evalK16 g0C REP1 := by rw [REP1Z, evalK16Z_ofPairList REP1P (by decide), REP1P_eq]
+lemma IMP1Z_eval : evalK16Z g0C IMP1Z = evalK16 g0C IMP1 := by rw [IMP1Z, evalK16Z_ofPairList IMP1P (by decide), IMP1P_eq]
+lemma REP3Z_eval : evalK16Z g0C REP3Z = evalK16 g0C REP3 := by rw [REP3Z, evalK16Z_ofPairList REP3P (by decide), REP3P_eq]
+lemma IMP3Z_eval : evalK16Z g0C IMP3Z = evalK16 g0C IMP3 := by rw [IMP3Z, evalK16Z_ofPairList IMP3P (by decide), IMP3P_eq]
+lemma REX31Z_eval : evalK16Z g0C REX31Z = evalK16 g0C REX31 := by rw [REX31Z, evalK16Z_ofPairList REX31P (by decide), REX31P_eq]
+lemma IMX31Z_eval : evalK16Z g0C IMX31Z = evalK16 g0C IMX31 := by rw [IMX31Z, evalK16Z_ofPairList IMX31P (by decide), IMX31P_eq]
+lemma X15RAZ_eval : evalK16Z g0C X15RAZ = evalK16 g0C X15RA := by rw [X15RAZ, evalK16Z_ofPairList X15RAP (by decide), X15RAP_eq]
+lemma X15RBZ_eval : evalK16Z g0C X15RBZ = evalK16 g0C X15RB := by rw [X15RBZ, evalK16Z_ofPairList X15RBP (by decide), X15RBP_eq]
+lemma X15IAZ_eval : evalK16Z g0C X15IAZ = evalK16 g0C X15IA := by rw [X15IAZ, evalK16Z_ofPairList X15IAP (by decide), X15IAP_eq]
+lemma X15IBZ_eval : evalK16Z g0C X15IBZ = evalK16 g0C X15IB := by rw [X15IBZ, evalK16Z_ofPairList X15IBP (by decide), X15IBP_eq]
+lemma C2HZ_eval : evalK16Z g0C C2HZ = evalK16 g0C C2H := by
   rw [C2HZ, evalK16Z_div2Z, evalK16Z_ofPairList C2VP (by decide), C2VP_eq, C2H, evalK16_kscale]
   push_cast; ring
-private lemma S2HZ_eval : evalK16Z g0C S2HZ = evalK16 g0C S2H := by
+lemma S2HZ_eval : evalK16Z g0C S2HZ = evalK16 g0C S2H := by
   rw [S2HZ, evalK16Z_div2Z, evalK16Z_ofPairList S2VP (by decide), S2VP_eq, S2H, evalK16_kscale]
   push_cast; ring
-private lemma RHOZ_eval : evalK16Z g0C RHOZ = evalK16 g0C RHO := by rw [RHOZ, evalK16Z_ofPairList RHOP (by decide), RHOP_eq]
-private lemma IN15Z_eval : evalK16Z g0C IN15Z = evalK16 g0C IN15 := by rw [IN15Z, evalK16Z_ofPairList IN15P (by decide), IN15P_eq]
-private lemma IN0VZ_eval : evalK16Z g0C IN0VZ = evalK16 g0C IN0V := by rw [IN0VZ, evalK16Z_ofPairList IN0VP (by decide), IN0VP_eq]
-private lemma IN1VZ_eval : evalK16Z g0C IN1VZ = evalK16 g0C IN1V := by rw [IN1VZ, evalK16Z_ofPairList IN1VP (by decide), IN1VP_eq]
-private lemma IN5VZ_eval : evalK16Z g0C IN5VZ = evalK16 g0C IN5V := by rw [IN5VZ, evalK16Z_ofPairList IN5VP (by decide), IN5VP_eq]
-private lemma ID5VZ_eval : evalK16Z g0C ID5VZ = evalK16 g0C ID5V := by rw [ID5VZ, evalK16Z_ofPairList ID5VP (by decide), ID5VP_eq]
+lemma RHOZ_eval : evalK16Z g0C RHOZ = evalK16 g0C RHO := by rw [RHOZ, evalK16Z_ofPairList RHOP (by decide), RHOP_eq]
+lemma IN15Z_eval : evalK16Z g0C IN15Z = evalK16 g0C IN15 := by rw [IN15Z, evalK16Z_ofPairList IN15P (by decide), IN15P_eq]
+lemma IN0VZ_eval : evalK16Z g0C IN0VZ = evalK16 g0C IN0V := by rw [IN0VZ, evalK16Z_ofPairList IN0VP (by decide), IN0VP_eq]
+lemma IN1VZ_eval : evalK16Z g0C IN1VZ = evalK16 g0C IN1V := by rw [IN1VZ, evalK16Z_ofPairList IN1VP (by decide), IN1VP_eq]
+lemma IN5VZ_eval : evalK16Z g0C IN5VZ = evalK16 g0C IN5V := by rw [IN5VZ, evalK16Z_ofPairList IN5VP (by decide), IN5VP_eq]
+lemma ID5VZ_eval : evalK16Z g0C ID5VZ = evalK16 g0C ID5V := by rw [ID5VZ, evalK16Z_ofPairList ID5VP (by decide), ID5VP_eq]
 
-private theorem e2_unit_Z :
+theorem e2_unit_Z :
     isOneKZ (kaddZ (kmulZ C2HZ C2HZ) (kmulZ S2HZ S2HZ)) = true := by decide +kernel
 
-private theorem D5V_cert_eq_Z :
+theorem D5V_cert_eq_Z :
     eqK16Z
       (kaddZ (kmulZ OA5Z OA5Z) (kscaleZ (-4) OB5Z))
       (kaddZ (kmulZ (ofPairList [(4017146108179, 2000000000000), (1, 1)]) (ofPairList qD5VP))
@@ -1796,13 +1798,13 @@ noncomputable def scov (cov : ℕ) : ℂ :=
   (if cov % 2 = 1 then sVal 0 else 1) * (if (cov / 2) % 2 = 1 then sVal 1 else 1) *
   (if (cov / 4) % 2 = 1 then sVal 2 else 1) * (if (cov / 8) % 2 = 1 then sVal 3 else 1)
 
-private lemma scov_0  : scov 0  = 1 := by simp [scov]
-private lemma scov_1  : scov 1  = sVal 0 := by simp [scov]
-private lemma scov_2  : scov 2  = sVal 1 := by simp [scov]
-private lemma scov_4  : scov 4  = sVal 2 := by simp [scov]
-private lemma scov_6  : scov 6  = sVal 1 * sVal 2 := by simp [scov]
-private lemma scov_8  : scov 8  = sVal 3 := by simp [scov]
-private lemma scov_12 : scov 12 = sVal 2 * sVal 3 := by simp [scov]
+lemma scov_0  : scov 0  = 1 := by simp [scov]
+lemma scov_1  : scov 1  = sVal 0 := by simp [scov]
+lemma scov_2  : scov 2  = sVal 1 := by simp [scov]
+lemma scov_4  : scov 4  = sVal 2 := by simp [scov]
+lemma scov_6  : scov 6  = sVal 1 * sVal 2 := by simp [scov]
+lemma scov_8  : scov 8  = sVal 3 := by simp [scov]
+lemma scov_12 : scov 12 = sVal 2 * sVal 3 := by simp [scov]
 
 noncomputable def monVal (cov ei e5 e1 : ℕ) (c : K16) : ℂ :=
   evalK16 g0C c * scov cov * iVal ^ ei * c5Val ^ e5 * u1Val ^ e1
@@ -1970,11 +1972,11 @@ theorem phi_rmul (A B : RElt) (hA : ∀ p ∈ A, p.1 < 128) (hB : ∀ p ∈ B, p
 
 /-! ## 5b. `REltZ` layer and `u1_unitZ` -/
 
-private abbrev REltZ := List (ℕ × K16Z)
+abbrev REltZ := List (ℕ × K16Z)
 
-private def REltZ.Valid (A : REltZ) : Prop := ∀ p ∈ A, p.1 < 128 ∧ p.2.Valid
+def REltZ.Valid (A : REltZ) : Prop := ∀ p ∈ A, p.1 < 128 ∧ p.2.Valid
 
-private noncomputable def evalKeyZ (key : ℕ) (v : K16Z) : ℂ :=
+noncomputable def evalKeyZ (key : ℕ) (v : K16Z) : ℂ :=
   let cov := key % 16
   let ei := key / 16 % 2
   let e5 := key / 32 % 2
@@ -1982,24 +1984,24 @@ private noncomputable def evalKeyZ (key : ℕ) (v : K16Z) : ℂ :=
   let base := evalK16Z g0C v
   base * scov cov * (iVal ^ ei) * (c5Val ^ e5) * (u1Val ^ e1)
 
-private noncomputable def phiZ (A : REltZ) : ℂ :=
+noncomputable def phiZ (A : REltZ) : ℂ :=
   (A.map fun p => evalKeyZ p.1 p.2).sum
 
-@[simp] private lemma phiZ_nil : phiZ [] = 0 := rfl
-@[simp] private lemma phiZ_cons (p : ℕ × K16Z) (rest : REltZ) :
+@[simp] lemma phiZ_nil : phiZ [] = 0 := rfl
+@[simp] lemma phiZ_cons (p : ℕ × K16Z) (rest : REltZ) :
     phiZ (p :: rest) = evalKeyZ p.1 p.2 + phiZ rest := rfl
 
-private lemma evalKeyZ_of_isZeroKZ (k : ℕ) (v : K16Z) (h : isZeroKZ v = true) :
+lemma evalKeyZ_of_isZeroKZ (k : ℕ) (v : K16Z) (h : isZeroKZ v = true) :
     evalKeyZ k v = 0 := by
   simp only [evalKeyZ, isZeroKZ_sound g0C v h, zero_mul]
 
-private lemma evalKeyZ_kaddZ (k : ℕ) (v w : K16Z) (hv : v.Valid) (hw : w.Valid) :
+lemma evalKeyZ_kaddZ (k : ℕ) (v w : K16Z) (hv : v.Valid) (hw : w.Valid) :
     evalKeyZ k (kaddZ v w) = evalKeyZ k v + evalKeyZ k w := by
   unfold evalKeyZ
   rw [evalK16Z_kaddZ g0C v w hv hw]
   ring
 
-private def insertAddZ : REltZ → ℕ → K16Z → REltZ
+def insertAddZ : REltZ → ℕ → K16Z → REltZ
   | [], k, v => if isZeroKZ v then [] else [(k, v)]
   | (k', v') :: rest, k, v =>
     if k < k' then
@@ -2009,7 +2011,7 @@ private def insertAddZ : REltZ → ℕ → K16Z → REltZ
       if isZeroKZ w then rest else (k, w) :: rest
     else (k', v') :: insertAddZ rest k v
 
-private lemma insertAddZ_valid (acc : REltZ) (k : ℕ) (v : K16Z)
+lemma insertAddZ_valid (acc : REltZ) (k : ℕ) (v : K16Z)
     (hacc : REltZ.Valid acc) (hk : k < 128) (hv : v.Valid) :
     REltZ.Valid (insertAddZ acc k v) := by
   induction acc with
@@ -2042,7 +2044,7 @@ private lemma insertAddZ_valid (acc : REltZ) (k : ℕ) (v : K16Z)
       · exact hacc (k', v') hmem_head
       · exact ih hrest p hp
 
-private lemma phiZ_insertAddZ (acc : REltZ) (k : ℕ) (v : K16Z)
+lemma phiZ_insertAddZ (acc : REltZ) (k : ℕ) (v : K16Z)
     (hacc : REltZ.Valid acc) (hv : v.Valid) :
     phiZ (insertAddZ acc k v) = phiZ acc + evalKeyZ k v := by
   induction acc with
@@ -2071,16 +2073,16 @@ private lemma phiZ_insertAddZ (acc : REltZ) (k : ℕ) (v : K16Z)
       rw [ih (fun r hr => hacc r (List.mem_cons_of_mem _ hr))]
       ring
 
-private def raddZ (A B : REltZ) : REltZ :=
+def raddZ (A B : REltZ) : REltZ :=
   B.foldl (fun acc p => insertAddZ acc p.1 p.2) A
 
-private def rnegZ (A : REltZ) : REltZ :=
+def rnegZ (A : REltZ) : REltZ :=
   A.map (fun p => (p.1, kscaleZ (-1) p.2))
 
-private def rKZ (v : K16Z) : REltZ := [(0, v)]
-private def roneZ : REltZ := rKZ oneK16Z
+def rKZ (v : K16Z) : REltZ := [(0, v)]
+def roneZ : REltZ := rKZ oneK16Z
 
-private lemma foldl_insertAddZ_valid (L : REltZ) (acc : REltZ)
+lemma foldl_insertAddZ_valid (L : REltZ) (acc : REltZ)
     (hL : REltZ.Valid L) (hacc : REltZ.Valid acc) :
     REltZ.Valid (L.foldl (fun a p => insertAddZ a p.1 p.2) acc) := by
   induction L generalizing acc with
@@ -2091,7 +2093,7 @@ private lemma foldl_insertAddZ_valid (L : REltZ) (acc : REltZ)
     exact ih (insertAddZ acc q.1 q.2) (fun r hr => hL r (List.mem_cons_of_mem _ hr))
       (insertAddZ_valid acc q.1 q.2 hacc hq.1 hq.2)
 
-private lemma phiZ_foldl_insertAddZ (L : REltZ) (acc : REltZ)
+lemma phiZ_foldl_insertAddZ (L : REltZ) (acc : REltZ)
     (hL : REltZ.Valid L) (hacc : REltZ.Valid acc) :
     phiZ (L.foldl (fun a p => insertAddZ a p.1 p.2) acc)
       = phiZ acc + (L.map (fun p => evalKeyZ p.1 p.2)).sum := by
@@ -2105,22 +2107,22 @@ private lemma phiZ_foldl_insertAddZ (L : REltZ) (acc : REltZ)
       phiZ_insertAddZ acc q.1 q.2 hacc hq.2]
     ring
 
-private lemma raddZ_valid (A B : REltZ) (hA : REltZ.Valid A) (hB : REltZ.Valid B) :
+lemma raddZ_valid (A B : REltZ) (hA : REltZ.Valid A) (hB : REltZ.Valid B) :
     REltZ.Valid (raddZ A B) :=
   foldl_insertAddZ_valid B A hB hA
 
-private lemma phiZ_raddZ (A B : REltZ) (hA : REltZ.Valid A) (hB : REltZ.Valid B) :
+lemma phiZ_raddZ (A B : REltZ) (hA : REltZ.Valid A) (hB : REltZ.Valid B) :
     phiZ (raddZ A B) = phiZ A + phiZ B :=
   phiZ_foldl_insertAddZ B A hB hA
 
-private lemma rnegZ_valid (A : REltZ) (hA : REltZ.Valid A) : REltZ.Valid (rnegZ A) := by
+lemma rnegZ_valid (A : REltZ) (hA : REltZ.Valid A) : REltZ.Valid (rnegZ A) := by
   intro p hp
   simp only [rnegZ, List.mem_map] at hp
   rcases hp with ⟨q, hq, rfl⟩
   have h := hA q hq
   exact ⟨h.1, kscaleZ_valid (-1) q.2 h.2⟩
 
-private lemma phiZ_rnegZ (A : REltZ) : phiZ (rnegZ A) = -phiZ A := by
+lemma phiZ_rnegZ (A : REltZ) : phiZ (rnegZ A) = -phiZ A := by
   unfold rnegZ
   induction A with
   | nil => simp
@@ -2131,11 +2133,11 @@ private lemma phiZ_rnegZ (A : REltZ) : phiZ (rnegZ A) = -phiZ A := by
       push_cast; ring
     rw [hneg]; ring
 
-private def reduceREltZ (A : REltZ) : REltZ :=
+def reduceREltZ (A : REltZ) : REltZ :=
   A.map (fun p => (p.1, reduceDen p.2))
 
 set_option maxHeartbeats 2000000 in
-private lemma reduceREltZ_valid (A : REltZ) (hA : REltZ.Valid A) : REltZ.Valid (reduceREltZ A) := by
+lemma reduceREltZ_valid (A : REltZ) (hA : REltZ.Valid A) : REltZ.Valid (reduceREltZ A) := by
   intro p hp
   rw [reduceREltZ, List.mem_map] at hp
   rcases hp with ⟨q, hq, hpq⟩
@@ -2146,7 +2148,7 @@ private lemma reduceREltZ_valid (A : REltZ) (hA : REltZ.Valid A) : REltZ.Valid (
   exact ⟨h.1, reduceDen_valid q.2 h.2⟩
 
 set_option maxHeartbeats 2000000 in
-private lemma phiZ_reduceREltZ (A : REltZ) (hA : REltZ.Valid A) : phiZ (reduceREltZ A) = phiZ A := by
+lemma phiZ_reduceREltZ (A : REltZ) (hA : REltZ.Valid A) : phiZ (reduceREltZ A) = phiZ A := by
   induction A with
   | nil => rfl
   | cons q rest ih =>
@@ -2159,50 +2161,50 @@ private lemma phiZ_reduceREltZ (A : REltZ) (hA : REltZ.Valid A) : phiZ (reduceRE
       unfold evalKeyZ; rw [evalK16Z_reduceDen g0C q.2 hq.2]
     rw [hev]
 
-private def red1Z (cov ei e5 e1 : ℕ) (c : K16Z) : List (ℕ × ℕ × ℕ × ℕ × K16Z) :=
+def red1Z (cov ei e5 e1 : ℕ) (c : K16Z) : List (ℕ × ℕ × ℕ × ℕ × K16Z) :=
   if e1 ≥ 2 then
     [(cov, ei, e5, e1 - 2, kmulZ c C2HZ), (cov, ei + 1, e5, e1 - 2, kmulZ c S2HZ)]
   else [(cov, ei, e5, e1, c)]
 
-private def red2Z : ℕ × ℕ × ℕ × ℕ × K16Z → ℕ × ℕ × ℕ × ℕ × K16Z
+def red2Z : ℕ × ℕ × ℕ × ℕ × K16Z → ℕ × ℕ × ℕ × ℕ × K16Z
   | (cov, ei, e5, e1, c) =>
     if ei ≥ 2 then (cov, ei - 2, e5, e1, kscaleZ (-1) c) else (cov, ei, e5, e1, c)
 
-private def red3Z : ℕ × ℕ × ℕ × ℕ × K16Z → REltZ
+def red3Z : ℕ × ℕ × ℕ × ℕ × K16Z → REltZ
   | (cov, ei, e5, e1, c) =>
     if e5 ≥ 2 then
       [(encKey cov ei (e5 - 1) e1, kscaleZ (-1) (kmulZ c OA5Z)),
        (encKey cov ei (e5 - 2) e1, kscaleZ (-1) (kmulZ c OB5Z))]
     else [(encKey cov ei e5 e1, c)]
 
-private def contribZ (cov ei e5 e1 : ℕ) (c : K16Z) : REltZ :=
+def contribZ (cov ei e5 e1 : ℕ) (c : K16Z) : REltZ :=
   ((red1Z cov ei e5 e1 c).map red2Z).flatMap red3Z
 
-private def covKZ : ℕ → K16Z
+def covKZ : ℕ → K16Z
   | 0 => M0Z
   | 1 => M1Z
   | 2 => M3Z
   | _ => M9Z
 
-private lemma covKZ_eval (b : ℕ) : evalK16Z g0C (covKZ b) = evalK16 g0C (covK b) := by
+lemma covKZ_eval (b : ℕ) : evalK16Z g0C (covKZ b) = evalK16 g0C (covK b) := by
   rcases b with _ | _ | _ | _
   · exact M0Z_eval
   · exact M1Z_eval
   · exact M3Z_eval
   · exact M9Z_eval
 
-private lemma covKZ_valid (b : ℕ) : (covKZ b).Valid := by
+lemma covKZ_valid (b : ℕ) : (covKZ b).Valid := by
   rcases b with _ | _ | _ | _
   · exact M0Z_valid
   · exact M1Z_valid
   · exact M3Z_valid
   · exact M9Z_valid
 
-private def covCorrZ (m : ℕ) (c : K16Z) : K16Z :=
+def covCorrZ (m : ℕ) (c : K16Z) : K16Z :=
   if m == 0 then c
   else (List.range 4).foldl (fun acc b => if (m >>> b) &&& 1 == 1 then kmulZ acc (covKZ b) else acc) c
 
-private def rmulZ (A B : REltZ) : REltZ :=
+def rmulZ (A B : REltZ) : REltZ :=
   A.foldl (init := ([] : REltZ)) fun acc pa =>
     B.foldl (init := acc) fun acc pb =>
       let ka := pa.1; let kb := pb.1
@@ -2211,29 +2213,29 @@ private def rmulZ (A B : REltZ) : REltZ :=
         (ka / 32 % 2 + kb / 32 % 2) (ka / 64 + kb / 64) coef).foldl
         (fun a p => insertAddZ a p.1 p.2) acc
 
-private def rU1iZ : REltZ := [(64, C2HZ), (80, kscaleZ (-1) S2HZ)]
+def rU1iZ : REltZ := [(64, C2HZ), (80, kscaleZ (-1) S2HZ)]
 
-private def rconjZ (A : REltZ) : REltZ :=
+def rconjZ (A : REltZ) : REltZ :=
   A.foldl (init := ([] : REltZ)) fun acc p =>
     let v := if p.1 / 16 % 2 == 1 then kscaleZ (-1) p.2 else p.2
     let base : REltZ := [(p.1 % 64, v)]
     raddZ acc (if p.1 / 64 == 1 then rmulZ base rU1iZ else base)
 
-private noncomputable def monValZ (cov ei e5 e1 : ℕ) (c : K16Z) : ℂ :=
+noncomputable def monValZ (cov ei e5 e1 : ℕ) (c : K16Z) : ℂ :=
   evalK16Z g0C c * scov cov * iVal ^ ei * c5Val ^ e5 * u1Val ^ e1
 
-private lemma evalKeyZ_eq_monValZ (key : ℕ) (v : K16Z) :
+lemma evalKeyZ_eq_monValZ (key : ℕ) (v : K16Z) :
     evalKeyZ key v = monValZ (key % 16) (key / 16 % 2) (key / 32 % 2) (key / 64) v := by
   simp only [evalKeyZ, monValZ]
 
-private lemma evalKeyZ_encKey (cov ei e5 e1 : ℕ) (c : K16Z) (hcov : cov < 16) (hei : ei < 2)
+lemma evalKeyZ_encKey (cov ei e5 e1 : ℕ) (c : K16Z) (hcov : cov < 16) (hei : ei < 2)
     (he5 : e5 < 2) (he1 : e1 < 2) :
     evalKeyZ (encKey cov ei e5 e1) c = monValZ cov ei e5 e1 c := by
   rw [evalKeyZ_eq_monValZ]
   obtain ⟨h1, h2, h3, h4⟩ := encKey_decode cov ei e5 e1 hcov hei he5 he1
   rw [h1, h2, h3, h4]
 
-private lemma red2Z_bounds (cov ei e5 e1 : ℕ) (c : K16Z)
+lemma red2Z_bounds (cov ei e5 e1 : ℕ) (c : K16Z)
     (hcov : cov < 16) (hei : ei < 4) (he5 : e5 < 3) (he1 : e1 < 2) (hc : c.Valid) :
     let t := red2Z (cov, ei, e5, e1, c)
     t.1 < 16 ∧ t.2.1 < 2 ∧ t.2.2.1 < 3 ∧ t.2.2.2.1 < 2 ∧ t.2.2.2.2.Valid := by
@@ -2242,7 +2244,7 @@ private lemma red2Z_bounds (cov ei e5 e1 : ℕ) (c : K16Z)
   · exact ⟨hcov, by omega, he5, he1, kscaleZ_valid _ _ hc⟩
   · exact ⟨hcov, by omega, he5, he1, hc⟩
 
-private lemma red3Z_valid (t : ℕ × ℕ × ℕ × ℕ × K16Z)
+lemma red3Z_valid (t : ℕ × ℕ × ℕ × ℕ × K16Z)
     (hcov : t.1 < 16) (hei : t.2.1 < 2) (he5 : t.2.2.1 < 3) (he1 : t.2.2.2.1 < 2)
     (hc : t.2.2.2.2.Valid) :
     REltZ.Valid (red3Z t) := by
@@ -2258,7 +2260,7 @@ private lemma red3Z_valid (t : ℕ × ℕ × ℕ × ℕ × K16Z)
   · simp only [List.mem_singleton] at hp; rw [hp]
     exact ⟨by simp only [encKey]; omega, hc⟩
 
-private lemma red3Z_sum (cov ei e5 e1 : ℕ) (c : K16Z) (hcov : cov < 16) (hei : ei < 2)
+lemma red3Z_sum (cov ei e5 e1 : ℕ) (c : K16Z) (hcov : cov < 16) (hei : ei < 2)
     (he1 : e1 < 2) (he5 : e5 < 3) (hc : c.Valid) :
     ((red3Z (cov, ei, e5, e1, c)).map (fun p => evalKeyZ p.1 p.2)).sum
       = monValZ cov ei e5 e1 c := by
@@ -2277,7 +2279,7 @@ private lemma red3Z_sum (cov ei e5 e1 : ℕ) (c : K16Z) (hcov : cov < 16) (hei :
   · simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
     rw [evalKeyZ_encKey cov ei e5 e1 _ hcov hei (by omega) he1]
 
-private lemma red2Z_red3Z_sum (cov ei e5 e1 : ℕ) (c : K16Z) (hcov : cov < 16) (hei : ei < 4)
+lemma red2Z_red3Z_sum (cov ei e5 e1 : ℕ) (c : K16Z) (hcov : cov < 16) (hei : ei < 4)
     (he5 : e5 < 3) (he1 : e1 < 2) (hc : c.Valid) :
     ((red3Z (red2Z (cov, ei, e5, e1, c))).map (fun p => evalKeyZ p.1 p.2)).sum
       = monValZ cov ei e5 e1 c := by
@@ -2291,7 +2293,7 @@ private lemma red2Z_red3Z_sum (cov ei e5 e1 : ℕ) (c : K16Z) (hcov : cov < 16) 
     push_cast; ring
   · rw [red3Z_sum cov ei e5 e1 c hcov (by omega) he1 he5 hc]
 
-private lemma contribZ_valid (cov ei e5 e1 : ℕ) (c : K16Z)
+lemma contribZ_valid (cov ei e5 e1 : ℕ) (c : K16Z)
     (hcov : cov < 16) (hei : ei < 3) (he5 : e5 < 3) (he1 : e1 < 3) (hc : c.Valid) :
     REltZ.Valid (contribZ cov ei e5 e1 c) := by
   intro p hp
@@ -2312,7 +2314,7 @@ private lemma contribZ_valid (cov ei e5 e1 : ℕ) (c : K16Z)
       hcov (by omega) he5 (by omega) hc
     exact red3Z_valid _ b1 b2 b3 b4 b5 p hp
 
-private lemma contribZ_sound (cov ei e5 e1 : ℕ) (c : K16Z) (hcov : cov < 16) (hei : ei < 3)
+lemma contribZ_sound (cov ei e5 e1 : ℕ) (c : K16Z) (hcov : cov < 16) (hei : ei < 3)
     (he5 : e5 < 3) (he1 : e1 < 3) (hc : c.Valid) :
     ((contribZ cov ei e5 e1 c).map (fun p => evalKeyZ p.1 p.2)).sum = monValZ cov ei e5 e1 c := by
   simp only [contribZ, red1Z]
@@ -2333,7 +2335,7 @@ private lemma contribZ_sound (cov ei e5 e1 : ℕ) (c : K16Z) (hcov : cov < 16) (
       List.append_nil]
     rw [red2Z_red3Z_sum cov ei e5 e1 c hcov (by omega) he5 (by omega) hc]
 
-private lemma covCorrZ_step (m b : ℕ) (acc : K16Z) (hacc : acc.Valid) :
+lemma covCorrZ_step (m b : ℕ) (acc : K16Z) (hacc : acc.Valid) :
     (if (m >>> b) &&& 1 == 1 then kmulZ acc (covKZ b) else acc).Valid ∧
     evalK16Z g0C (if (m >>> b) &&& 1 == 1 then kmulZ acc (covKZ b) else acc) =
       evalK16Z g0C acc * (if (m >>> b) &&& 1 == 1 then evalK16 g0C (covK b) else 1) := by
@@ -2342,7 +2344,7 @@ private lemma covCorrZ_step (m b : ℕ) (acc : K16Z) (hacc : acc.Valid) :
       by rw [evalK16Z_kmulZ _ _ hacc (covKZ_valid b), covKZ_eval]⟩
   · exact ⟨hacc, by ring⟩
 
-private lemma covCorrZ_valid (m : ℕ) (c : K16Z) (hc : c.Valid) : (covCorrZ m c).Valid := by
+lemma covCorrZ_valid (m : ℕ) (c : K16Z) (hc : c.Valid) : (covCorrZ m c).Valid := by
   by_cases hm : m = 0
   · subst hm; simp [covCorrZ, hc]
   · unfold covCorrZ
@@ -2356,7 +2358,7 @@ private lemma covCorrZ_valid (m : ℕ) (c : K16Z) (hc : c.Valid) : (covCorrZ m c
     have s3 := covCorrZ_step m 3 _ s2.1
     exact s3.1
 
-private lemma evalK16Z_covCorrZ (m : ℕ) (c : K16Z) (hc : c.Valid) :
+lemma evalK16Z_covCorrZ (m : ℕ) (c : K16Z) (hc : c.Valid) :
     evalK16Z g0C (covCorrZ m c) = evalK16Z g0C c *
       ((if (m >>> 0) &&& 1 == 1 then evalK16 g0C (covK 0) else 1) *
        (if (m >>> 1) &&& 1 == 1 then evalK16 g0C (covK 1) else 1) *
@@ -2377,7 +2379,7 @@ private lemma evalK16Z_covCorrZ (m : ℕ) (c : K16Z) (hc : c.Valid) :
     rw [s3.2, s2.2, s1.2, s0.2]
     ring
 
-private lemma monValZ_product (ka kb : ℕ) (va vb : K16Z) (hva : va.Valid) (hvb : vb.Valid) :
+lemma monValZ_product (ka kb : ℕ) (va vb : K16Z) (hva : va.Valid) (hvb : vb.Valid) :
     monValZ ((ka % 16) ^^^ (kb % 16)) (ka / 16 % 2 + kb / 16 % 2)
       (ka / 32 % 2 + kb / 32 % 2) (ka / 64 + kb / 64)
       (covCorrZ ((ka % 16) &&& (kb % 16)) (kmulZ va vb))
@@ -2392,7 +2394,7 @@ private lemma monValZ_product (ka kb : ℕ) (va vb : K16Z) (hva : va.Valid) (hvb
       c5Val ^ (ka / 32 % 2) * c5Val ^ (kb / 32 % 2) *
       u1Val ^ (ka / 64) * u1Val ^ (kb / 64)) * key
 
-private lemma rmulZ_foldl_inner_valid (ka : ℕ) (va : K16Z) (hka : ka < 128) (hva : va.Valid) :
+lemma rmulZ_foldl_inner_valid (ka : ℕ) (va : K16Z) (hka : ka < 128) (hva : va.Valid) :
     ∀ (C : REltZ), REltZ.Valid C → ∀ acc : REltZ, REltZ.Valid acc →
     REltZ.Valid (C.foldl (fun acc pb =>
       (contribZ ((ka % 16) ^^^ (pb.1 % 16)) (ka / 16 % 2 + pb.1 / 16 % 2)
@@ -2415,7 +2417,7 @@ private lemma rmulZ_foldl_inner_valid (ka : ℕ) (va : K16Z) (hka : ka < 128) (h
       (ka / 32 % 2 + pb.1 / 32 % 2) (ka / 64 + pb.1 / 64) _
       hcov (by omega) (by omega) (by omega) (covCorrZ_valid _ _ (kmulZ_valid _ _ hva hpb.2))
 
-private lemma rmulZ_valid (A B : REltZ) (hA : REltZ.Valid A) (hB : REltZ.Valid B) :
+lemma rmulZ_valid (A B : REltZ) (hA : REltZ.Valid A) (hB : REltZ.Valid B) :
     REltZ.Valid (rmulZ A B) := by
   unfold rmulZ
   suffices h : ∀ (L : REltZ), REltZ.Valid L → ∀ acc : REltZ, REltZ.Valid acc →
@@ -2434,7 +2436,7 @@ private lemma rmulZ_valid (A B : REltZ) (hA : REltZ.Valid A) (hB : REltZ.Valid B
     exact ih (fun r hr => hL r (List.mem_cons_of_mem _ hr)) _
       (rmulZ_foldl_inner_valid pa.1 pa.2 hpa.1 hpa.2 B hB acc hacc)
 
-private lemma phiZ_foldl_inner (ka : ℕ) (va : K16Z) (hka : ka < 128) (hva : va.Valid) :
+lemma phiZ_foldl_inner (ka : ℕ) (va : K16Z) (hka : ka < 128) (hva : va.Valid) :
     ∀ (C : REltZ), REltZ.Valid C → ∀ acc : REltZ, REltZ.Valid acc →
     phiZ (C.foldl (fun acc pb =>
       (contribZ ((ka % 16) ^^^ (pb.1 % 16)) (ka / 16 % 2 + pb.1 / 16 % 2)
@@ -2465,7 +2467,7 @@ private lemma phiZ_foldl_inner (ka : ℕ) (va : K16Z) (hka : ka < 128) (hva : va
       monValZ_product ka pb.1 va pb.2 hva hpb.2]
     ring
 
-private lemma phiZ_foldl_outer (B : REltZ) (hB : REltZ.Valid B) :
+lemma phiZ_foldl_outer (B : REltZ) (hB : REltZ.Valid B) :
     ∀ (A : REltZ), REltZ.Valid A → ∀ acc : REltZ, REltZ.Valid acc →
     phiZ (A.foldl (fun acc pa => B.foldl (fun acc pb =>
       (contribZ ((pa.1 % 16) ^^^ (pb.1 % 16)) (pa.1 / 16 % 2 + pb.1 / 16 % 2)
@@ -2485,32 +2487,32 @@ private lemma phiZ_foldl_outer (B : REltZ) (hB : REltZ.Valid B) :
     rw [phiZ_foldl_inner pa.1 pa.2 hpa.1 hpa.2 B hB acc hacc]
     ring
 
-private lemma phiZ_rmulZ (A B : REltZ) (hA : REltZ.Valid A) (hB : REltZ.Valid B) :
+lemma phiZ_rmulZ (A B : REltZ) (hA : REltZ.Valid A) (hB : REltZ.Valid B) :
     phiZ (rmulZ A B) = phiZ A * phiZ B := by
   have h := phiZ_foldl_outer B hB A hA [] (fun _ h0 => by simp at h0)
   simp only [phiZ_nil, zero_add] at h
   exact h
 
-private def rU1Z : REltZ := [(64, oneK16Z)]
+def rU1Z : REltZ := [(64, oneK16Z)]
 
-private lemma rU1Z_valid : REltZ.Valid rU1Z := by
+lemma rU1Z_valid : REltZ.Valid rU1Z := by
   intro p hp
   simp only [rU1Z, List.mem_singleton] at hp; rw [hp]
   exact ⟨by norm_num, oneK16Z_valid⟩
 
-private lemma rU1iZ_valid : REltZ.Valid rU1iZ := by
+lemma rU1iZ_valid : REltZ.Valid rU1iZ := by
   intro p hp
   simp only [rU1iZ, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl
   · exact ⟨by norm_num, C2HZ_valid⟩
   · exact ⟨by norm_num, kscaleZ_valid _ _ S2HZ_valid⟩
 
-private def isOneREltZ (A : REltZ) : Bool :=
+def isOneREltZ (A : REltZ) : Bool :=
   match A with
   | [(0, v)] => isOneKZ v
   | _ => false
 
-private lemma isOneREltZ_sound (A : REltZ) (h : isOneREltZ A = true) : phiZ A = 1 := by
+lemma isOneREltZ_sound (A : REltZ) (h : isOneREltZ A = true) : phiZ A = 1 := by
   cases A with
   | nil => simp [isOneREltZ] at h
   | cons p rest =>
@@ -2523,7 +2525,7 @@ private lemma isOneREltZ_sound (A : REltZ) (h : isOneREltZ A = true) : phiZ A = 
       · simp [isOneREltZ] at h
     | cons _ _ => simp [isOneREltZ] at h
 
-private theorem u1_unitZ : isOneREltZ (rmulZ rU1Z rU1iZ) = true := by decide +kernel
+theorem u1_unitZ : isOneREltZ (rmulZ rU1Z rU1iZ) = true := by decide +kernel
 
 @[simp] lemma star_iVal : star iVal = -iVal := by
   simp [iVal, Complex.star_def, Complex.conj_I]
@@ -2549,12 +2551,12 @@ lemma phi_rU1i : phi rU1i =
   push_cast
   ring
 
-private lemma phiZ_rU1Z : phiZ rU1Z = u1Val := by
+lemma phiZ_rU1Z : phiZ rU1Z = u1Val := by
   simp only [rU1Z, phiZ_cons, phiZ_nil, add_zero, evalKeyZ, evalK16Z, oneK16Z,
     evalE8, zeroE8, scov]
   norm_num
 
-private lemma phiZ_rU1iZ : phiZ rU1iZ =
+lemma phiZ_rU1iZ : phiZ rU1iZ =
     (evalK16 g0C C2H - iVal * evalK16 g0C S2H) * u1Val := by
   simp only [rU1iZ, phiZ_cons, phiZ_nil, add_zero, evalKeyZ, evalK16Z_kscaleZ,
     C2HZ_eval, S2HZ_eval, scov]
@@ -2654,12 +2656,12 @@ theorem phi_rconj (A : RElt) (hA : ∀ p ∈ A, p.1 < 128) :
       ← star_evalKey p.1 p.2 (hC p (by simp))]
     ring
 
-private lemma star_evalK16Z (v : K16Z) : star (evalK16Z g0C v) = evalK16Z g0C v := by
+lemma star_evalK16Z (v : K16Z) : star (evalK16Z g0C v) = evalK16Z g0C v := by
   simp only [evalK16Z, evalE8, Complex.star_def, map_add, map_mul, map_pow, map_inv₀,
     map_natCast, map_intCast]
   rw [show starRingEnd ℂ g0C = g0C from star_g0C]
 
-private lemma star_evalKeyZ (k : ℕ) (v : K16Z) (hk : k < 128) (hv : v.Valid) :
+lemma star_evalKeyZ (k : ℕ) (v : K16Z) (hk : k < 128) (hv : v.Valid) :
     star (evalKeyZ k v)
       = phiZ (if k / 64 == 1
           then rmulZ [(k % 64, if k / 16 % 2 == 1 then kscaleZ (-1) v else v)] rU1iZ
@@ -2695,7 +2697,7 @@ private lemma star_evalKeyZ (k : ℕ) (v : K16Z) (hk : k < 128) (hv : v.Valid) :
       phiZ_rU1iZ, hbase (kscaleZ (-1) v), evalK16Z_kscaleZ, h16, star_u1Val]
     push_cast; ring
 
-private lemma rconjZ_valid (A : REltZ) (hA : REltZ.Valid A) : REltZ.Valid (rconjZ A) := by
+lemma rconjZ_valid (A : REltZ) (hA : REltZ.Valid A) : REltZ.Valid (rconjZ A) := by
   unfold rconjZ
   suffices h : ∀ (C : REltZ), REltZ.Valid C → ∀ acc : REltZ, REltZ.Valid acc →
       REltZ.Valid (C.foldl (fun acc p =>
@@ -2723,7 +2725,7 @@ private lemma rconjZ_valid (A : REltZ) (hA : REltZ.Valid A) : REltZ.Valid (rconj
     · intro q hq; simp only [List.mem_singleton] at hq; rw [hq]
       exact ⟨by omega, hp.2⟩
 
-private lemma phiZ_rconjZ (A : REltZ) (hA : REltZ.Valid A) :
+lemma phiZ_rconjZ (A : REltZ) (hA : REltZ.Valid A) :
     phiZ (rconjZ A) = star (phiZ A) := by
   suffices h : ∀ (C : REltZ), REltZ.Valid C → ∀ acc : REltZ, REltZ.Valid acc →
       phiZ (C.foldl (fun acc p =>
@@ -2759,7 +2761,7 @@ private lemma phiZ_rconjZ (A : REltZ) (hA : REltZ.Valid A) :
       phiZ_raddZ _ _ hacc hbranch, ← star_evalKeyZ p.1 p.2 hp.1 hp.2]
     ring
 
-private lemma insertAdd_canon (acc : RElt) (k : ℕ) (v : K16)
+lemma insertAdd_canon (acc : RElt) (k : ℕ) (v : K16)
     (hacc : ∀ p ∈ acc, p.1 < 128) (hk : k < 128) :
     ∀ p ∈ insertAdd acc k v, p.1 < 128 := by
   induction acc with
@@ -2792,7 +2794,7 @@ private lemma insertAdd_canon (acc : RElt) (k : ℕ) (v : K16)
       · exact hacc (k', v') hmem_head
       · exact ih hrest p hp
 
-private lemma foldl_insertAdd_canon (L : List (ℕ × K16)) (acc : RElt)
+lemma foldl_insertAdd_canon (L : List (ℕ × K16)) (acc : RElt)
     (hL : ∀ p ∈ L, p.1 < 128) (hacc : ∀ p ∈ acc, p.1 < 128) :
     ∀ p ∈ L.foldl (fun a p => insertAdd a p.1 p.2) acc, p.1 < 128 := by
   induction L generalizing acc with
@@ -2802,26 +2804,26 @@ private lemma foldl_insertAdd_canon (L : List (ℕ × K16)) (acc : RElt)
     exact ih (insertAdd acc q.1 q.2) (fun r hr => hL r (List.mem_cons_of_mem _ hr))
       (insertAdd_canon acc q.1 q.2 hacc (hL q (by simp)))
 
-private lemma radd_canon (A B : RElt)
+lemma radd_canon (A B : RElt)
     (hA : ∀ p ∈ A, p.1 < 128) (hB : ∀ p ∈ B, p.1 < 128) :
     ∀ p ∈ radd A B, p.1 < 128 :=
   foldl_insertAdd_canon B A hB hA
 
-private lemma rneg_canon (A : RElt) (hA : ∀ p ∈ A, p.1 < 128) :
+lemma rneg_canon (A : RElt) (hA : ∀ p ∈ A, p.1 < 128) :
     ∀ p ∈ rneg A, p.1 < 128 := by
   intro p hp
   simp only [rneg, List.mem_map] at hp
   rcases hp with ⟨q, hq, rfl⟩
   exact hA q hq
 
-private lemma red2_bounds (cov ei e5 e1 : ℕ) (c : K16)
+lemma red2_bounds (cov ei e5 e1 : ℕ) (c : K16)
     (hcov : cov < 16) (hei : ei < 4) (he5 : e5 < 3) (he1 : e1 < 2) :
     let t := red2 (cov, ei, e5, e1, c)
     t.1 < 16 ∧ t.2.1 < 2 ∧ t.2.2.1 < 3 ∧ t.2.2.2.1 < 2 := by
   dsimp only [red2]
   split_ifs <;> dsimp only <;> exact ⟨hcov, by omega, he5, he1⟩
 
-private lemma red3_canon (t : ℕ × ℕ × ℕ × ℕ × K16)
+lemma red3_canon (t : ℕ × ℕ × ℕ × ℕ × K16)
     (hcov : t.1 < 16) (hei : t.2.1 < 2) (he5 : t.2.2.1 < 3) (he1 : t.2.2.2.1 < 2) :
     ∀ p ∈ red3 t, p.1 < 128 := by
   rcases t with ⟨cov, ei, e5, e1, c⟩
@@ -2834,7 +2836,7 @@ private lemma red3_canon (t : ℕ × ℕ × ℕ × ℕ × K16)
   · simp only [List.mem_singleton] at hp; rw [hp]
     simp only [encKey]; omega
 
-private lemma contrib_canon (cov ei e5 e1 : ℕ) (c : K16)
+lemma contrib_canon (cov ei e5 e1 : ℕ) (c : K16)
     (hcov : cov < 16) (hei : ei < 3) (he5 : e5 < 3) (he1 : e1 < 3) :
     ∀ p ∈ contrib cov ei e5 e1 c, p.1 < 128 := by
   intro p hp
@@ -2855,7 +2857,7 @@ private lemma contrib_canon (cov ei e5 e1 : ℕ) (c : K16)
       hcov (by omega) he5 (by omega)
     exact red3_canon _ b1 b2 b3 b4 p hp
 
-private lemma rmul_foldl_inner_canon (ka : ℕ) (va : K16) (hka : ka < 128) :
+lemma rmul_foldl_inner_canon (ka : ℕ) (va : K16) (hka : ka < 128) :
     ∀ (C : RElt), (∀ p ∈ C, p.1 < 128) → ∀ acc : RElt, (∀ p ∈ acc, p.1 < 128) →
     ∀ p ∈ C.foldl (fun acc pb =>
       (contrib ((ka % 16) ^^^ (pb.1 % 16)) (ka / 16 % 2 + pb.1 / 16 % 2)
@@ -2877,7 +2879,7 @@ private lemma rmul_foldl_inner_canon (ka : ℕ) (va : K16) (hka : ka < 128) :
     exact contrib_canon ((ka % 16) ^^^ (pb.1 % 16)) (ka / 16 % 2 + pb.1 / 16 % 2)
       (ka / 32 % 2 + pb.1 / 32 % 2) (ka / 64 + pb.1 / 64) _ hcov (by omega) (by omega) (by omega)
 
-private lemma rmul_canon (A B : RElt)
+lemma rmul_canon (A B : RElt)
     (hA : ∀ p ∈ A, p.1 < 128) (hB : ∀ p ∈ B, p.1 < 128) :
     ∀ p ∈ rmul A B, p.1 < 128 := by
   unfold rmul
@@ -2897,7 +2899,7 @@ private lemma rmul_canon (A B : RElt)
     exact ih (fun r hr => hL r (List.mem_cons_of_mem _ hr)) _
       (rmul_foldl_inner_canon pa.1 pa.2 hpa B hB acc hacc)
 
-private lemma rconj_canon (A : RElt) (hA : ∀ p ∈ A, p.1 < 128) :
+lemma rconj_canon (A : RElt) (hA : ∀ p ∈ A, p.1 < 128) :
     ∀ p ∈ rconj A, p.1 < 128 := by
   unfold rconj
   suffices h : ∀ (C : RElt), (∀ p ∈ C, p.1 < 128) → ∀ acc : RElt, (∀ p ∈ acc, p.1 < 128) →
@@ -2921,54 +2923,54 @@ private lemma rconj_canon (A : RElt) (hA : ∀ p ∈ A, p.1 < 128) :
     · intro q hq; simp only [List.mem_singleton] at hq; rw [hq]; omega
     · intro q hq; simp only [List.mem_singleton] at hq; rw [hq]; omega
 
-private lemma zeta_canon : ∀ p ∈ zeta, p.1 < 128 := by
+lemma zeta_canon : ∀ p ∈ zeta, p.1 < 128 := by
   intro p hp
   simp only [zeta, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl <;> norm_num
 
-private lemma rone_canon : ∀ p ∈ rone, p.1 < 128 := by
+lemma rone_canon : ∀ p ∈ rone, p.1 < 128 := by
   intro p hp; simp only [rone, rK, List.mem_singleton] at hp; rw [hp]; norm_num
 
-private lemma zpow_canon_all_nat (n : ℕ) : ∀ p ∈ zpow n, p.1 < 128 := by
+lemma zpow_canon_all_nat (n : ℕ) : ∀ p ∈ zpow n, p.1 < 128 := by
   induction n with
   | zero => exact rone_canon
   | succ k ih => exact rmul_canon (zpow k) zeta ih zeta_canon
 
-private lemma rS1S5_canon : ∀ p ∈ rS1S5, p.1 < 128 := by
+lemma rS1S5_canon : ∀ p ∈ rS1S5, p.1 < 128 := by
   intro p hp
   simp only [rS1S5, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl <;> norm_num
 
-private lemma rS5_canon : ∀ p ∈ rS5, p.1 < 128 := by
+lemma rS5_canon : ∀ p ∈ rS5, p.1 < 128 := by
   intro p hp
   simp only [rS5, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl <;> norm_num
 
-private lemma rP1_canon : ∀ p ∈ rP1, p.1 < 128 := by
+lemma rP1_canon : ∀ p ∈ rP1, p.1 < 128 := by
   refine rmul_canon _ _ ?_ rS1S5_canon
   intro p hp
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl <;> norm_num
 
-private lemma rP3_canon : ∀ p ∈ rP3, p.1 < 128 := by
+lemma rP3_canon : ∀ p ∈ rP3, p.1 < 128 := by
   intro p hp
   simp only [rP3, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl <;> norm_num
 
-private lemma rX31c_canon : ∀ p ∈ rX31c, p.1 < 128 := by
+lemma rX31c_canon : ∀ p ∈ rX31c, p.1 < 128 := by
   intro p hp
   simp only [rX31c, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl <;> norm_num
 
-private lemma rX15_canon : ∀ p ∈ rX15, p.1 < 128 := by
+lemma rX15_canon : ∀ p ∈ rX15, p.1 < 128 := by
   intro p hp
   simp only [rX15, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl | rfl <;> norm_num
 
-private lemma rU1_canon : ∀ p ∈ rU1, p.1 < 128 := by
+lemma rU1_canon : ∀ p ∈ rU1, p.1 < 128 := by
   intro p hp; simp only [rU1, List.mem_singleton] at hp; rw [hp]; norm_num
 
-private lemma rSQ_canon (k : ℕ) : ∀ p ∈ rSQ k, p.1 < 128 := by
+lemma rSQ_canon (k : ℕ) : ∀ p ∈ rSQ k, p.1 < 128 := by
   rcases k with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | k'
   · intro p hp; simp only [rSQ, List.mem_singleton] at hp; rw [hp]; norm_num
   · intro p hp; simp only [rSQ, List.mem_singleton] at hp; rw [hp]; norm_num
@@ -2984,7 +2986,7 @@ private lemma rSQ_canon (k : ℕ) : ∀ p ∈ rSQ k, p.1 < 128 := by
   · intro p hp; simp only [rSQ, List.mem_singleton] at hp; rw [hp]; norm_num
   · intro p hp; simp only [rSQ, List.mem_singleton] at hp; rw [hp]; norm_num
 
-private lemma rUPH_canon (k : ℕ) : ∀ p ∈ rUPH k, p.1 < 128 := by
+lemma rUPH_canon (k : ℕ) : ∀ p ∈ rUPH k, p.1 < 128 := by
   rcases k with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | k'
   · exact rone_canon
   · exact rU1_canon
@@ -3000,10 +3002,10 @@ private lemma rUPH_canon (k : ℕ) : ∀ p ∈ rUPH k, p.1 < 128 := by
   · simp only [rUPH]
     exact rneg_canon _ (rmul_canon _ _ rP1_canon (rmul_canon _ _ rX15_canon rU1_canon))
 
-private lemma rZ_canon_all (k : ℕ) : ∀ p ∈ rZ k, p.1 < 128 :=
+lemma rZ_canon_all (k : ℕ) : ∀ p ∈ rZ k, p.1 < 128 :=
   rmul_canon (rSQ k) (rUPH k) (rSQ_canon k) (rUPH_canon k)
 
-private lemma rZB_canon_all (k : ℕ) : ∀ p ∈ rZB k, p.1 < 128 :=
+lemma rZB_canon_all (k : ℕ) : ∀ p ∈ rZB k, p.1 < 128 :=
   rconj_canon (rZ k) (rZ_canon_all k)
 
 def Oab (a b : ℕ) : RElt :=
@@ -3068,42 +3070,42 @@ theorem rZ_keys_canon :
 lemma rZ_canon {k : ℕ} (_hk : k < 12) : ∀ p ∈ rZ k, p.1 < 128 := rZ_canon_all k
 lemma rZB_canon {k : ℕ} (_hk : k < 12) : ∀ p ∈ rZB k, p.1 < 128 := rZB_canon_all k
 
-private def RSZ : K16Z := kmulZ RHOZ ID5VZ
-private def rS5Z : REltZ :=
+def RSZ : K16Z := kmulZ RHOZ ID5VZ
+def rS5Z : REltZ :=
   [(2, kmulZ (kmulZ RSZ IN1VZ) OA5Z), (34, kscaleZ 2 (kmulZ RSZ IN1VZ))]
-private def rS1S5Z : REltZ :=
+def rS1S5Z : REltZ :=
   [(0, kmulZ RSZ OA5Z), (32, kscaleZ 2 RSZ)]
-private def W3Z : K16Z := kmulZ (kmulZ C3WZ IN15Z) RSZ
-private def zetaZ : REltZ :=
+def W3Z : K16Z := kmulZ (kmulZ C3WZ IN15Z) RSZ
+def zetaZ : REltZ :=
   reduceREltZ [(0, div2Z (kmulZ W3Z OA5Z)), (16, div2Z oneK16Z), (32, W3Z)]
 
-private def zpowZ0  : REltZ := roneZ
-private def zpowZ1  : REltZ := zetaZ
-private def zpowZ2  : REltZ := reduceREltZ (rmulZ zpowZ1 zpowZ1)
-private def zpowZ3  : REltZ := reduceREltZ (rmulZ zpowZ2 zpowZ1)
-private def zpowZ4  : REltZ := reduceREltZ (rmulZ zpowZ2 zpowZ2)
-private def zpowZ5  : REltZ := reduceREltZ (rmulZ zpowZ4 zpowZ1)
-private def zpowZ6  : REltZ := reduceREltZ (rmulZ zpowZ3 zpowZ3)
-private def zpowZ7  : REltZ := reduceREltZ (rmulZ zpowZ6 zpowZ1)
-private def zpowZ8  : REltZ := reduceREltZ (rmulZ zpowZ4 zpowZ4)
-private def zpowZ9  : REltZ := reduceREltZ (rmulZ zpowZ6 zpowZ3)
-private def zpowZ10 : REltZ := reduceREltZ (rmulZ zpowZ8 zpowZ2)
-private def zpowZ11 : REltZ := reduceREltZ (rmulZ zpowZ8 zpowZ3)
-private def zpowZ12 : REltZ := reduceREltZ (rmulZ zpowZ6 zpowZ6)
+def zpowZ0  : REltZ := roneZ
+def zpowZ1  : REltZ := zetaZ
+def zpowZ2  : REltZ := reduceREltZ (rmulZ zpowZ1 zpowZ1)
+def zpowZ3  : REltZ := reduceREltZ (rmulZ zpowZ2 zpowZ1)
+def zpowZ4  : REltZ := reduceREltZ (rmulZ zpowZ2 zpowZ2)
+def zpowZ5  : REltZ := reduceREltZ (rmulZ zpowZ4 zpowZ1)
+def zpowZ6  : REltZ := reduceREltZ (rmulZ zpowZ3 zpowZ3)
+def zpowZ7  : REltZ := reduceREltZ (rmulZ zpowZ6 zpowZ1)
+def zpowZ8  : REltZ := reduceREltZ (rmulZ zpowZ4 zpowZ4)
+def zpowZ9  : REltZ := reduceREltZ (rmulZ zpowZ6 zpowZ3)
+def zpowZ10 : REltZ := reduceREltZ (rmulZ zpowZ8 zpowZ2)
+def zpowZ11 : REltZ := reduceREltZ (rmulZ zpowZ8 zpowZ3)
+def zpowZ12 : REltZ := reduceREltZ (rmulZ zpowZ6 zpowZ6)
 
-private def zpowZ : ℕ → REltZ
+def zpowZ : ℕ → REltZ
   | 0 => zpowZ0 | 1 => zpowZ1 | 2 => zpowZ2 | 3 => zpowZ3 | 4 => zpowZ4 | 5 => zpowZ5
   | 6 => zpowZ6 | 7 => zpowZ7 | 8 => zpowZ8 | 9 => zpowZ9 | 10 => zpowZ10 | 11 => zpowZ11
   | _ => zpowZ12
 
-private def rP1Z : REltZ :=
+def rP1Z : REltZ :=
   reduceREltZ (rmulZ [(0, REP1Z), (16, IMP1Z)] rS1S5Z)
-private def rP3Z : REltZ := [(12, REP3Z), (28, IMP3Z)]
-private def rX31cZ : REltZ := [(6, REX31Z), (22, kscaleZ (-1) IMX31Z)]
-private def rX15Z : REltZ :=
+def rP3Z : REltZ := [(12, REP3Z), (28, IMP3Z)]
+def rX31cZ : REltZ := [(6, REX31Z), (22, kscaleZ (-1) IMX31Z)]
+def rX15Z : REltZ :=
   [(0, X15RAZ), (16, X15IAZ), (32, X15RBZ), (48, X15IBZ)]
 
-private def rSQZ : ℕ → REltZ
+def rSQZ : ℕ → REltZ
   | 0 => [(1, oneK16Z)]
   | 1 => [(2, oneK16Z)]
   | 2 => [(1, kmulZ CM2Z IN0VZ)]
@@ -3117,7 +3119,7 @@ private def rSQZ : ℕ → REltZ
   | 10 => [(1, kmulZ CM10Z IN0VZ)]
   | _ => [(2, kmulZ CM11Z IN1VZ)]
 
-private def rUPHZ : ℕ → REltZ
+def rUPHZ : ℕ → REltZ
   | 0 => roneZ
   | 1 => rU1Z
   | 2 => zpowZ 7
@@ -3131,45 +3133,45 @@ private def rUPHZ : ℕ → REltZ
   | 10 => zpowZ 9
   | _ => rnegZ (rmulZ rP1Z (rmulZ rX15Z rU1Z))
 
-private def rZZ (k : ℕ) : REltZ := reduceREltZ (rmulZ (rSQZ k) (rUPHZ k))
-private def rZBZ (k : ℕ) : REltZ := reduceREltZ (rconjZ (rZZ k))
+def rZZ (k : ℕ) : REltZ := reduceREltZ (rmulZ (rSQZ k) (rUPHZ k))
+def rZBZ (k : ℕ) : REltZ := reduceREltZ (rconjZ (rZZ k))
 
-private lemma RSZ_valid : RSZ.Valid := kmulZ_valid _ _ RHOZ_valid ID5VZ_valid
-private lemma RSZ_eval : evalK16Z g0C RSZ = evalK16 g0C RS := by
+lemma RSZ_valid : RSZ.Valid := kmulZ_valid _ _ RHOZ_valid ID5VZ_valid
+lemma RSZ_eval : evalK16Z g0C RSZ = evalK16 g0C RS := by
   rw [RSZ, RS, evalK16Z_kmulZ RHOZ ID5VZ RHOZ_valid ID5VZ_valid,
       evalK16_kmul, RHOZ_eval, ID5VZ_eval]
 
-private lemma W3Z_valid : W3Z.Valid :=
+lemma W3Z_valid : W3Z.Valid :=
   kmulZ_valid _ _ (kmulZ_valid _ _ C3WZ_valid IN15Z_valid) RSZ_valid
 
-private lemma W3Z_eval : evalK16Z g0C W3Z = evalK16 g0C W3 := by
+lemma W3Z_eval : evalK16Z g0C W3Z = evalK16 g0C W3 := by
   rw [W3Z, W3, evalK16Z_kmulZ (kmulZ C3WZ IN15Z) RSZ
         (kmulZ_valid _ _ C3WZ_valid IN15Z_valid) RSZ_valid,
       evalK16Z_kmulZ C3WZ IN15Z C3WZ_valid IN15Z_valid,
       evalK16_kmul, evalK16_kmul, C3WZ_eval, IN15Z_eval, RSZ_eval]
 
-private lemma rS1S5Z_valid : REltZ.Valid rS1S5Z := by
+lemma rS1S5Z_valid : REltZ.Valid rS1S5Z := by
   intro p hp
   simp only [rS1S5Z, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl
   · exact ⟨by norm_num, kmulZ_valid _ _ RSZ_valid OA5Z_valid⟩
   · exact ⟨by norm_num, kscaleZ_valid _ _ RSZ_valid⟩
 
-private lemma rS1S5Z_phi : phiZ rS1S5Z = phi rS1S5 := by
+lemma rS1S5Z_phi : phiZ rS1S5Z = phi rS1S5 := by
   simp only [rS1S5Z, rS1S5, phiZ_cons, phiZ_nil, phi_cons, phi_nil, add_zero, evalKeyZ, evalKey]
   rw [evalK16Z_kmulZ RSZ OA5Z RSZ_valid OA5Z_valid, evalK16Z_kscaleZ,
       evalK16_kmul, evalK16_kscale, RSZ_eval, OA5Z_eval]
   norm_num [scov_0]
   try ring
 
-private lemma rS5Z_valid : REltZ.Valid rS5Z := by
+lemma rS5Z_valid : REltZ.Valid rS5Z := by
   intro p hp
   simp only [rS5Z, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl
   · exact ⟨by norm_num, kmulZ_valid _ _ (kmulZ_valid _ _ RSZ_valid IN1VZ_valid) OA5Z_valid⟩
   · exact ⟨by norm_num, kscaleZ_valid _ _ (kmulZ_valid _ _ RSZ_valid IN1VZ_valid)⟩
 
-private lemma rS5Z_phi : phiZ rS5Z = phi rS5 := by
+lemma rS5Z_phi : phiZ rS5Z = phi rS5 := by
   simp only [rS5Z, rS5, phiZ_cons, phiZ_nil, phi_cons, phi_nil, add_zero, evalKeyZ, evalKey]
   rw [evalK16Z_kmulZ (kmulZ RSZ IN1VZ) OA5Z (kmulZ_valid _ _ RSZ_valid IN1VZ_valid) OA5Z_valid,
       evalK16Z_kscaleZ, evalK16Z_kmulZ RSZ IN1VZ RSZ_valid IN1VZ_valid,
@@ -3177,7 +3179,7 @@ private lemma rS5Z_phi : phiZ rS5Z = phi rS5 := by
   norm_num [scov_2]
   try ring
 
-private lemma zetaZ_valid : REltZ.Valid zetaZ := by
+lemma zetaZ_valid : REltZ.Valid zetaZ := by
   refine reduceREltZ_valid _ ?_
   intro p hp
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
@@ -3186,7 +3188,7 @@ private lemma zetaZ_valid : REltZ.Valid zetaZ := by
   · exact ⟨by norm_num, div2Z_valid _ oneK16Z_valid⟩
   · exact ⟨by norm_num, W3Z_valid⟩
 
-private lemma zetaZ_phi : phiZ zetaZ = phi zeta := by
+lemma zetaZ_phi : phiZ zetaZ = phi zeta := by
   have hv : REltZ.Valid [(0, div2Z (kmulZ W3Z OA5Z)), (16, div2Z oneK16Z), (32, W3Z)] := by
     intro p hp
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
@@ -3204,28 +3206,28 @@ private lemma zetaZ_phi : phiZ zetaZ = phi zeta := by
   norm_num [scov_0]
   try ring
 
-private lemma roneZ_valid : REltZ.Valid roneZ := by
+lemma roneZ_valid : REltZ.Valid roneZ := by
   intro p hp; simp only [roneZ, rKZ, List.mem_singleton] at hp; rw [hp]
   exact ⟨by norm_num, oneK16Z_valid⟩
 
-private lemma roneZ_phi : phiZ roneZ = 1 := by
+lemma roneZ_phi : phiZ roneZ = 1 := by
   simp [roneZ, rKZ, phiZ, evalKeyZ, evalK16Z, oneK16Z, evalE8, zeroE8, scov]
 
-private lemma zpowZ0_valid  : REltZ.Valid zpowZ0  := roneZ_valid
-private lemma zpowZ1_valid  : REltZ.Valid zpowZ1  := zetaZ_valid
-private lemma zpowZ2_valid  : REltZ.Valid zpowZ2  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ1_valid zpowZ1_valid)
-private lemma zpowZ3_valid  : REltZ.Valid zpowZ3  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ2_valid zpowZ1_valid)
-private lemma zpowZ4_valid  : REltZ.Valid zpowZ4  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ2_valid zpowZ2_valid)
-private lemma zpowZ5_valid  : REltZ.Valid zpowZ5  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ4_valid zpowZ1_valid)
-private lemma zpowZ6_valid  : REltZ.Valid zpowZ6  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ3_valid zpowZ3_valid)
-private lemma zpowZ7_valid  : REltZ.Valid zpowZ7  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ6_valid zpowZ1_valid)
-private lemma zpowZ8_valid  : REltZ.Valid zpowZ8  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ4_valid zpowZ4_valid)
-private lemma zpowZ9_valid  : REltZ.Valid zpowZ9  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ6_valid zpowZ3_valid)
-private lemma zpowZ10_valid : REltZ.Valid zpowZ10 := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ8_valid zpowZ2_valid)
-private lemma zpowZ11_valid : REltZ.Valid zpowZ11 := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ8_valid zpowZ3_valid)
-private lemma zpowZ12_valid : REltZ.Valid zpowZ12 := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ6_valid zpowZ6_valid)
+lemma zpowZ0_valid  : REltZ.Valid zpowZ0  := roneZ_valid
+lemma zpowZ1_valid  : REltZ.Valid zpowZ1  := zetaZ_valid
+lemma zpowZ2_valid  : REltZ.Valid zpowZ2  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ1_valid zpowZ1_valid)
+lemma zpowZ3_valid  : REltZ.Valid zpowZ3  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ2_valid zpowZ1_valid)
+lemma zpowZ4_valid  : REltZ.Valid zpowZ4  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ2_valid zpowZ2_valid)
+lemma zpowZ5_valid  : REltZ.Valid zpowZ5  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ4_valid zpowZ1_valid)
+lemma zpowZ6_valid  : REltZ.Valid zpowZ6  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ3_valid zpowZ3_valid)
+lemma zpowZ7_valid  : REltZ.Valid zpowZ7  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ6_valid zpowZ1_valid)
+lemma zpowZ8_valid  : REltZ.Valid zpowZ8  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ4_valid zpowZ4_valid)
+lemma zpowZ9_valid  : REltZ.Valid zpowZ9  := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ6_valid zpowZ3_valid)
+lemma zpowZ10_valid : REltZ.Valid zpowZ10 := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ8_valid zpowZ2_valid)
+lemma zpowZ11_valid : REltZ.Valid zpowZ11 := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ8_valid zpowZ3_valid)
+lemma zpowZ12_valid : REltZ.Valid zpowZ12 := reduceREltZ_valid _ (rmulZ_valid _ _ zpowZ6_valid zpowZ6_valid)
 
-private lemma zpowZ_valid (n : ℕ) : REltZ.Valid (zpowZ n) := by
+lemma zpowZ_valid (n : ℕ) : REltZ.Valid (zpowZ n) := by
   rcases n with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | n'
   · exact zpowZ0_valid
   · exact zpowZ1_valid
@@ -3241,43 +3243,43 @@ private lemma zpowZ_valid (n : ℕ) : REltZ.Valid (zpowZ n) := by
   · exact zpowZ11_valid
   · dsimp only [zpowZ]; exact zpowZ12_valid
 
-private lemma zpowZ0_pow  : phiZ zpowZ0  = (phi zeta) ^ 0  := by rw [zpowZ0, roneZ_phi, pow_zero]
-private lemma zpowZ1_pow  : phiZ zpowZ1  = (phi zeta) ^ 1  := by rw [zpowZ1, zetaZ_phi, pow_one]
-private lemma zpowZ2_pow  : phiZ zpowZ2  = (phi zeta) ^ 2  := by
+lemma zpowZ0_pow  : phiZ zpowZ0  = (phi zeta) ^ 0  := by rw [zpowZ0, roneZ_phi, pow_zero]
+lemma zpowZ1_pow  : phiZ zpowZ1  = (phi zeta) ^ 1  := by rw [zpowZ1, zetaZ_phi, pow_one]
+lemma zpowZ2_pow  : phiZ zpowZ2  = (phi zeta) ^ 2  := by
   rw [zpowZ2, phiZ_reduceREltZ _ (rmulZ_valid _ _ zpowZ1_valid zpowZ1_valid),
       phiZ_rmulZ _ _ zpowZ1_valid zpowZ1_valid, zpowZ1_pow]; ring
-private lemma zpowZ3_pow  : phiZ zpowZ3  = (phi zeta) ^ 3  := by
+lemma zpowZ3_pow  : phiZ zpowZ3  = (phi zeta) ^ 3  := by
   rw [zpowZ3, phiZ_reduceREltZ _ (rmulZ_valid _ _ zpowZ2_valid zpowZ1_valid),
       phiZ_rmulZ _ _ zpowZ2_valid zpowZ1_valid, zpowZ2_pow, zpowZ1_pow]; ring
-private lemma zpowZ4_pow  : phiZ zpowZ4  = (phi zeta) ^ 4  := by
+lemma zpowZ4_pow  : phiZ zpowZ4  = (phi zeta) ^ 4  := by
   rw [zpowZ4, phiZ_reduceREltZ _ (rmulZ_valid _ _ zpowZ2_valid zpowZ2_valid),
       phiZ_rmulZ _ _ zpowZ2_valid zpowZ2_valid, zpowZ2_pow]; ring
-private lemma zpowZ5_pow  : phiZ zpowZ5  = (phi zeta) ^ 5  := by
+lemma zpowZ5_pow  : phiZ zpowZ5  = (phi zeta) ^ 5  := by
   rw [zpowZ5, phiZ_reduceREltZ _ (rmulZ_valid _ _ zpowZ4_valid zpowZ1_valid),
       phiZ_rmulZ _ _ zpowZ4_valid zpowZ1_valid, zpowZ4_pow, zpowZ1_pow]; ring
-private lemma zpowZ6_pow  : phiZ zpowZ6  = (phi zeta) ^ 6  := by
+lemma zpowZ6_pow  : phiZ zpowZ6  = (phi zeta) ^ 6  := by
   rw [zpowZ6, phiZ_reduceREltZ _ (rmulZ_valid _ _ zpowZ3_valid zpowZ3_valid),
       phiZ_rmulZ _ _ zpowZ3_valid zpowZ3_valid, zpowZ3_pow]; ring
-private lemma zpowZ7_pow  : phiZ zpowZ7  = (phi zeta) ^ 7  := by
+lemma zpowZ7_pow  : phiZ zpowZ7  = (phi zeta) ^ 7  := by
   rw [zpowZ7, phiZ_reduceREltZ _ (rmulZ_valid _ _ zpowZ6_valid zpowZ1_valid),
       phiZ_rmulZ _ _ zpowZ6_valid zpowZ1_valid, zpowZ6_pow, zpowZ1_pow]; ring
-private lemma zpowZ8_pow  : phiZ zpowZ8  = (phi zeta) ^ 8  := by
+lemma zpowZ8_pow  : phiZ zpowZ8  = (phi zeta) ^ 8  := by
   rw [zpowZ8, phiZ_reduceREltZ _ (rmulZ_valid _ _ zpowZ4_valid zpowZ4_valid),
       phiZ_rmulZ _ _ zpowZ4_valid zpowZ4_valid, zpowZ4_pow]; ring
-private lemma zpowZ9_pow  : phiZ zpowZ9  = (phi zeta) ^ 9  := by
+lemma zpowZ9_pow  : phiZ zpowZ9  = (phi zeta) ^ 9  := by
   rw [zpowZ9, phiZ_reduceREltZ _ (rmulZ_valid _ _ zpowZ6_valid zpowZ3_valid),
       phiZ_rmulZ _ _ zpowZ6_valid zpowZ3_valid, zpowZ6_pow, zpowZ3_pow]; ring
-private lemma zpowZ10_pow : phiZ zpowZ10 = (phi zeta) ^ 10 := by
+lemma zpowZ10_pow : phiZ zpowZ10 = (phi zeta) ^ 10 := by
   rw [zpowZ10, phiZ_reduceREltZ _ (rmulZ_valid _ _ zpowZ8_valid zpowZ2_valid),
       phiZ_rmulZ _ _ zpowZ8_valid zpowZ2_valid, zpowZ8_pow, zpowZ2_pow]; ring
-private lemma zpowZ11_pow : phiZ zpowZ11 = (phi zeta) ^ 11 := by
+lemma zpowZ11_pow : phiZ zpowZ11 = (phi zeta) ^ 11 := by
   rw [zpowZ11, phiZ_reduceREltZ _ (rmulZ_valid _ _ zpowZ8_valid zpowZ3_valid),
       phiZ_rmulZ _ _ zpowZ8_valid zpowZ3_valid, zpowZ8_pow, zpowZ3_pow]; ring
-private lemma zpowZ12_pow : phiZ zpowZ12 = (phi zeta) ^ 12 := by
+lemma zpowZ12_pow : phiZ zpowZ12 = (phi zeta) ^ 12 := by
   rw [zpowZ12, phiZ_reduceREltZ _ (rmulZ_valid _ _ zpowZ6_valid zpowZ6_valid),
       phiZ_rmulZ _ _ zpowZ6_valid zpowZ6_valid, zpowZ6_pow]; ring
 
-private lemma zpowZ_pow {n : ℕ} (hn : n < 13) : phiZ (zpowZ n) = (phi zeta) ^ n := by
+lemma zpowZ_pow {n : ℕ} (hn : n < 13) : phiZ (zpowZ n) = (phi zeta) ^ n := by
   interval_cases n
   · exact zpowZ0_pow
   · exact zpowZ1_pow
@@ -3293,7 +3295,7 @@ private lemma zpowZ_pow {n : ℕ} (hn : n < 13) : phiZ (zpowZ n) = (phi zeta) ^ 
   · exact zpowZ11_pow
   · exact zpowZ12_pow
 
-private lemma rP1Z_valid : REltZ.Valid rP1Z := by
+lemma rP1Z_valid : REltZ.Valid rP1Z := by
   refine reduceREltZ_valid _ (rmulZ_valid _ _ ?_ rS1S5Z_valid)
   intro p hp
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
@@ -3301,7 +3303,7 @@ private lemma rP1Z_valid : REltZ.Valid rP1Z := by
   · exact ⟨by norm_num, REP1Z_valid⟩
   · exact ⟨by norm_num, IMP1Z_valid⟩
 
-private lemma rP1Z_phi : phiZ rP1Z = phi rP1 := by
+lemma rP1Z_phi : phiZ rP1Z = phi rP1 := by
   have h1 : REltZ.Valid [(0, REP1Z), (16, IMP1Z)] := by
     intro p hp; simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl
@@ -3317,30 +3319,30 @@ private lemma rP1Z_phi : phiZ rP1Z = phi rP1 := by
     REP1Z_eval, IMP1Z_eval]
   norm_num [scov_0]
 
-private lemma rP3Z_valid : REltZ.Valid rP3Z := by
+lemma rP3Z_valid : REltZ.Valid rP3Z := by
   intro p hp; simp only [rP3Z, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl
   · exact ⟨by norm_num, REP3Z_valid⟩
   · exact ⟨by norm_num, IMP3Z_valid⟩
 
-private lemma rP3Z_phi : phiZ rP3Z = phi rP3 := by
+lemma rP3Z_phi : phiZ rP3Z = phi rP3 := by
   simp only [rP3Z, rP3, phiZ_cons, phiZ_nil, phi_cons, phi_nil, add_zero, evalKeyZ, evalKey,
     REP3Z_eval, IMP3Z_eval]
   norm_num [scov_12]
 
-private lemma rX31cZ_valid : REltZ.Valid rX31cZ := by
+lemma rX31cZ_valid : REltZ.Valid rX31cZ := by
   intro p hp; simp only [rX31cZ, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl
   · exact ⟨by norm_num, REX31Z_valid⟩
   · exact ⟨by norm_num, kscaleZ_valid _ _ IMX31Z_valid⟩
 
-private lemma rX31cZ_phi : phiZ rX31cZ = phi rX31c := by
+lemma rX31cZ_phi : phiZ rX31cZ = phi rX31c := by
   simp only [rX31cZ, rX31c, phiZ_cons, phiZ_nil, phi_cons, phi_nil, add_zero, evalKeyZ, evalKey]
   rw [evalK16Z_kscaleZ, evalK16_kscale, REX31Z_eval, IMX31Z_eval]
   norm_num [scov_6]
   try ring
 
-private lemma rX15Z_valid : REltZ.Valid rX15Z := by
+lemma rX15Z_valid : REltZ.Valid rX15Z := by
   intro p hp; simp only [rX15Z, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl | rfl
   · exact ⟨by norm_num, X15RAZ_valid⟩
@@ -3348,7 +3350,7 @@ private lemma rX15Z_valid : REltZ.Valid rX15Z := by
   · exact ⟨by norm_num, X15RBZ_valid⟩
   · exact ⟨by norm_num, X15IBZ_valid⟩
 
-private lemma rX15Z_phi : phiZ rX15Z = phi rX15 := by
+lemma rX15Z_phi : phiZ rX15Z = phi rX15 := by
   simp only [rX15Z, rX15, phiZ_cons, phiZ_nil, phi_cons, phi_nil, add_zero, evalKeyZ, evalKey,
     X15RAZ_eval, X15IAZ_eval, X15RBZ_eval, X15IBZ_eval]
   norm_num [scov_0]
@@ -3357,7 +3359,7 @@ section BuildTowerZ
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2000000
 
-private lemma rSQZ_valid (k : ℕ) : REltZ.Valid (rSQZ k) := by
+lemma rSQZ_valid (k : ℕ) : REltZ.Valid (rSQZ k) := by
   rcases k with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | k'
   · intro p hp; simp only [rSQZ, List.mem_singleton] at hp; rw [hp]; exact ⟨by norm_num, oneK16Z_valid⟩
   · intro p hp; simp only [rSQZ, List.mem_singleton] at hp; rw [hp]; exact ⟨by norm_num, oneK16Z_valid⟩
@@ -3380,7 +3382,7 @@ private lemma rSQZ_valid (k : ℕ) : REltZ.Valid (rSQZ k) := by
   · intro p hp; simp only [rSQZ, List.mem_singleton] at hp; rw [hp]
     exact ⟨by norm_num, kmulZ_valid CM11Z IN1VZ CM11Z_valid IN1VZ_valid⟩
 
-private lemma rSQZ_phi (k : ℕ) (hk : k < 12) : phiZ (rSQZ k) = phi (rSQ k) := by
+lemma rSQZ_phi (k : ℕ) (hk : k < 12) : phiZ (rSQZ k) = phi (rSQ k) := by
   have honeZ : evalK16Z g0C oneK16Z = 1 := by simp [evalK16Z, oneK16Z, evalE8, zeroE8]
   interval_cases k
   · simp only [rSQZ, rSQ, phiZ_cons, phiZ_nil, phi_cons, phi_nil, add_zero, evalKeyZ, evalKey,
@@ -3425,7 +3427,7 @@ private lemma rSQZ_phi (k : ℕ) (hk : k < 12) : phiZ (rSQZ k) = phi (rSQ k) := 
     rw [evalK16Z_kmulZ CM11Z IN1VZ CM11Z_valid IN1VZ_valid, evalK16_kmul, CM11Z_eval, IN1VZ_eval]
     norm_num [scov_2]
 
-private lemma rUPHZ_valid (k : ℕ) : REltZ.Valid (rUPHZ k) := by
+lemma rUPHZ_valid (k : ℕ) : REltZ.Valid (rUPHZ k) := by
   rcases k with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | k'
   · exact roneZ_valid
   · exact rU1Z_valid
@@ -3452,10 +3454,10 @@ lemma phi_zpow_lt : ∀ n, n < 13 → phi (zpow n) = (phi zeta) ^ n := by
     have hk12 : k < 13 := by omega
     rw [zpow, phi_rmul (zpow k) zeta (zpow_canon hk12) zeta_canon, ih hk12, pow_succ]
 
-private lemma zpowZ_phi {n : ℕ} (hn : n < 13) : phiZ (zpowZ n) = phi (zpow n) := by
+lemma zpowZ_phi {n : ℕ} (hn : n < 13) : phiZ (zpowZ n) = phi (zpow n) := by
   rw [zpowZ_pow hn, phi_zpow_lt n hn]
 
-private lemma rUPHZ_phi (k : ℕ) (hk : k < 12) : phiZ (rUPHZ k) = phi (rUPH k) := by
+lemma rUPHZ_phi (k : ℕ) (hk : k < 12) : phiZ (rUPHZ k) = phi (rUPH k) := by
   interval_cases k
   · have h1 : rUPHZ 0 = roneZ := rfl
     have h2 : rUPH 0 = rone := rfl
@@ -3483,28 +3485,28 @@ private lemma rUPHZ_phi (k : ℕ) (hk : k < 12) : phiZ (rUPHZ k) = phi (rUPH k) 
       phi_rmul _ _ rP1_canon (rmul_canon _ _ rX15_canon rU1_canon),
       phi_rmul _ _ rX15_canon rU1_canon, rP1Z_phi, rX15Z_phi, phiZ_rU1Z, phi_rU1]
 
-private lemma rZZ_valid (k : ℕ) : REltZ.Valid (rZZ k) :=
+lemma rZZ_valid (k : ℕ) : REltZ.Valid (rZZ k) :=
   reduceREltZ_valid _ (rmulZ_valid _ _ (rSQZ_valid k) (rUPHZ_valid k))
 
-private lemma rZZ_phi (k : ℕ) (hk : k < 12) : phiZ (rZZ k) = phi (rZ k) := by
+lemma rZZ_phi (k : ℕ) (hk : k < 12) : phiZ (rZZ k) = phi (rZ k) := by
   rw [rZZ, rZ, phiZ_reduceREltZ _ (rmulZ_valid _ _ (rSQZ_valid k) (rUPHZ_valid k)),
     phiZ_rmulZ _ _ (rSQZ_valid k) (rUPHZ_valid k), rSQZ_phi k hk, rUPHZ_phi k hk,
     phi_rmul _ _ (rSQ_canon k) (rUPH_canon k)]
 
-private lemma rZBZ_valid (k : ℕ) : REltZ.Valid (rZBZ k) :=
+lemma rZBZ_valid (k : ℕ) : REltZ.Valid (rZBZ k) :=
   reduceREltZ_valid _ (rconjZ_valid _ (rZZ_valid k))
 
-private lemma rZBZ_phi (k : ℕ) (hk : k < 12) : phiZ (rZBZ k) = phi (rZB k) := by
+lemma rZBZ_phi (k : ℕ) (hk : k < 12) : phiZ (rZBZ k) = phi (rZB k) := by
   rw [rZBZ, rZB, phiZ_reduceREltZ _ (rconjZ_valid _ (rZZ_valid k)),
     phiZ_rconjZ _ (rZZ_valid k), rZZ_phi k hk, phi_rconj _ (rZ_canon_all k)]
 
 end BuildTowerZ
 
-private def modKZ : ℕ → K16Z
+def modKZ : ℕ → K16Z
   | 0 => M0Z | 1 => M1Z | 2 => M2Z | 3 => M3Z | 4 => M4Z | 5 => M5Z
   | 6 => M6Z | 7 => M7Z | 8 => M8Z | 9 => M9Z | 10 => M10Z | _ => M11Z
 
-private lemma modKZ_eval (k : ℕ) (hk : k < 12) :
+lemma modKZ_eval (k : ℕ) (hk : k < 12) :
     evalK16Z g0C (modKZ k) = evalK16 g0C (modK k) := by
   interval_cases k
   · exact M0Z_eval
@@ -3520,12 +3522,12 @@ private lemma modKZ_eval (k : ℕ) (hk : k < 12) :
   · exact M10Z_eval
   · exact M11Z_eval
 
-private def eqREltModK (A : REltZ) (v : K16Z) : Bool :=
+def eqREltModK (A : REltZ) (v : K16Z) : Bool :=
   match A with
   | [(0, w)] => eqK16Z w v
   | _ => false
 
-private lemma eqREltModK_sound (A : REltZ) (v : K16Z) (h : eqREltModK A v = true) :
+lemma eqREltModK_sound (A : REltZ) (v : K16Z) (h : eqREltModK A v = true) :
     phiZ A = evalK16Z g0C v := by
   cases A with
   | nil => simp [eqREltModK] at h
@@ -3543,11 +3545,11 @@ section KernelChecks
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2000000
 
-private theorem coord_moduli_Z :
+theorem coord_moduli_Z :
     (List.range 12).all (fun k => eqREltModK (rmulZ (rZBZ k) (rZZ k)) (modKZ k)) = true := by
   decide +kernel
 
-private theorem zeta_pow12_Z : isOneREltZ (zpowZ 12) = true := by decide +kernel
+theorem zeta_pow12_Z : isOneREltZ (zpowZ 12) = true := by decide +kernel
 
 end KernelChecks
 
@@ -3609,7 +3611,7 @@ theorem Ocab_canon_all :
       (rconj_canon _ (rmul_canon _ _ (rZB_canon_all j) (rZ_canon_all _)))
       (zpow_canon_all_nat _)))
 
-private structure Vec12 (α : Type) where
+structure Vec12 (α : Type) where
   v0 : α
   v1 : α
   v2 : α
@@ -3623,7 +3625,7 @@ private structure Vec12 (α : Type) where
   v10 : α
   v11 : α
 
-private def Vec12.get {α : Type} (v : Vec12 α) : ℕ → α
+def Vec12.get {α : Type} (v : Vec12 α) : ℕ → α
   | 0 => v.v0
   | 1 => v.v1
   | 2 => v.v2
@@ -3637,34 +3639,34 @@ private def Vec12.get {α : Type} (v : Vec12 α) : ℕ → α
   | 10 => v.v10
   | _ => v.v11
 
-private def mkVec12 {α : Type} (f : ℕ → α) : Vec12 α :=
+def mkVec12 {α : Type} (f : ℕ → α) : Vec12 α :=
   ⟨f 0, f 1, f 2, f 3, f 4, f 5, f 6, f 7, f 8, f 9, f 10, f 11⟩
 
-private lemma mkVec12_get {α : Type} (f : ℕ → α) {k : ℕ} (hk : k < 12) :
+lemma mkVec12_get {α : Type} (f : ℕ → α) {k : ℕ} (hk : k < 12) :
     (mkVec12 f).get k = f k := by
   interval_cases k <;> rfl
 
-private def zpowZVec : Vec12 REltZ := mkVec12 zpowZ
-private def rZZVec   : Vec12 REltZ := mkVec12 rZZ
-private def rZBZVec  : Vec12 REltZ := mkVec12 rZBZ
+def zpowZVec : Vec12 REltZ := mkVec12 zpowZ
+def rZZVec   : Vec12 REltZ := mkVec12 rZZ
+def rZBZVec  : Vec12 REltZ := mkVec12 rZBZ
 
-private lemma zpowZVec_get {k : ℕ} (hk : k < 12) : zpowZVec.get k = zpowZ k := mkVec12_get zpowZ hk
-private lemma rZZVec_get {k : ℕ} (hk : k < 12) : rZZVec.get k = rZZ k := mkVec12_get rZZ hk
-private lemma rZBZVec_get {k : ℕ} (hk : k < 12) : rZBZVec.get k = rZBZ k := mkVec12_get rZBZ hk
+lemma zpowZVec_get {k : ℕ} (hk : k < 12) : zpowZVec.get k = zpowZ k := mkVec12_get zpowZ hk
+lemma rZZVec_get {k : ℕ} (hk : k < 12) : rZZVec.get k = rZZ k := mkVec12_get rZZ hk
+lemma rZBZVec_get {k : ℕ} (hk : k < 12) : rZBZVec.get k = rZBZ k := mkVec12_get rZBZ hk
 
-private def isEq13Z (v : K16Z) : Bool :=
+def isEq13Z (v : K16Z) : Bool :=
   v.den != 0 &&
   v.even.c0 * 13 == (v.den : ℤ) &&
   v.even.c1 == 0 && v.even.c2 == 0 && v.even.c3 == 0 &&
   v.even.c4 == 0 && v.even.c5 == 0 && v.even.c6 == 0 && v.even.c7 == 0 &&
   isZeroE8 v.odd
 
-private def isRT13Z (A : REltZ) : Bool :=
+def isRT13Z (A : REltZ) : Bool :=
   match A with
   | [(0, v)] => isEq13Z v
   | _ => false
 
-private lemma isEq13Z_sound (g : ℂ) (v : K16Z) (h : isEq13Z v = true) :
+lemma isEq13Z_sound (g : ℂ) (v : K16Z) (h : isEq13Z v = true) :
     evalK16Z g v = (1 / 13 : ℂ) := by
   simp only [isEq13Z, Bool.and_eq_true, bne_iff_ne, beq_iff_eq] at h
   rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨hden, h0⟩, h1⟩, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, hodd⟩
@@ -3678,7 +3680,7 @@ private lemma isEq13Z_sound (g : ℂ) (v : K16Z) (h : isEq13Z v = true) :
   field_simp [hdnz]
   exact h0C
 
-private lemma isRT13Z_sound (A : REltZ) (h : isRT13Z A = true) : phiZ A = (1 / 13 : ℂ) := by
+lemma isRT13Z_sound (A : REltZ) (h : isRT13Z A = true) : phiZ A = (1 / 13 : ℂ) := by
   cases A with
   | nil => simp [isRT13Z] at h
   | cons p rest =>
@@ -3691,7 +3693,7 @@ private lemma isRT13Z_sound (A : REltZ) (h : isRT13Z A = true) : phiZ A = (1 / 1
       · simp [isRT13Z] at h
     | cons _ _ => simp [isRT13Z] at h
 
-private def checkStratumZ (a : ℕ) : Bool :=
+def checkStratumZ (a : ℕ) : Bool :=
   let zps := zpowZVec
   let rZZs := rZZVec
   let rZBZs := rZBZVec
@@ -3706,22 +3708,22 @@ section StratumChecks
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2000000
 
-private theorem stratumZ_0 : checkStratumZ 0 = true := by decide +kernel
-private theorem stratumZ_1 : checkStratumZ 1 = true := by decide +kernel
-private theorem stratumZ_2 : checkStratumZ 2 = true := by decide +kernel
-private theorem stratumZ_3 : checkStratumZ 3 = true := by decide +kernel
-private theorem stratumZ_4 : checkStratumZ 4 = true := by decide +kernel
-private theorem stratumZ_5 : checkStratumZ 5 = true := by decide +kernel
-private theorem stratumZ_6 : checkStratumZ 6 = true := by decide +kernel
-private theorem stratumZ_7 : checkStratumZ 7 = true := by decide +kernel
-private theorem stratumZ_8 : checkStratumZ 8 = true := by decide +kernel
-private theorem stratumZ_9 : checkStratumZ 9 = true := by decide +kernel
-private theorem stratumZ_10 : checkStratumZ 10 = true := by decide +kernel
-private theorem stratumZ_11 : checkStratumZ 11 = true := by decide +kernel
+theorem stratumZ_0 : checkStratumZ 0 = true := by decide +kernel
+theorem stratumZ_1 : checkStratumZ 1 = true := by decide +kernel
+theorem stratumZ_2 : checkStratumZ 2 = true := by decide +kernel
+theorem stratumZ_3 : checkStratumZ 3 = true := by decide +kernel
+theorem stratumZ_4 : checkStratumZ 4 = true := by decide +kernel
+theorem stratumZ_5 : checkStratumZ 5 = true := by decide +kernel
+theorem stratumZ_6 : checkStratumZ 6 = true := by decide +kernel
+theorem stratumZ_7 : checkStratumZ 7 = true := by decide +kernel
+theorem stratumZ_8 : checkStratumZ 8 = true := by decide +kernel
+theorem stratumZ_9 : checkStratumZ 9 = true := by decide +kernel
+theorem stratumZ_10 : checkStratumZ 10 = true := by decide +kernel
+theorem stratumZ_11 : checkStratumZ 11 = true := by decide +kernel
 
 end StratumChecks
 
-private lemma checkStratumZ_all {a : ℕ} (ha : a < 12) : checkStratumZ a = true := by
+lemma checkStratumZ_all {a : ℕ} (ha : a < 12) : checkStratumZ a = true := by
   interval_cases a
   · exact stratumZ_0
   · exact stratumZ_1
@@ -3746,7 +3748,7 @@ lemma phi_foldl_radd (n : ℕ) (f : ℕ → RElt) (init : RElt) :
       phi_radd, ih, Finset.sum_range_succ]
     ring
 
-private lemma phiZ_foldl_raddZ (n : ℕ) (f : ℕ → REltZ) (hf : ∀ j < n, REltZ.Valid (f j))
+lemma phiZ_foldl_raddZ (n : ℕ) (f : ℕ → REltZ) (hf : ∀ j < n, REltZ.Valid (f j))
     (init : REltZ) (hinit : REltZ.Valid init) :
     REltZ.Valid ((List.range n).foldl (fun acc j => raddZ acc (f j)) init) ∧
     phiZ ((List.range n).foldl (fun acc j => raddZ acc (f j)) init)

@@ -1,7 +1,9 @@
 module
-import Mathlib
-import Imscribing.Millennium.SIC_D2048_Moduli
-import Imscribing.Millennium.StarkRungFiveDualLimit
+public import Mathlib
+public import Imscribing.Millennium.SIC_D2048_Moduli
+public import Imscribing.Millennium.StarkRungFiveDualLimit
+
+@[expose] public section
 
 /-!
 # StarkClassNumberField — the number field of the analytic last rung
@@ -59,17 +61,22 @@ theorem irreducible_quadratic :
 /-- The number field `F = ℚ[X]/(X² − 4190205)`. -/
 abbrev F := AdjoinRoot ((X ^ 2 - C (4190205 : ℚ)) : Polynomial ℚ)
 
+instance : Nontrivial F :=
+  @AdjoinRoot.nontrivial ℚ _ ((X ^ 2 - C (4190205 : ℚ)) : Polynomial ℚ) _ (by
+    rw [Polynomial.degree_X_pow_sub_C (by norm_num : 0 < 2)]
+    norm_num)
+
 instance : Fact (Irreducible ((X ^ 2 - C (4190205 : ℚ)) : Polynomial ℚ)) :=
   ⟨irreducible_quadratic⟩
 
-/-- `F` really is a number field, so the general Dirichlet class number formula
-    applies to it. -/
-instance : NumberField F := by infer_instance
-
 /-- The degree of `F = ℚ(√4190205)` over ℚ is exactly 2. -/
 theorem finrank_F : Module.finrank ℚ F = 2 := by
-  rw [PowerBasis.finrank (AdjoinRoot.powerBasis irreducible_quadratic.ne_zero), AdjoinRoot.powerBasis_dim]
-  exact natDegree_X_pow_sub_C
+  letI : Nontrivial F := @AdjoinRoot.nontrivial ℚ _ ((X ^ 2 - C (4190205 : ℚ)) : Polynomial ℚ) _ (by
+    rw [Polynomial.degree_X_pow_sub_C (by norm_num : 0 < 2)]
+    norm_num)
+  rw [PowerBasis.finrank (AdjoinRoot.powerBasis irreducible_quadratic.ne_zero)]
+  rw [AdjoinRoot.powerBasis_dim]
+  norm_num
 
 noncomputable abbrev polyF : Polynomial ℚ := (X ^ 2 - C (4190205 : ℚ))
 
@@ -149,8 +156,7 @@ open Matrix
 theorem trace_root_polyF : Algebra.trace ℚ F (AdjoinRoot.root polyF : F) = 0 := by
   let pb := AdjoinRoot.powerBasis irreducible_quadratic.ne_zero
   have hgen : pb.gen = AdjoinRoot.root polyF := rfl
-  rw [← hgen, PowerBasis.trace_gen_eq_nextCoeff_minpoly]
-  have hmin : minpoly ℚ pb.gen = polyF := by
+  have hmin : minpoly ℚ (AdjoinRoot.root polyF) = polyF := by
     symm
     apply minpoly.eq_of_irreducible_of_monic irreducible_quadratic
     · simp only [aeval_sub, aeval_X_pow, aeval_C]
@@ -158,11 +164,25 @@ theorem trace_root_polyF : Algebra.trace ℚ F (AdjoinRoot.root polyF : F) = 0 :
       rw [hgen, root_sq]
       simp
     · exact monic_X_pow_sub_C (4190205 : ℚ) (by decide)
-  rw [hmin]
-  simp [polyF, nextCoeff]
+  change (Algebra.trace ℚ (AdjoinRoot ((X ^ 2 - C (4190205 : ℚ)) : Polynomial ℚ))) pb.gen = 0
+  rw [PowerBasis.trace_gen_eq_nextCoeff_minpoly pb, hgen]
+  have hdeg : (minpoly ℚ (AdjoinRoot.root polyF)).natDegree = 2 := by
+    rw [hmin, polyF]
+    simp
+  simp only [Polynomial.nextCoeff]
+  have hne : (minpoly ℚ (AdjoinRoot.root polyF)).natDegree ≠ 0 := by
+    rw [hdeg]
+    norm_num
+  simp [hne]
+  intro _
+  have hc := congrArg (fun p : Polynomial ℚ => p.coeff (p.natDegree - 1)) hmin
+  change ((minpoly ℚ (AdjoinRoot.root ((X ^ 2 - C (4190205 : ℚ)) : Polynomial ℚ))).coeff
+      ((minpoly ℚ (AdjoinRoot.root ((X ^ 2 - C (4190205 : ℚ)) : Polynomial ℚ))).natDegree - 1)) = 0
+  convert hc using 1 <;> simp [polyF] <;> rfl
 
 theorem trace_one_F : Algebra.trace ℚ F (1 : F) = 2 := by
-  rw [Algebra.trace_eq_matrix_trace (AdjoinRoot.powerBasis irreducible_quadratic.ne_zero).basis]
+  change (Algebra.trace ℚ (AdjoinRoot ((X ^ 2 - C (4190205 : ℚ)) : Polynomial ℚ))) (1 : F) = 2
+  rw [Algebra.trace_eq_matrix_trace (AdjoinRoot.powerBasis irreducible_quadratic.ne_zero).basis (1 : F)]
   simp
 
 theorem trace_omegaF : Algebra.trace ℚ F omegaF = 1 := by
@@ -228,9 +248,8 @@ noncomputable def epsilonF : F := omegaF + algebraMap ℚ F (1023 : ℚ)
 noncomputable def epsilonO : 𝓞 F := omegaO + algebraMap ℤ (𝓞 F) 1023
 
 theorem coe_epsilonO : algebraMap (𝓞 F) F epsilonO = epsilonF := by
-  simp [epsilonO, epsilonF, omegaO]
-  change (algebraMap (𝓞 F) F) (1023 : 𝓞 F) = (1023 : F)
-  exact map_natCast (algebraMap (𝓞 F) F) 1023
+  change (algebraMap (𝓞 F) F) omegaO + (1023 : F) = omegaF + 1023
+  rfl
 
 theorem basisOmega_repr_one_zero : basisOmega.repr (1 : F) (0 : Fin 2) = 1 := by
   have h := basisOmega.repr_self (0 : Fin 2)
@@ -330,13 +349,13 @@ theorem norm_epsilonF : Algebra.norm ℚ epsilonF = 1 := by
 /-- ε is a unit of the maximal order (PRIME_POINT realized). -/
 theorem epsilonO_isUnit : IsUnit epsilonO := by
   rw [NumberField.isUnit_iff_norm]
-  have hnorm : (algebraMap ℚ F) (((RingOfIntegers.norm ℚ epsilonO : 𝓞 ℚ) : ℚ)) =
+  have hnorm : (algebraMap ℚ F) (((NumberField.RingOfIntegers.norm ℚ epsilonO : 𝓞 ℚ) : ℚ)) =
       Algebra.norm ℚ epsilonF := by
-    rw [RingOfIntegers.coe_norm]
+    rw [NumberField.RingOfIntegers.coe_norm ℚ epsilonO]
     change (algebraMap ℚ F) ((Algebra.norm ℚ) (algebraMap (𝓞 F) F epsilonO)) = _
     rw [coe_epsilonO]
     rfl
-  have hnormQ : (((RingOfIntegers.norm ℚ epsilonO : 𝓞 ℚ) : ℚ)) = 1 := by
+  have hnormQ : (((NumberField.RingOfIntegers.norm ℚ epsilonO : 𝓞 ℚ) : ℚ)) = 1 := by
     apply (algebraMap ℚ F).injective
     rw [hnorm, norm_epsilonF]
     norm_num
@@ -586,25 +605,13 @@ variable {K : Type*} [Field K] [NumberField K]
 
 theorem torsion_eq_one_or_neg_one_of_nrRealPlaces_pos
     (hR : 0 < NumberField.InfinitePlace.nrRealPlaces K) (x : torsion K) :
-    (x : (𝓞 K)ˣ) = 1 ∨ (x : (𝓞 K)ˣ) = -1 := by
-  by_cases hc : 2 < orderOf (x : (𝓞 K)ˣ)
-  · rw [← orderOf_units, ← orderOf_submonoid] at hc
-    have hzero := InfinitePlace.IsPrimitiveRoot.nrRealPlaces_eq_zero_of_two_lt hc (IsPrimitiveRoot.orderOf (x.1 : K))
-    omega
-  · interval_cases hi : orderOf (x : (𝓞 K)ˣ)
-    · linarith [orderOf_pos_iff.2 ((CommGroup.mem_torsion _ x.1).1 x.2)]
-    · exact Or.intro_left _ (orderOf_eq_one_iff.1 hi)
-    · rw [← orderOf_units, CharP.orderOf_eq_two_iff 0 (by decide)] at hi
-      simp [← Units.val_inj, Units.val_neg, Units.val_one, hi]
+    (x : (𝓞 K)ˣ) = 1 ∨ (x : (𝓞 K)ˣ) = -1 :=
+  NumberField.Units.torsion_eq_one_or_neg_one_of_nrRealPlaces_pos hR x
 
 theorem torsionOrder_eq_two_of_nrRealPlaces_pos
     (hR : 0 < NumberField.InfinitePlace.nrRealPlaces K) :
-    torsionOrder K = 2 := by
-  classical
-  refine (Finset.card_eq_two.2 ⟨1, ⟨-1, neg_one_mem_torsion⟩,
-    by simp [← Subtype.coe_ne_coe], Finset.ext fun x ↦ ⟨fun _ ↦ ?_, fun _ ↦ Finset.mem_univ _⟩⟩)
-  rw [Finset.mem_insert, Finset.mem_singleton, ← Subtype.val_inj, ← Subtype.val_inj]
-  exact torsion_eq_one_or_neg_one_of_nrRealPlaces_pos hR x
+    torsionOrder K = 2 :=
+  NumberField.Units.torsionOrder_eq_two_of_nrRealPlaces_pos hR
 
 /-! ### Constructive Real Embeddings and Complete Place Determination for F -/
 
@@ -816,7 +823,7 @@ theorem exists_omegaCoords (z : 𝓞 F) : ∃ a b : ℤ, (z : F) = omegaCoords a
 
 /-- The norm of an integer unit is ±1, in the ring of integers of Q. -/
 theorem unit_norm_abs_eq_one (u : (𝓞 F)ˣ) :
-    |(RingOfIntegers.norm ℚ (u : 𝓞 F) : ℚ)| = 1 :=
+    |(NumberField.RingOfIntegers.norm ℚ (u : 𝓞 F) : ℚ)| = 1 :=
   NumberField.isUnit_iff_norm.mp u.isUnit
 
 /-- The norm of a unit equals ±1 as a rational. -/
@@ -824,9 +831,9 @@ theorem unit_algebraNorm_eq (u : (𝓞 F)ˣ) :
     Algebra.norm ℚ ((algebraMap (𝓞 F) F) (u : 𝓞 F)) = 1 ∨
     Algebra.norm ℚ ((algebraMap (𝓞 F) F) (u : 𝓞 F)) = -1 := by
   have hn := unit_norm_abs_eq_one u
-  have hcast : (((RingOfIntegers.norm ℚ (u : 𝓞 F) : 𝓞 ℚ) : ℚ)) =
+  have hcast : (((NumberField.RingOfIntegers.norm ℚ (u : 𝓞 F) : 𝓞 ℚ) : ℚ)) =
       Algebra.norm ℚ ((algebraMap (𝓞 F) F) (u : 𝓞 F)) := by
-    rw [RingOfIntegers.coe_norm]
+    exact NumberField.RingOfIntegers.coe_norm ℚ (u : 𝓞 F)
   rw [hcast] at hn
   have hn' : |(Algebra.norm ℚ ((algebraMap (𝓞 F) F) (u : 𝓞 F)))| = |(1 : ℚ)| := by simpa using hn
   have hsq := abs_eq_iff_mul_self_eq.mp hn'
@@ -1560,7 +1567,6 @@ end Imscribing.Millennium.StarkClassNumberField
 #print axioms Imscribing.Millennium.StarkClassNumberField.infinitePlace_F_isReal
 #print axioms Imscribing.Millennium.StarkClassNumberField.infinitePlace_epsilonUnit_value
 #print axioms Imscribing.Millennium.StarkClassNumberField.instFactIrreduciblePolynomialRatHSubHPowXOfNatCoeRingHomC_imscribing
-#print axioms Imscribing.Millennium.StarkClassNumberField.instNumberFieldF
 #print axioms Imscribing.Millennium.StarkClassNumberField.integralBasisFin_apply
 #print axioms Imscribing.Millennium.StarkClassNumberField.integralBasisFin_one_eq_omega
 #print axioms Imscribing.Millennium.StarkClassNumberField.integralBasisFin_repr_z

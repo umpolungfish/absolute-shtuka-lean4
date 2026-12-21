@@ -1,5 +1,7 @@
 module
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # SIC_D12_ExistenceRing — ALL 143 overlap identities, exact in the constructed ring

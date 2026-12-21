@@ -1,7 +1,9 @@
 module
-import Mathlib
-import Imscribing.Primitives.Imscription
-import Imscribing.Millennium.SIC_StarkUnit
+public import Mathlib
+public import Imscribing.Primitives.Imscription
+public import Imscribing.Millennium.SIC_StarkUnit
+
+@[expose] public section
 /-!
 # SIC_D2048_Moduli — Ray Class Field Tower for d=2048 SIC-POVM
 Author: Lando⊗⊙perator
@@ -24,11 +26,10 @@ namespace SIC.D2048.Moduli
 /-- A concrete `p`-adic valuation, pinned by one divisibility and one
     non-divisibility. Keeps these facts inside the kernel: the compiled
     evaluator is not part of the trusted base for anything below. -/
-private theorem padicValNat_eq_of_dvd_of_not_dvd {p n k : ℕ} [Fact p.Prime] (hn : n ≠ 0)
+theorem padicValNat_eq_of_dvd_of_not_dvd {p n k : ℕ} [Fact p.Prime] (hn : n ≠ 0)
     (h1 : p ^ k ∣ n) (h2 : ¬ p ^ (k + 1) ∣ n) : padicValNat p n = k := by
-  have hle : k ≤ padicValNat p n := (padicValNat_dvd_iff_le hn).mp h1
-  have hlt : ¬ (k + 1) ≤ padicValNat p n := fun h => h2 ((padicValNat_dvd_iff_le hn).mpr h)
-  omega
+  rw [Nat.padicValNat_def]
+  exact multiplicity_eq_of_dvd_of_not_dvd h1 h2
 
 
 open Imscribing.Primitives
@@ -64,8 +65,9 @@ theorem m2048_not_square : ¬ IsSquare (4190205 : ℤ) := by
 
 /- The 2-adic valuation ν₂(m2048) = 0 — the discriminant is odd, so 2 is unramified
     in the base field. -/
-theorem m2048_val2 : padicValNat 2 (4190205 : ℕ) = 0 :=
-  padicValNat.eq_zero_of_not_dvd (by norm_num)
+theorem m2048_val2 : padicValNat 2 (4190205 : ℕ) = 0 := by
+  rw [Nat.padicValNat_def]
+  exact multiplicity_eq_zero_of_not_dvd (by norm_num)
 
 /-! ## The base field F = Q(√4190205) -/
 
@@ -354,67 +356,99 @@ theorem moduli_field_degree_over_Q : 2 * sicModuliReceipt2048.degreeOverF = 2^22
 theorem nu2_0  : wideRayNu2 0 = 6 := by
   show padicValNat 2 (wideRayDegree 0) = 6
   rw [wideRayDegree_0 ]
-  exact padicValNat.prime_pow 6
+  rw [Nat.padicValNat_def]
+  rw [show (64 : ℕ) = 2 ^ 6 by norm_num]
+  exact Nat.multiplicity_prime_pow 6
 theorem nu2_1  : wideRayNu2 1 = 6 := by
   show padicValNat 2 (wideRayDegree 1) = 6
   rw [wideRayDegree_1 ]
-  exact padicValNat.prime_pow 6
+  rw [Nat.padicValNat_def]
+  rw [show (64 : ℕ) = 2 ^ 6 by norm_num]
+  exact Nat.multiplicity_prime_pow 6
 theorem nu2_2  : wideRayNu2 2 = 7 := by
   show padicValNat 2 (wideRayDegree 2) = 7
   rw [wideRayDegree_2 ]
-  exact padicValNat.prime_pow 7
+  rw [Nat.padicValNat_def]
+  rw [show (128 : ℕ) = 2 ^ 7 by norm_num]
+  exact Nat.multiplicity_prime_pow 7
 theorem nu2_3  : wideRayNu2 3 = 9 := by
   show padicValNat 2 (wideRayDegree 3) = 9
   rw [wideRayDegree_3 ]
-  exact padicValNat.prime_pow 9
+  rw [Nat.padicValNat_def]
+  rw [show (512 : ℕ) = 2 ^ 9 by norm_num]
+  exact Nat.multiplicity_prime_pow 9
 theorem nu2_4  : wideRayNu2 4 = 11 := by
   show padicValNat 2 (wideRayDegree 4) = 11
   rw [wideRayDegree_4 ]
-  exact padicValNat.prime_pow 11
+  rw [Nat.padicValNat_def]
+  rw [show (2048 : ℕ) = 2 ^ 11 by norm_num]
+  exact Nat.multiplicity_prime_pow 11
 theorem nu2_5  : wideRayNu2 5 = 13 := by
   show padicValNat 2 (wideRayDegree 5) = 13
   rw [wideRayDegree_5 ]
-  exact padicValNat.prime_pow 13
+  rw [Nat.padicValNat_def]
+  rw [show (8192 : ℕ) = 2 ^ 13 by norm_num]
+  exact Nat.multiplicity_prime_pow 13
 theorem nu2_6  : wideRayNu2 6 = 15 := by
   show padicValNat 2 (wideRayDegree 6) = 15
   rw [wideRayDegree_6 ]
-  exact padicValNat.prime_pow 15
+  rw [Nat.padicValNat_def]
+  rw [show (32768 : ℕ) = 2 ^ 15 by norm_num]
+  exact Nat.multiplicity_prime_pow 15
 theorem nu2_7  : wideRayNu2 7 = 17 := by
   show padicValNat 2 (wideRayDegree 7) = 17
   rw [wideRayDegree_7 ]
-  exact padicValNat.prime_pow 17
+  rw [Nat.padicValNat_def]
+  rw [show (131072 : ℕ) = 2 ^ 17 by norm_num]
+  exact Nat.multiplicity_prime_pow 17
 theorem nu2_8  : wideRayNu2 8 = 19 := by
   show padicValNat 2 (wideRayDegree 8) = 19
   rw [wideRayDegree_8 ]
-  exact padicValNat.prime_pow 19
+  rw [Nat.padicValNat_def]
+  rw [show (524288 : ℕ) = 2 ^ 19 by norm_num]
+  exact Nat.multiplicity_prime_pow 19
 theorem nu2_9  : wideRayNu2 9 = 21 := by
   show padicValNat 2 (wideRayDegree 9) = 21
   rw [wideRayDegree_9 ]
-  exact padicValNat.prime_pow 21
+  rw [Nat.padicValNat_def]
+  rw [show (2097152 : ℕ) = 2 ^ 21 by norm_num]
+  exact Nat.multiplicity_prime_pow 21
 theorem nu2_10 : wideRayNu2 10 = 23 := by
   show padicValNat 2 (wideRayDegree 10) = 23
   rw [wideRayDegree_10]
-  exact padicValNat.prime_pow 23
+  rw [Nat.padicValNat_def]
+  rw [show (8388608 : ℕ) = 2 ^ 23 by norm_num]
+  exact Nat.multiplicity_prime_pow 23
 theorem nu2_11 : wideRayNu2 11 = 25 := by
   show padicValNat 2 (wideRayDegree 11) = 25
   rw [wideRayDegree_11]
-  exact padicValNat.prime_pow 25
+  rw [Nat.padicValNat_def]
+  rw [show (33554432 : ℕ) = 2 ^ 25 by norm_num]
+  exact Nat.multiplicity_prime_pow 25
 theorem nu2_12 : wideRayNu2 12 = 26 := by
   show padicValNat 2 (wideRayDegree 12) = 26
   rw [wideRayDegree_12]
-  exact padicValNat.prime_pow 26
+  rw [Nat.padicValNat_def]
+  rw [show (67108864 : ℕ) = 2 ^ 26 by norm_num]
+  exact Nat.multiplicity_prime_pow 26
 theorem nu2_13 : wideRayNu2 13 = 27 := by
   show padicValNat 2 (wideRayDegree 13) = 27
   rw [wideRayDegree_13]
-  exact padicValNat.prime_pow 27
+  rw [Nat.padicValNat_def]
+  rw [show (134217728 : ℕ) = 2 ^ 27 by norm_num]
+  exact Nat.multiplicity_prime_pow 27
 theorem nu2_14 : wideRayNu2 14 = 28 := by
   show padicValNat 2 (wideRayDegree 14) = 28
   rw [wideRayDegree_14]
-  exact padicValNat.prime_pow 28
+  rw [Nat.padicValNat_def]
+  rw [show (268435456 : ℕ) = 2 ^ 28 by norm_num]
+  exact Nat.multiplicity_prime_pow 28
 theorem nu2_15 : wideRayNu2 15 = 29 := by
   show padicValNat 2 (wideRayDegree 15) = 29
   rw [wideRayDegree_15]
-  exact padicValNat.prime_pow 29
+  rw [Nat.padicValNat_def]
+  rw [show (536870912 : ℕ) = 2 ^ 29 by norm_num]
+  exact Nat.multiplicity_prime_pow 29
 
 /-  **Phase transition at k=12**: the growth rate halves from ratio 4 to ratio 2.
     For k ∈ [3,11]: wideRayDegree(k)/wideRayDegree(k-1) = 4 (maximal 2-adic growth).
@@ -652,7 +686,7 @@ theorem d4_d8_share_base_but_differ_in_exponent :
 /-- 2048 is a power of two, so the odd part of the conductor is empty and the
     rule gives finite conductor exponent 12, selecting the k=12 tower layer. -/
 theorem predicted_exponent_2048 : padicValNat 2 2048 + 1 = 12 := by
-  rw [show (2048 : ℕ) = 2 ^ 11 by norm_num, padicValNat.prime_pow]
+  rw [show (2048 : ℕ) = 2 ^ 11 by norm_num, Nat.padicValNat_def, Nat.multiplicity_prime_pow]
 
 /-- The two candidate exponents differ by a factor of two in the degree, so the
     calibration is load bearing: exponent 11 would give 2^25 over F. -/

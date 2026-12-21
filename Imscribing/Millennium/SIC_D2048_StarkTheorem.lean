@@ -1,6 +1,8 @@
 module
-import Mathlib
-import Imscribing.Millennium.ClinkStarkBridge
+public import Mathlib
+public import Imscribing.Millennium.ClinkStarkBridge
+
+@[expose] public section
 
 /-!
 # SIC_D2048_StarkTheorem — the Stark Theorem instance at d = 2048

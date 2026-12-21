@@ -1,7 +1,9 @@
 module
-import Mathlib
-import Imscribing.Millennium.StarkRungOne
-import Imscribing.Millennium.SIC_D2048_Moduli
+public import Mathlib
+public import Imscribing.Millennium.StarkRungOne
+public import Imscribing.Millennium.SIC_D2048_Moduli
+
+@[expose] public section
 
 /-!
 # StarkRungFour: rung 4 — the L-side meets the unit side
@@ -43,7 +45,7 @@ noncomputable section
 namespace Imscribing.Millennium.StarkRungFour
 
 /-- The real part of twice a complex number is twice its real part. -/
-private theorem reCLM_two_mul (z : ℂ) : Complex.reCLM (2 * z) = 2 * Complex.reCLM z := by
+theorem reCLM_two_mul (z : ℂ) : Complex.reCLM (2 * z) = 2 * Complex.reCLM z := by
   have h : ∀ w : ℂ, Complex.reCLM w = w.re := fun _ => rfl
   rw [h, h, Complex.mul_re]
   norm_num

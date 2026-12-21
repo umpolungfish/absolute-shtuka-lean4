@@ -1,7 +1,9 @@
 module
-import Imscribing.Millennium.StarkRungFiveDual
-import Imscribing.Millennium.SIC_D2048_StarkTheorem
-import Imscribing.Millennium.StarkRungFiveTheta
+public import Imscribing.Millennium.StarkRungFiveDual
+public import Imscribing.Millennium.SIC_D2048_StarkTheorem
+public import Imscribing.Millennium.StarkRungFiveTheta
+
+@[expose] public section
 
 /-!
 # StarkRungFiveDualLimit — the dual theta `t → 0⁺` limits
@@ -1164,7 +1166,7 @@ theorem dualTheta_limit :
     filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with t ht
     rw [dualTheta_split t ht.1, mul_add]
   refine Tendsto.congr' hcongr.symm ?_
-  simpa using (dualEven_limit).add (dualOdd_limit)
+  simpa [sub_eq_add_neg] using (dualEven_limit).add (dualOdd_limit)
 
 /-! ## K3b: from the dual theta limit to the Gauss-sum sign
 
@@ -1701,7 +1703,8 @@ lemma sqrt_t_chirpSum_tendsto_tau :
     have hT : Tendsto (fun t : ℝ => ((1 / Real.sqrt (con : ℝ) : ℝ) : ℂ) *
         (∑' m : ℤ, cexp (-↑π / (↑t * ↑↑con) * ↑m ^ 2) * cexp (2 * ↑π * I * (↑↑x.val / ↑↑con) * ↑m)))
         (𝓝[>] 0) (𝓝 ((1 / Real.sqrt (con : ℝ) : ℝ) : ℂ)) := by
-      simpa using (T_r_tendsto x.val).const_mul ((1 / Real.sqrt (con : ℝ) : ℝ) : ℂ)
+      convert (T_r_tendsto x.val).const_mul ((1 / Real.sqrt (con : ℝ) : ℝ) : ℂ) using 1 <;>
+        ring_nf
     refine Tendsto.congr' ?_ hT
     filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with t ht
     exact (sqrt_t_shifted_gauss' x.val t ht.1).symm
@@ -1712,7 +1715,9 @@ lemma sqrt_t_chirpSum_tendsto_tau :
         (cexp (2 * (π : ℂ) * I * (((x.val ^ 2 : ℕ) : ℝ) : ℂ) / (con : ℂ))) *
           ((1 / Real.sqrt (con : ℝ) : ℝ) : ℂ))) := by
     simp only [tsum_fintype]
-    exact tendsto_finset_sum Finset.univ (fun x hx => (hS x).const_mul _)
+    exact tendsto_finsetSum (Finset.univ : Finset (ZMod con))
+      (fun x hx => (hS x).const_mul
+        (cexp (2 * (π : ℂ) * I * (((x.val ^ 2 : ℕ) : ℝ) : ℂ) / (con : ℂ))))
   have hlimval : (∑' x : ZMod con,
       (cexp (2 * (π : ℂ) * I * (((x.val ^ 2 : ℕ) : ℝ) : ℂ) / (con : ℂ))) *
         ((1 / Real.sqrt (con : ℝ) : ℝ) : ℂ))

@@ -1,5 +1,7 @@
 module
-import Imscribing.Millennium.StarkRungFour
+public import Imscribing.Millennium.StarkRungFour
+
+@[expose] public section
 
 /-!
 # StarkRungFourContinued: the Kronecker class-number relation, piece by piece
@@ -36,7 +38,7 @@ namespace Imscribing.Millennium.StarkRungFour
 
 /-- The standard additive character takes values on the unit circle:
 `conj(ψ a) = (ψ a)⁻¹`. -/
-private theorem stdAddChar_conj_self (a : ZMod con) :
+theorem stdAddChar_conj_self (a : ZMod con) :
     conj (stdAddChar (N := con) a) = (stdAddChar (N := con) a)⁻¹ := by
   rw [stdAddChar_eq_rootExp a]
   unfold rootExp
@@ -154,7 +156,7 @@ theorem gaussSum_eq_sqrt_or_neg :
 
 /-- The partial sums of the Stark L-series at `s = 1` are real (each summand is
 a real character value divided by a positive real). -/
-private theorem upartial_im_zero (K : ℕ) : (LValOne.Upartial qchar 1 K).im = 0 := by
+theorem upartial_im_zero (K : ℕ) : (LValOne.Upartial qchar 1 K).im = 0 := by
   have hterm : ∀ n ∈ Finset.range K,
       ((LValOne.dcoef 1 n : ℝ) • LValOne.zseq qchar n).im = 0 := by
     intro n _

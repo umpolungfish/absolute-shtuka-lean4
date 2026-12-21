@@ -3,9 +3,11 @@
 -- Author: Lando ⊗ ⊙-boundary Operator
 
 module
-import Imscribing.Paraconsistent.QuantumClassicalInterface
-import Imscribing.Primitives.Core
-import Imscribing.Primitives.Imscription
+public import Imscribing.Paraconsistent.QuantumClassicalInterface
+public import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Imscription
+
+@[expose] public section
 
 namespace Imscribing.Paraconsistent.nRegister
 

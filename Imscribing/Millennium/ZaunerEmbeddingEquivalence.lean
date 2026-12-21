@@ -1,10 +1,12 @@
 module
-import Mathlib
-import Imscribing.Paraconsistent.Shor.SIC_Multilattice_Proof
-import Imscribing.Millennium.SIC_POVM_Stark
-import Imscribing.Paraconsistent.Belnap
-import Imscribing.IGFunctor
-import Imscribing.Frobenius
+public import Mathlib
+public import Imscribing.Paraconsistent.Shor.SIC_Multilattice_Proof
+public import Imscribing.Millennium.SIC_POVM_Stark
+public import Imscribing.Paraconsistent.Belnap
+public import Imscribing.IGFunctor
+public import Imscribing.Frobenius
+
+@[expose] public section
 
 /-!
 # Hilbert-Space Embedding ⇔ Zauner Conjecture for d = 2ⁿ (n > 1)

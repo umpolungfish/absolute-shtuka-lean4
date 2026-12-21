@@ -4,9 +4,11 @@
 -- correspondence is the explicit sorry boundary — an axiom that IS the prediction.
 
 module
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Imscribing.Primitives.Imscription
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Imscribing.Primitives.Imscription
+
+@[expose] public section
 
 namespace Imscribing.TierCrossing
 

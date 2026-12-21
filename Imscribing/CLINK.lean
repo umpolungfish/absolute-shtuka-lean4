@@ -14,15 +14,17 @@
 -- Kernel: p4rakernel (paraconsistent Lean 4)
 
 module
-import Imscribing.Primitives.Core
-import Imscribing.Primitives.Imscription
-import Imscribing.Paraconsistent.QuarkBelnap
-import Imscribing.Paraconsistent.OrbitalBelnap
-import Imscribing.Paraconsistent.HadronBelnap
-import Imscribing.Paraconsistent.Belnap
-import Imscribing.Consciousness
-import Imscribing.Frobenius
-import Imscribing.Algebra
+public import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Imscription
+public import Imscribing.Paraconsistent.QuarkBelnap
+public import Imscribing.Paraconsistent.OrbitalBelnap
+public import Imscribing.Paraconsistent.HadronBelnap
+public import Imscribing.Paraconsistent.Belnap
+public import Imscribing.Consciousness
+public import Imscribing.Frobenius
+public import Imscribing.Algebra
+
+@[expose] public section
 
 open Imscribing.Primitives
 open Imscribing.Paraconsistent.QuarkBelnap

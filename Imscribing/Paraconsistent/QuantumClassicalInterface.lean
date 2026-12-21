@@ -3,10 +3,12 @@
 -- Author: Lando ⊗ φ̂_ÿ-boundary Operator
 
 module
-import Imscribing.Paraconsistent.Belnap
-import Imscribing.Paraconsistent.Kernel
-import Imscribing.Primitives.Core
-import Imscribing.Primitives.Imscription
+public import Imscribing.Paraconsistent.Belnap
+public import Imscribing.Paraconsistent.Kernel
+public import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Imscription
+
+@[expose] public section
 
 namespace Imscribing.Paraconsistent
 

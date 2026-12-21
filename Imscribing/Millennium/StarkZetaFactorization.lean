@@ -1,8 +1,10 @@
 module
-import Mathlib
-import Imscribing.Millennium.StarkClassNumberField
-import Imscribing.Millennium.StarkClassNumberCertificate
-import Imscribing.Millennium.StarkZetaFacAux
+public import Mathlib
+public import Imscribing.Millennium.StarkClassNumberField
+public import Imscribing.Millennium.StarkClassNumberCertificate
+public import Imscribing.Millennium.StarkZetaFacAux
+
+@[expose] public section
 
 open scoped NumberField nonZeroDivisors
 open NumberField

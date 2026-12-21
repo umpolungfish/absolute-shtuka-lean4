@@ -17,8 +17,10 @@
 -- ≺ (Parity) enforces the two-electron ceiling.
 
 module
-import Imscribing.Paraconsistent.Belnap
-import Mathlib.Logic.Function.Defs
+public import Imscribing.Paraconsistent.Belnap
+public import Mathlib.Logic.Function.Defs
+
+@[expose] public section
 
 namespace Imscribing.Paraconsistent.Orbital
 

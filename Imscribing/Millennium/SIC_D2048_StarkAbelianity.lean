@@ -1,7 +1,9 @@
 module
-import Mathlib
-import Imscribing.Millennium.ClinkStarkBridge
-import Imscribing.Millennium.SIC_D2048_StarkTheorem
+public import Mathlib
+public import Imscribing.Millennium.ClinkStarkBridge
+public import Imscribing.Millennium.SIC_D2048_StarkTheorem
+
+@[expose] public section
 
 /-!
 # SIC_D2048_StarkAbelianity — the abelianity clause K(√ε)/ℚ at d = 2048

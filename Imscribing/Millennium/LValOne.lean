@@ -1,6 +1,8 @@
 module
-import Mathlib
-import Imscribing.Millennium.LSeriesConv
+public import Mathlib
+public import Imscribing.Millennium.LSeriesConv
+
+@[expose] public section
 
 /-!
 # LValOne: value identification `L(1, Ψ) = lim ∑ Ψ(n)/n` at the boundary
@@ -139,8 +141,14 @@ theorem Slim_right_cont (Ψ : ZMod N → ℂ) (hsum : ∑ j, Ψ j = 0) :
     exact hf.rpow hg fun _ => Or.inl (by positivity : ((n : ℝ) + 1) ≠ 0)
   have hUpcont : ∀ K : ℕ, Continuous (fun s : ℝ => Upartial Ψ s K) := by
     intro K
-    simp only [Upartial]
-    exact continuous_finset_sum _ fun n _ => (hdcoefcont n).smul continuous_const
+    unfold Upartial
+    let S : Finset ℕ := Finset.range K
+    change Continuous (fun s : ℝ => ∑ n ∈ S, (dcoef s n : ℝ) • zseq Ψ n)
+    induction S using Finset.induction_on with
+    | empty => exact continuous_const
+    | insert a s ha ih =>
+      simp [ha]
+      exact ((hdcoefcont a).smul continuous_const).add ih
   have hmid : ∀ K : ℕ, Tendsto (fun s : ℝ => Upartial Ψ s K) (𝓝[≥] (1 : ℝ))
       (𝓝 (Upartial Ψ 1 K)) :=
     fun K => (hUpcont K).continuousAt.tendsto.mono_left (nhdsWithin_le_nhds)

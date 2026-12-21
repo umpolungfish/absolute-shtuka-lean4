@@ -5,6 +5,8 @@ substantive formalization in Imscribing.Shtuka.GlobalRayClassGeneration.
 -/
 public import Mathlib
 import Imscribing.Shtuka.GlobalRayClassGeneration
+public import Imscribing.Millennium.StarkClassNumberField
+import Imscribing.Millennium.StarkReducedIdealSameCycle
 set_option maxSynthPendingDepth 3
 
 @[expose] public section
@@ -173,6 +175,11 @@ theorem stark_units_generate_ray_class_field
 
 /-- The 398 reduced forms fall into exactly 64 reduction cycles. -/
 theorem cycle_count_2048 : (dedupN (reducedForms.map cycleMin)).length = 64 := rfl
+
+/-- The class number of `F = ℚ(√4190205)` is 64. -/
+theorem class_number_2048 :
+    NumberField.classNumber Imscribing.Millennium.StarkClassNumberField.F = 64 :=
+  Imscribing.Millennium.StarkReducedIdealSameCycle.classNumber_eq_64_unconditional
 
 end Palomar.Hilbert12
 

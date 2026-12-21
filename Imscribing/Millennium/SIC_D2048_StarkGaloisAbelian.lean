@@ -1,6 +1,8 @@
 module
-import Mathlib
-import Imscribing.Millennium.SIC_D2048_StarkGalois
+public import Mathlib
+public import Imscribing.Millennium.SIC_D2048_StarkGalois
+
+@[expose] public section
 
 /-!
 # SIC_D2048_StarkGaloisAbelian — Gal(ℚ⟮√ε⟯/ℚ) is abelian at d = 2048

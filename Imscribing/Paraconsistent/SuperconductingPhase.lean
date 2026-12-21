@@ -17,12 +17,14 @@
 --                              parameter is either 0 (normal) or 1 (superconducting).
 
 module
-import Imscribing.Paraconsistent.OrbitalBelnap
-import Imscribing.Primitives.Imscription
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Rat.Defs
-import Mathlib.Algebra.Order.Field.Rat
-import Mathlib.Tactic
+public import Imscribing.Paraconsistent.OrbitalBelnap
+public import Imscribing.Primitives.Imscription
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Imscribing.Paraconsistent.Orbital
 

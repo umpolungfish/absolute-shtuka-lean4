@@ -4,9 +4,11 @@
 -- 20+ examples as required.
 
 module
-import Imscribing.Primitives.Core
-import Imscribing.Primitives.Imscription
-import Imscribing.Primitives.Crystal
+public import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Imscription
+public import Imscribing.Primitives.Crystal
+
+@[expose] public section
 
 namespace Imscribing.Primitives
 

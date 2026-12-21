@@ -1,6 +1,8 @@
 module
-import Mathlib
-import Imscribing.Paraconsistent.Shor.SIC_Multilattice_Proof
+public import Mathlib
+public import Imscribing.Paraconsistent.Shor.SIC_Multilattice_Proof
+
+@[expose] public section
 
 /-!
 # SIC-POVM Existence via the Mixed-Signature Stark Conjecture

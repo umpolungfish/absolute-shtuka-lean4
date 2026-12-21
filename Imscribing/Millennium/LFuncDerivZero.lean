@@ -1,5 +1,7 @@
 module
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # LFuncDerivZero: rung-1 core of the Stark ladder

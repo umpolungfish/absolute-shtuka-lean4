@@ -1,11 +1,13 @@
 module
-import Mathlib
-import Imscribing.Millennium.StarkClassNumberField
-import Imscribing.Millennium.StarkClassNumberCertificate
-import Imscribing.Millennium.StarkClassNumberLink
-import Imscribing.Millennium.StarkClassNumberLowerBound
-import Imscribing.Millennium.StarkZetaFactorization
-import Imscribing.Millennium.StarkRungFiveDualLimit
+public import Mathlib
+public import Imscribing.Millennium.StarkClassNumberField
+public import Imscribing.Millennium.StarkClassNumberCertificate
+public import Imscribing.Millennium.StarkClassNumberLink
+public import Imscribing.Millennium.StarkClassNumberLowerBound
+public import Imscribing.Millennium.StarkZetaFactorization
+public import Imscribing.Millennium.StarkRungFiveDualLimit
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 100000

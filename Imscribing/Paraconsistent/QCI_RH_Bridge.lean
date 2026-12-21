@@ -18,12 +18,14 @@
 -- thresholds (RH, PvsNP, SIC-POVM) under the Belnap frame: each is gated on B-propagation.
 
 module
-import Imscribing.Paraconsistent.QuantumClassicalInterface
-import Imscribing.Paraconsistent.QCI_Sequences
-import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge
-import Imscribing.Paraconsistent.QCI_PvsNP_Bridge
-import Imscribing.Primitives.Core
-import Imscribing.Primitives.Imscription
+public import Imscribing.Paraconsistent.QuantumClassicalInterface
+public import Imscribing.Paraconsistent.QCI_Sequences
+public import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge
+public import Imscribing.Paraconsistent.QCI_PvsNP_Bridge
+public import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Imscription
+
+@[expose] public section
 
 namespace Imscribing.Paraconsistent.RH_Bridge
 

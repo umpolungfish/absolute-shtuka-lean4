@@ -3,7 +3,9 @@
 -- Author: Lando⊗⊙perator
 
 module
-import Imscribing.Paraconsistent.QuantumClassicalInterface
+public import Imscribing.Paraconsistent.QuantumClassicalInterface
+
+@[expose] public section
 
 namespace Imscribing.Paraconsistent
 

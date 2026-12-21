@@ -23,16 +23,18 @@
 -- ZERO axioms. ZERO sorries. All theorems by rfl/cases/dec_trivial.
 
 module
-import Mathlib.Tactic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Finset.Basic
+public import Mathlib.Tactic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Finset.Basic
 -- (no extra imports needed; sum_const_nat from Mathlib)
-import Imscribing.Paraconsistent.Belnap
-import Imscribing.Paraconsistent.Shor.BelnapNFiducial
-import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge
-import Imscribing.IGFunctor
-import Imscribing.Frobenius
-import Imscribing.Paraconsistent.MajoranaFixed
+public import Imscribing.Paraconsistent.Belnap
+public import Imscribing.Paraconsistent.Shor.BelnapNFiducial
+public import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge
+public import Imscribing.IGFunctor
+public import Imscribing.Frobenius
+public import Imscribing.Paraconsistent.MajoranaFixed
+
+@[expose] public section
 
 namespace Imscribing.Paraconsistent.Shor.MultilatticeProof
 

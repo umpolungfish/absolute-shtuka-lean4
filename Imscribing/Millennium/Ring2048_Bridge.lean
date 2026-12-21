@@ -26,8 +26,10 @@ ZERO new axioms. ZERO sorries.
 -/
 
 module
-import Imscribing.Paraconsistent.Shor.BelnapRing2048
-import Imscribing.Millennium.SIC_POVM_Stark
+public import Imscribing.Paraconsistent.Shor.BelnapRing2048
+public import Imscribing.Millennium.SIC_POVM_Stark
+
+@[expose] public section
 
 namespace Imscribing.Millennium.Ring2048Bridge
 

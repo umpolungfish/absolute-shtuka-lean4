@@ -23,7 +23,9 @@ Reference: generalized_stark_unit_formula.md (ig-docs).
 -/
 
 module
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 namespace SIC.StarkUnit
 

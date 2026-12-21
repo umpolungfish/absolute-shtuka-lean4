@@ -1,5 +1,7 @@
 module
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # LSeriesConv: the Dirichlet/Abel bridge for congruence L-functions
@@ -116,7 +118,6 @@ theorem sum_rangeN {N : ℕ} [NeZero N] {M : Type*} [AddCommMonoid M] (ψ : ZMod
       ZMod.val_cast_of_lt (Finset.mem_range.mp hy)] at hv
     exact hv
   · refine ⟨x.val, Finset.mem_range.mpr x.val_lt, ?_⟩
-    dsimp only
     exact ZMod.natCast_zmod_val x
   · rfl
 

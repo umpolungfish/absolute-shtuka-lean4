@@ -21,14 +21,16 @@ are the remaining analytic/residual parts of SIC_POVM_Stark.lean.
 -/
 
 module
-import Mathlib
-import Imscribing.Millennium.SIC_StarkUnit
-import Imscribing.Millennium.SIC_D12_Embedding
-import Imscribing.Millennium.ZaunerEmbeddingEquivalence
-import Imscribing.Millennium.Ring2048_Bridge
-import Imscribing.Millennium.SIC_D4_Frame
-import Imscribing.Millennium.ZaunerTransportMap
-import Imscribing.Millennium.SIC_D2048_Moduli
+public import Mathlib
+public import Imscribing.Millennium.SIC_StarkUnit
+public import Imscribing.Millennium.SIC_D12_Embedding
+public import Imscribing.Millennium.ZaunerEmbeddingEquivalence
+public import Imscribing.Millennium.Ring2048_Bridge
+public import Imscribing.Millennium.SIC_D4_Frame
+public import Imscribing.Millennium.ZaunerTransportMap
+public import Imscribing.Millennium.SIC_D2048_Moduli
+
+@[expose] public section
 
 namespace Imscribing.Millennium.ClinkStarkBridge
 
@@ -793,7 +795,18 @@ theorem clockMatrix_pow_d (d : ℕ) [NeZero d] : clockMatrix d ^ d = 1 := by
     | succ n ih =>
         rw [pow_succ, ih]
         ext i j
-        simp [Matrix.mul_apply, clockMatrix, pow_succ]
+        change (∑ k : ZMod d, (if i = k then (omega d ^ k.val) ^ n else 0) *
+            (if k = j then omega d ^ j.val else 0)) =
+          (if i = j then (omega d ^ j.val) ^ n * omega d ^ j.val else 0)
+        by_cases hij : i = j
+        · subst j
+          rw [Finset.sum_eq_single i]
+          · simp
+          · intro b hb hbi
+            simp [hbi]
+          · intro hi
+            simp at hi
+        · simp [hij]
   rw [hpow d]
   ext i j
   simp only [Matrix.one_apply]
@@ -834,8 +847,15 @@ theorem shiftMatrix_pow_d (d : ℕ) [NeZero d] : shiftMatrix d ^ d = 1 := by
     | succ n ih =>
         rw [pow_succ, ih]
         ext i j
-        simp [Matrix.mul_apply, shiftMatrix, Nat.cast_succ, add_assoc, add_comm]
-        ring_nf
+        change (∑ k : ZMod d, (if i = k + (n : ZMod d) then 1 else 0) *
+            (if k = j + 1 then 1 else 0)) =
+          (if i = j + ((n + 1 : ℕ) : ZMod d) then 1 else 0)
+        rw [Finset.sum_eq_single (j + 1)]
+        · simp [add_assoc, add_comm, add_left_comm]
+        · intro b hb hbne
+          simp [hbne]
+        · intro h
+          simp at h
   rw [hpow d]
   ext i j
   simp [Matrix.one_apply, ZMod.natCast_self]
@@ -2070,7 +2090,10 @@ theorem sic_via_stark_welch (d : ℕ) [NeZero d] (hd : 4 ≤ d)
 theorem sic_2048_via_welch
     (sc : Imscribing.Millennium.ZaunerTransportMap.stark_conjecture_2048) :
     Millennium.SIC_POVM_Stark.SICPOVM_Exists 2048 := by
-  simpa [Imscribing.Millennium.ZaunerTransportMap.zauner_d] using
+  have hd : Imscribing.Millennium.ZaunerTransportMap.zauner_d = 2048 := by
+    norm_num [Imscribing.Millennium.ZaunerTransportMap.zauner_d,
+      Paraconsistent.Shor.Ring2048.dim2048_d, Paraconsistent.Shor.Ring2048.dim2048_n]
+  simpa [hd] using
     sic_via_stark_welch Imscribing.Millennium.ZaunerTransportMap.zauner_d
       Imscribing.Millennium.ZaunerTransportMap.zauner_d_ge_4
       Imscribing.Millennium.ZaunerTransportMap.m_2048_not_square sc

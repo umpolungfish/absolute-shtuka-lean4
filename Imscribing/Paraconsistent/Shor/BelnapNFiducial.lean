@@ -30,13 +30,15 @@
 --   for n > 1 (multilattice SIC-POVM in the non-product sense).
 
 module
-import Mathlib.Tactic
-import Imscribing.Paraconsistent.Belnap
-import Imscribing.Paraconsistent.QuantumClassicalInterface
-import Imscribing.Paraconsistent.QCI_nRegister
-import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge
-import Imscribing.Primitives.Core
-import Imscribing.Primitives.Imscription
+public import Mathlib.Tactic
+public import Imscribing.Paraconsistent.Belnap
+public import Imscribing.Paraconsistent.QuantumClassicalInterface
+public import Imscribing.Paraconsistent.QCI_nRegister
+public import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge
+public import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Imscription
+
+@[expose] public section
 
 open scoped BigOperators
 

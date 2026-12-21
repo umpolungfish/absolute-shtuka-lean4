@@ -8,8 +8,10 @@
 -- the structural definition of non-determinism. This file formalizes that correspondence.
 
 module
-import Imscribing.Paraconsistent.QuantumClassicalInterface
-import Imscribing.Paraconsistent.QCI_Sequences
+public import Imscribing.Paraconsistent.QuantumClassicalInterface
+public import Imscribing.Paraconsistent.QCI_Sequences
+
+@[expose] public section
 
 namespace Imscribing.Paraconsistent.PvsNP_Bridge
 
@@ -41,7 +43,7 @@ def joinCircuit (n : ℕ) : BelnapCircuit n :=
 
 -- Helper: once the accumulator is B, it stays B through any remaining foldl steps.
 -- Proof: B_join_absorb from Belnap.lean gives join B (v i) = B for all i.
-private lemma foldl_join_B_absorb_acc {n : ℕ} (v : Fin n → Belnap) (l : List (Fin n)) :
+lemma foldl_join_B_absorb_acc {n : ℕ} (v : Fin n → Belnap) (l : List (Fin n)) :
     (l.foldl (fun acc i => join acc (v i)) Belnap.B) = Belnap.B := by
   induction l with
   | nil => rfl
@@ -52,7 +54,7 @@ private lemma foldl_join_B_absorb_acc {n : ℕ} (v : Fin n → Belnap) (l : List
 -- regardless of the starting accumulator.
 -- Proof by induction on the list: either the B-value is at the head (join acc0 B = B,
 -- then B_join_absorb sustains), or it's in the tail (recursive call with updated acc).
-private lemma foldl_join_eq_B_of_B_mem {n : ℕ} (v : Fin n → Belnap) (l : List (Fin n))
+lemma foldl_join_eq_B_of_B_mem {n : ℕ} (v : Fin n → Belnap) (l : List (Fin n))
     (acc0 : Belnap) (h : ∃ (i : Fin n), i ∈ l ∧ v i = Belnap.B) :
     (l.foldl (fun acc i => join acc (v i)) acc0) = Belnap.B := by
   rcases h with ⟨i, hi_mem, hi_val⟩

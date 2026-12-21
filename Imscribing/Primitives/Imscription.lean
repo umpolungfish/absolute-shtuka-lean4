@@ -4,7 +4,9 @@
 -- All primitive names are canonical (v0.5.69).
 
 module
-import Imscribing.Primitives.Core
+public import Imscribing.Primitives.Core
+
+@[expose] public section
 
 namespace Imscribing.Primitives
 
@@ -122,7 +124,7 @@ theorem primitiveMismatches_symm (a b : Imscription) :
     primitiveMismatches a b = primitiveMismatches b a := by
   simp only [primitiveMismatches, eq_comm]
 
-private lemma ite_mismatch_le_one (p : Prop) [Decidable p] :
+lemma ite_mismatch_le_one (p : Prop) [Decidable p] :
     (if p then 0 else 1) ≤ 1 := by split_ifs <;> omega
 
 theorem primitiveMismatches_le_12 (a b : Imscription) :

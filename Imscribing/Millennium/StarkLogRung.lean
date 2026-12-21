@@ -1,6 +1,8 @@
 module
-import Mathlib
-import Imscribing.Millennium.BoundaryLog
+public import Mathlib
+public import Imscribing.Millennium.BoundaryLog
+
+@[expose] public section
 
 /-!
 # StarkLogRung: roots of unity meet the boundary logarithm
@@ -26,7 +28,7 @@ def rootExp (r f : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I * ((r : �
 /-! ## Folded computation lemmas -/
 
 /-- `rootExp r f` raised to `f` is `1`. -/
-private theorem expRoot_pow {f : ℕ} (hf : 0 < f) (r : ℕ) :
+theorem expRoot_pow {f : ℕ} (hf : 0 < f) (r : ℕ) :
     (rootExp r f) ^ f = 1 := by
   unfold rootExp
   rw [← Complex.exp_nat_mul (n := f)]
@@ -38,7 +40,7 @@ private theorem expRoot_pow {f : ℕ} (hf : 0 < f) (r : ℕ) :
   ring
 
 /-- `rootExp r f` is a nontrivial root of unity when `0 < r < f`. -/
-private theorem expRoot_ne_one {f : ℕ} (hf : 0 < f) {r : ℕ} (hr : 0 < r) (hrf : r < f) :
+theorem expRoot_ne_one {f : ℕ} (hf : 0 < f) {r : ℕ} (hr : 0 < r) (hrf : r < f) :
     rootExp r f ≠ 1 := by
   unfold rootExp
   intro h
@@ -75,7 +77,7 @@ private theorem expRoot_ne_one {f : ℕ} (hf : 0 < f) {r : ℕ} (hr : 0 < r) (hr
     exact absurd hlt.2 (not_lt.2 h1)
 
 /-- The conjugate of `1 - exp(θi)` is `1 - exp(-θi)`. -/
-private theorem conj_one_sub_exp_mul_I (θ : ℝ) :
+theorem conj_one_sub_exp_mul_I (θ : ℝ) :
     conj ((1:ℂ) - Complex.exp (θ * Complex.I))
       = (1:ℂ) - Complex.exp (-θ * Complex.I) := by
   have hsub : (starRingEnd ℂ) ((1:ℂ) - Complex.exp (θ * Complex.I))
@@ -90,13 +92,13 @@ private theorem conj_one_sub_exp_mul_I (θ : ℝ) :
     ring]
 
 /-- The unit-circle product: `exp(θi)·exp(-θi) = 1`. -/
-private theorem exp_mul_exp_neg (θ : ℝ) :
+theorem exp_mul_exp_neg (θ : ℝ) :
     Complex.exp (θ * Complex.I) * Complex.exp (-θ * Complex.I) = 1 := by
   rw [← Complex.exp_add, show θ * Complex.I + -θ * Complex.I = 0 from by ring]
   exact Complex.exp_zero
 
 /-- Euler split: `exp(θi) + exp(-θi) = 2·cos θ` (as a complex coercion). -/
-private theorem exp_add_exp_neg_eq_cos (θ : ℝ) :
+theorem exp_add_exp_neg_eq_cos (θ : ℝ) :
     (Complex.exp (θ * Complex.I) + Complex.exp (-θ * Complex.I))
       = ((2 * Real.cos θ : ℝ) : ℂ) := by
   have hcd : (2:ℂ) * Complex.cos ((θ : ℝ) : ℂ)
@@ -108,7 +110,7 @@ private theorem exp_add_exp_neg_eq_cos (θ : ℝ) :
   norm_num
 
 /-- Squared norm of `1 - exp(θi)` is `2 - 2·cos θ`. -/
-private theorem normSq_one_sub_exp_mul_I (θ : ℝ) :
+theorem normSq_one_sub_exp_mul_I (θ : ℝ) :
     ‖((1:ℂ) - Complex.exp (θ * Complex.I))‖ ^ 2 = 2 - 2 * Real.cos θ := by
   have hprod : ((1:ℂ) - Complex.exp (θ * Complex.I)) * conj ((1:ℂ) - Complex.exp (θ * Complex.I))
       = ((2 - 2 * Real.cos θ : ℝ) : ℂ) := by

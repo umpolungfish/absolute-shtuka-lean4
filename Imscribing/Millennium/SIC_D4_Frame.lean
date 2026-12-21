@@ -1,6 +1,8 @@
 module
-import Mathlib
-import Imscribing.Millennium.SIC_POVM_Stark
+public import Mathlib
+public import Imscribing.Millennium.SIC_POVM_Stark
+
+@[expose] public section
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 4000000
 namespace SIC.D4.Frame

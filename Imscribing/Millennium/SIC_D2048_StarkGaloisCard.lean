@@ -1,6 +1,8 @@
 module
-import Mathlib
-import Imscribing.Millennium.SIC_D2048_StarkGaloisAbelian
+public import Mathlib
+public import Imscribing.Millennium.SIC_D2048_StarkGaloisAbelian
+
+@[expose] public section
 
 /-!
 # SIC_D2048_StarkGaloisCard — |Gal(ℚ⟮√ε⟯/ℚ)| ≤ 4 at d = 2048

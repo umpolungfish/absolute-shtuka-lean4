@@ -1,9 +1,11 @@
 module
-import Mathlib
-import Imscribing.Millennium.StarkClassNumberField
-import Imscribing.Millennium.StarkIdealCountCore
-import Imscribing.Millennium.StarkIdealCountKD
-import Imscribing.Millennium.SIC_D2048_StarkCharacter
+public import Mathlib
+public import Imscribing.Millennium.StarkClassNumberField
+public import Imscribing.Millennium.StarkIdealCountCore
+public import Imscribing.Millennium.StarkIdealCountKD
+public import Imscribing.Millennium.SIC_D2048_StarkCharacter
+
+@[expose] public section
 
 open NumberField Polynomial RingOfIntegers
 open scoped ArithmeticFunction.zeta
@@ -154,7 +156,7 @@ theorem idealCnt_pow_ramified {p : ℕ} (hp : p.Prime) (hpodd : p % 2 = 1)
     rw [hkey, h2t, htc, map_neg]
     simp only [minPolyOmega, one_smul, Int.coe_castRingHom, Polynomial.map_pow,
       Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C]
-    rfl
+    ring
   have hirr : Irreducible (X - C t) := Polynomial.irreducible_X_sub_C t
   have hnf : UniqueFactorizationMonoid.normalizedFactors
       (map (Int.castRingHom (ZMod p)) minPolyOmega) = Multiset.replicate 2 (X - C t) := by

@@ -1,7 +1,9 @@
 module
-import Mathlib
-import Imscribing.Millennium.SIC_D2048_StarkGaloisCard
-import Imscribing.Millennium.ClinkStarkBridge
+public import Mathlib
+public import Imscribing.Millennium.SIC_D2048_StarkGaloisCard
+public import Imscribing.Millennium.ClinkStarkBridge
+
+@[expose] public section
 
 /-!
 # SIC_D2048_StarkCharacter — the quadratic character of F₂₀₄₈ and its L-function footing

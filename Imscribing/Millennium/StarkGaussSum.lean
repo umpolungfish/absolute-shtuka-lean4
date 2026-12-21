@@ -1,7 +1,9 @@
 module
-import Mathlib
-import Imscribing.Millennium.SIC_D2048_StarkCharacter
-import Imscribing.Millennium.StarkLogRung
+public import Mathlib
+public import Imscribing.Millennium.SIC_D2048_StarkCharacter
+public import Imscribing.Millennium.StarkLogRung
+
+@[expose] public section
 
 /-!
 # StarkGaussSum — the Gauss-sum brick
@@ -36,7 +38,7 @@ open ZMod
 
 /-! ## Folded helper: the trichotomy of the quadratic character -/
 
-private theorem qchar_trichotomy (x : ZMod con) :
+theorem qchar_trichotomy (x : ZMod con) :
     qchar x = 0 ∨ qchar x = 1 ∨ qchar x = -1 := by
   unfold qchar
   by_cases h : (x.val : ℤ).gcd con = 1
@@ -102,7 +104,7 @@ theorem qchar_twistedExp_nat (n : ℕ) :
 theorem con_factorization : con = 3 * 5 * 409 * 683 := by norm_num
 
 /-- Every prime divisor of `con` is one of its four factors. -/
-private theorem con_prime_div (p : ℕ) (hpp : p.Prime) (hp : p ∣ con) :
+theorem con_prime_div (p : ℕ) (hpp : p.Prime) (hp : p ∣ con) :
     p = 3 ∨ p = 5 ∨ p = 409 ∨ p = 683 := by
   rw [con_factorization] at hp
   rcases (Nat.Prime.dvd_mul hpp).mp hp with h | h
@@ -117,7 +119,7 @@ private theorem con_prime_div (p : ℕ) (hpp : p.Prime) (hp : p ∣ con) :
 unit mod `con`, congruent to `1` mod `con/p`, and has Stark character value `-1`.
 Concretely `u = 1 + (con/p)·k` with `u ≡ aₚ mod p` where `(aₚ | p) = -1`:
 `k = 1, 1, 123, 626` for `p = 3, 5, 409, 683`. -/
-private theorem exists_certificate (p : ℕ) (hpp : p.Prime) (hp : p ∣ con) :
+theorem exists_certificate (p : ℕ) (hpp : p.Prime) (hp : p ∣ con) :
     ∃ u : ℕ, IsUnit ((u : ZMod con)) ∧ (u : ℕ) ≡ 1 [MOD con / p]
       ∧ qchar' ((u : ZMod con)) = (-1 : ℂ) := by
   rcases con_prime_div p hpp hp with rfl | rfl | rfl | rfl
@@ -159,7 +161,7 @@ private theorem exists_certificate (p : ℕ) (hpp : p.Prime) (hp : p ∣ con) :
         _ = (-1 : ℂ) := by rw [hj]; norm_num
 
 /-- For every proper divisor `d ∣ con` there is a prime `p ∣ con` with `d ∣ con/p`. -/
-private theorem exists_prime_dividing_quotient (d : ℕ) (hd : d ∣ con) (hlt : d < con) :
+theorem exists_prime_dividing_quotient (d : ℕ) (hd : d ∣ con) (hlt : d < con) :
     ∃ p : ℕ, p.Prime ∧ p ∣ con ∧ d ∣ con / p := by
   have hd0 : 0 < d := by
     rcases Nat.eq_zero_or_pos d with h0 | h0
@@ -190,7 +192,7 @@ private theorem exists_prime_dividing_quotient (d : ℕ) (hd : d ∣ con) (hlt :
     exact Nat.dvd_mul_right d r
 
 /-- The Stark character is self-inverse: `χ⁻¹ = χ` (values `0, 1, -1`). -/
-private theorem qchar'_inv_self (x : ZMod con) : MulChar.inv qchar' x = qchar' x := by
+theorem qchar'_inv_self (x : ZMod con) : MulChar.inv qchar' x = qchar' x := by
   have h : MulChar.inv qchar' x = (qchar' x)⁻¹ := MulChar.inv_apply_eq_inv' qchar' x
   rw [h]
   rcases qchar_trichotomy x with h' | h' | h'
@@ -199,7 +201,7 @@ private theorem qchar'_inv_self (x : ZMod con) : MulChar.inv qchar' x = qchar' x
   · rw [qchar_apply, h']; norm_num
 
 /-- From the CRT certificate: no proper divisor of `con` factors `χ` or `χ⁻¹`. -/
-private theorem factorsThrough_contra (d : ℕ) (hd : d ∣ con) (hlt : d < con)
+theorem factorsThrough_contra (d : ℕ) (hd : d ∣ con) (hlt : d < con)
     (χ : DirichletCharacter ℂ con)
     (hval : ∀ u : ℕ, IsUnit ((u : ZMod con)) → qchar' ((u : ZMod con)) = (-1 : ℂ) →
       χ ((u : ZMod con)) = (-1 : ℂ)) :
@@ -223,7 +225,7 @@ private theorem factorsThrough_contra (d : ℕ) (hd : d ∣ con) (hlt : d < con)
   rw [hneg] at h2
   norm_num at h2
 
-private theorem not_factorsThrough_of_lt (d : ℕ) (hd : d ∣ con) (hlt : d < con) :
+theorem not_factorsThrough_of_lt (d : ℕ) (hd : d ∣ con) (hlt : d < con) :
     ¬ DirichletCharacter.FactorsThrough qchar' d
       ∧ ¬ DirichletCharacter.FactorsThrough (MulChar.inv qchar') d :=
   ⟨factorsThrough_contra d hd hlt qchar' fun _ _ hchi => hchi,
@@ -255,7 +257,7 @@ theorem qchar'inv_isPrimitive : DirichletCharacter.IsPrimitive (MulChar.inv qcha
 /-! ## Values of the inverse character -/
 
 /-- The Stark character is real-valued. -/
-private theorem qchar'_conj (x : ZMod con) : conj (qchar' x) = qchar' x := by
+theorem qchar'_conj (x : ZMod con) : conj (qchar' x) = qchar' x := by
   rcases qchar_trichotomy x with h | h | h
   · rw [qchar_apply, h, map_zero]
   · rw [qchar_apply, h, map_one]
@@ -263,19 +265,19 @@ private theorem qchar'_conj (x : ZMod con) : conj (qchar' x) = qchar' x := by
 
 /-- The inverse character at the reflected argument is the conjugate:
 `χ⁻¹(-a) = conj χ(a)`. -/
-private theorem qchar'_inv_neg (a : ZMod con) :
+theorem qchar'_inv_neg (a : ZMod con) :
     MulChar.inv qchar' (-a) = conj (qchar' a) := by
   have h1 : qchar' (-1 : ZMod con) = 1 := qchar_neg_one
   rw [qchar'_inv_self, ← neg_one_mul, map_mul, h1, one_mul, qchar'_conj]
 
 /-- The Stark character is even: `χ(-a) = χ(a)`. -/
-private theorem qchar'_neg (a : ZMod con) : qchar' (-a) = qchar' a := by
+theorem qchar'_neg (a : ZMod con) : qchar' (-a) = qchar' a := by
   have h1 : qchar' (-1 : ZMod con) = 1 := qchar_neg_one
   rw [← neg_one_mul, map_mul, h1, one_mul]
 
 /-- Conjugation of the standard additive character is reflection:
 `conj ψ(a) = ψ(-a)` (the values are roots of unity). -/
-private theorem conj_stdAddChar (a : ZMod con) :
+theorem conj_stdAddChar (a : ZMod con) :
     conj (stdAddChar (N := con) a) = stdAddChar (-a) := by
   rw [stdAddChar_eq_rootExp, stdAddChar_eq_rootExp]
   by_cases h : a = 0
@@ -313,7 +315,7 @@ private theorem conj_stdAddChar (a : ZMod con) :
 
 /-- The Gauss sum of the inverse character equals the Gauss sum itself, and the
 Gauss sum is real: `τ(χ⁻¹) = τ(χ) = conj τ(χ)`. -/
-private theorem gaussSum_inv_eq_conj :
+theorem gaussSum_inv_eq_conj :
     gaussSum (MulChar.inv qchar') stdAddChar = conj (gaussSum qchar' stdAddChar) := by
   have hA : gaussSum (MulChar.inv qchar') stdAddChar = gaussSum qchar' stdAddChar := by
     rw [gaussSum, gaussSum]

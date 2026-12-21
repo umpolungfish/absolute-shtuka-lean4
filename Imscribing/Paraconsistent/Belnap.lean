@@ -3,8 +3,10 @@
 -- Author: Lando ⊗ ⊙-boundary Operator
 
 module
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 namespace Imscribing.Paraconsistent
 

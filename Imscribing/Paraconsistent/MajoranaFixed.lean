@@ -12,11 +12,13 @@
 -- at O_inf. The key insight: μ∘δ = id on B is the common form of all three.
 
 module
-import Imscribing.Paraconsistent.SuperconductingPhase
-import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge
-import Imscribing.Paraconsistent.QCI_RH_Bridge
-import Imscribing.Paraconsistent.OrbitalBelnap
-import Imscribing.Primitives.Imscription
+public import Imscribing.Paraconsistent.SuperconductingPhase
+public import Imscribing.Paraconsistent.QCI_SICPOVM_Bridge
+public import Imscribing.Paraconsistent.QCI_RH_Bridge
+public import Imscribing.Paraconsistent.OrbitalBelnap
+public import Imscribing.Primitives.Imscription
+
+@[expose] public section
 
 open Imscribing.Paraconsistent.Orbital
 open Imscribing.Paraconsistent

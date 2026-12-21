@@ -1,6 +1,8 @@
 module
-import Mathlib
-import Imscribing.Millennium.SIC_D2048_StarkAbelianity
+public import Mathlib
+public import Imscribing.Millennium.SIC_D2048_StarkAbelianity
+
+@[expose] public section
 
 /-!
 # SIC_D2048_StarkGalois — splitting and automorphism structure at d = 2048
