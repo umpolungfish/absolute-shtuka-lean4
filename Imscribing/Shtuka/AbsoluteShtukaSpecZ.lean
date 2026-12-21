@@ -305,7 +305,7 @@ noncomputable def piPresheafIso (cov : CoprimeOpenCover) (n : ℕ) :
       ← CategoryTheory.Category.assoc ((piFanIsLimit cov n U).conePointUniqueUpToIso
         (Limits.limit.isLimit _)).hom,
       Limits.IsLimit.conePointUniqueUpToIso_hom_comp]
-    ext s : 1
+    ext : 1
     simp only [piPresheaf, piFan, AddCommGrpCat.hom_comp, AddMonoidHom.comp_apply,
       AddMonoidHom.coe_mk, AddCommGrpCat.hom_ofHom]
     apply AddMonoidHom.ext
@@ -344,9 +344,7 @@ noncomputable def twistedEscalationStep (cov : CoprimeOpenCover) (n : ℕ) :
         map_zero' := by ext i; refine Fin.lastCases ?_ ?_ i <;> simp
         map_add' := fun s t => by ext i; refine Fin.lastCases ?_ ?_ i <;> simp }
     naturality := fun {U V} f => by
-      ext s : 1
-      apply AddMonoidHom.ext
-      intro s
+      ext s
       funext i
       refine Fin.lastCases ?_ ?_ i
       · show Fin.snoc (α := fun _ => (SpecZScheme.presheaf.obj V)) ((twistedSpecZBundle cov n).sheaf.val.map f s) 0 (Fin.last (n + 2))

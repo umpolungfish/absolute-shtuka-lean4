@@ -42,8 +42,8 @@ theorem shtuka2048_ks_is_stark_derivative :
         2048 (Imscribing.Millennium.AbsoluteShtukaTower.starkUnit shtuka2048.tower) :=
   shtuka2048.ks_eq_deriv
 
-/-- The shtuka tower's Stark unit has the claimed real embedding.  This is the
-    concrete identification that lets the analytic `L'` theorem talk about the
+/-- The shtuka towers Stark unit has the claimed real embedding.  This is the
+    concrete identification that lets the analytic L theorem talk about the
     unit carried by the shtuka, rather than a separately named real number. -/
 theorem shtuka2048_stark_unit_archimedean :
     Imscribing.Millennium.AbsoluteShtukaTower.realEmbedding2048
