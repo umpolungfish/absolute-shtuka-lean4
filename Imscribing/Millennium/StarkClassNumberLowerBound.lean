@@ -463,7 +463,7 @@ def reducedFormsChunk7 : List (ℕ × ℕ × ℤ) := [(1363, 915, -615), (1363, 
 
 def reducedFormsLit : List (ℕ × ℕ × ℤ) := reducedFormsChunk0 ++ reducedFormsChunk1 ++ reducedFormsChunk2 ++ reducedFormsChunk3 ++ reducedFormsChunk4 ++ reducedFormsChunk5 ++ reducedFormsChunk6 ++ reducedFormsChunk7
 
-lemma reducedFormsLit_eq : reducedFormsLit = reducedForms := by native_decide
+lemma reducedFormsLit_eq : reducedFormsLit = reducedForms := rfl
 
 def edsChunk0 : List (ℕ × ℕ × ℤ) := [(1, 2045, -2045), (3, 2043, -1363), (5, 2045, -409), (15, 2025, -1493)]
 

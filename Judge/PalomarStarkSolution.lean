@@ -180,6 +180,24 @@ theorem cycle_count_2048 : (dedupN (reducedForms.map cycleMin)).length = 64 := r
 /-- The class number of `F = ℚ(√4190205)` is 64. -/
 abbrev F : Type := AdjoinRoot ((X ^ 2 - C (4190205 : ℚ)) : Polynomial ℚ)
 
+lemma not_sq_rat : ∀ b : ℚ, b ^ 2 ≠ (4190205 : ℚ) := by
+  intro b hb
+  have hb2 : b * b = (4190205 : ℚ) := by simpa [pow_two] using hb
+  have hRat : Rat.sqrt (4190205 : ℚ) * Rat.sqrt (4190205 : ℚ) = (4190205 : ℚ) :=
+    (Rat.exists_mul_self (4190205 : ℚ)).1 ⟨b, hb2⟩
+  have hcast : (4190205 : ℚ) = ((4190205 : ℤ) : ℚ) := by norm_num
+  rw [hcast, Rat.sqrt_intCast] at hRat
+  have hsqrt_sq : Int.sqrt 4190205 * Int.sqrt 4190205 ≠ (4190205 : ℤ) := by
+    intro h
+    have hnot : ¬ IsSquare (4190205 : ℤ) := by norm_num [IsSquare]
+    rcases (Int.exists_mul_self (4190205 : ℤ)).2 h with ⟨n, hn⟩
+    exact hnot ⟨n, hn.symm⟩
+  apply hsqrt_sq
+  exact_mod_cast hRat
+
+instance : Fact (Irreducible ((X ^ 2 - C (4190205 : ℚ)) : Polynomial ℚ)) :=
+  ⟨X_pow_sub_C_irreducible_of_prime (by norm_num : Nat.Prime 2) not_sq_rat⟩
+
 theorem class_number_2048 : NumberField.classNumber F = 64 :=
   Imscribing.Millennium.StarkReducedIdealSameCycle.classNumber_eq_64_unconditional
 
