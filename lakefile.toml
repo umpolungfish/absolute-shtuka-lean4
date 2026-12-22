@@ -84,6 +84,7 @@ globs = [
   "Imscribing.Shtuka.ScholzeShtukaSpecZ",
   "Imscribing.Shtuka.ScholzePerfectoidAInf",
   "Imscribing.Shtuka.ScholzeAdicOpenLocus",
+  "Imscribing.Shtuka.ScholzeLocallyFree",
   "Imscribing.Shtuka.AbsoluteShtukaCechGauge",
   "Imscribing.Shtuka.AbsoluteShtukaCocycleAudit",
   "Imscribing.Shtuka.AbsoluteShtukaGlue",

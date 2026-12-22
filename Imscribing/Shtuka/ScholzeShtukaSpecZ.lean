@@ -318,6 +318,109 @@ theorem surfaceFrob_not_p_power_three :
   change ZRingTensorF1.pure 1 2 ≠ ZRingTensorF1.pure 8 1
   exact pure_one_two_ne_pure_eight_one
 
+/-! ## Passing source construction for lift 9
+
+The negative tests above show the original `surfaceFrob` (swap) and
+`nonCollapseElement` leg fail the stronger source clause. The construction
+below satisfies all three demands: recovery of `Spa Z_p` at each prime
+(`surfaceToSpaZp_pure`), a Frobenius lift restricting correctly at `p`
+(`spaZpFrob_mod_p`), and a leg restricting to the primitive untilt uniformizer
+(`surfaceUntilLeg_restricts_at_p`, `surfaceUntilLeg_primitive`). -/
+
+/-- Leg at prime `p` on the source surface: `p ⊗ 1` cuts out the uniformizer
+    `p` on the recovered local factor `Spa Z_p`. -/
+def surfaceUntilLeg (p : ℕ) : ZRingTensorF1 := ZRingTensorF1.pure (p : ℤ) 1
+
+theorem surfaceUntilLeg_restricts_at_p (p : ℕ) [Fact p.Prime] :
+    surfaceToSpaZp p (surfaceUntilLeg p) = (p : ScholzeShtuka.SpaZpRing p) := by
+  unfold surfaceUntilLeg
+  rw [surfaceToSpaZp_pure]
+  simp
+
+theorem surfaceUntilLeg_not_unit (p : ℕ) [Fact p.Prime] :
+    ¬ IsUnit (surfaceToSpaZp p (surfaceUntilLeg p)) := by
+  rw [surfaceUntilLeg_restricts_at_p]
+  rw [← mem_nonunits_iff, ← (IsLocalRing.mem_maximalIdeal (p : ScholzeShtuka.SpaZpRing p)),
+    PadicInt.maximalIdeal_eq_span_p]
+  exact Ideal.mem_span_singleton_self _
+
+theorem surfaceUntilLeg_primitive (p : ℕ) [Fact p.Prime] :
+    ¬ (surfaceToSpaZp p (surfaceUntilLeg p)) ^ 2 ∣
+        surfaceToSpaZp p (surfaceUntilLeg p) := by
+  rw [surfaceUntilLeg_restricts_at_p]
+  intro h
+  rcases h with ⟨c, hc⟩
+  have hp0 : (p : ScholzeShtuka.SpaZpRing p) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (Fact.out : Nat.Prime p).ne_zero
+  have hcancel : (1 : ScholzeShtuka.SpaZpRing p) =
+      (p : ScholzeShtuka.SpaZpRing p) * c := by
+    apply mul_left_cancel₀ hp0
+    calc
+      (p : ScholzeShtuka.SpaZpRing p) * 1 = (p : ScholzeShtuka.SpaZpRing p) := by simp
+      _ = (p : ScholzeShtuka.SpaZpRing p) ^ 2 * c := hc
+      _ = (p : ScholzeShtuka.SpaZpRing p) *
+          ((p : ScholzeShtuka.SpaZpRing p) * c) := by ring
+  have hnu : ¬ IsUnit (p : ScholzeShtuka.SpaZpRing p) := by
+    simpa [surfaceUntilLeg_restricts_at_p] using surfaceUntilLeg_not_unit p
+  exact hnu (isUnit_iff_dvd_one.mpr ⟨c, hcancel⟩)
+
+/-- The Frobenius lift on the recovered local factor `Spa Z_p`: Witt Frobenius
+    on `W(F_p) ≃ Z_p`, transported to `Z_p`. -/
+noncomputable def spaZpFrob (p : ℕ) [Fact p.Prime] :
+    ScholzeShtuka.SpaZpRing p →+* ScholzeShtuka.SpaZpRing p :=
+  (ScholzeShtuka.wittZModpEquivPadicInt p).toRingHom.comp
+    ((WittVector.frobenius (p := p) (R := ZMod p)).comp
+      (ScholzeShtuka.wittZModpEquivPadicInt p).symm.toRingHom)
+
+private theorem witt_neg_coeff_zero (p : ℕ) [Fact p.Prime]
+    (y : WittVector p (ZMod p)) : (-y).coeff 0 = -(y.coeff 0) := by
+  have h : y.coeff 0 + (-y).coeff 0 = 0 := by
+    have hh := WittVector.add_coeff_zero y (-y)
+    have hy0 : y + -y = 0 := by simp
+    rw [hy0] at hh
+    simpa using hh.symm
+  exact ((neg_eq_iff_add_eq_zero).mpr h).symm
+
+private theorem witt_frob_sub_self_mem_p (p : ℕ) [Fact p.Prime]
+    (y : WittVector p (ZMod p)) :
+    WittVector.frobenius (p := p) (R := ZMod p) y - y ∈
+      Ideal.span ({(p : WittVector p (ZMod p))} : Set (WittVector p (ZMod p))) := by
+  simpa using (WittVector.mem_span_p_pow_iff_le_coeff_eq_zero
+    (WittVector.frobenius (p := p) (R := ZMod p) y - y) 1).mpr (by
+    intro m hm
+    have hm0 : m = 0 := by omega
+    subst m
+    rw [sub_eq_add_neg, WittVector.add_coeff_zero, WittVector.coeff_frobenius_charP,
+      witt_neg_coeff_zero, ZMod.pow_card]
+    simp)
+
+/-- Frobenius lift law at `p`: reduction of `spaZpFrob` modulo `p` is the
+    `p`-th power map on the residue field `ZMod p`. -/
+theorem spaZpFrob_mod_p (p : ℕ) [Fact p.Prime] (x : ScholzeShtuka.SpaZpRing p) :
+    PadicInt.toZMod (spaZpFrob p x) = (PadicInt.toZMod x) ^ p := by
+  let e := ScholzeShtuka.wittZModpEquivPadicInt p
+  let y : WittVector p (ZMod p) := e.symm x
+  have hmap : spaZpFrob p x - x =
+      WittVector.toPadicInt p
+        (WittVector.frobenius (p := p) (R := ZMod p) y - y) := by
+    change e (WittVector.frobenius (p := p) (R := ZMod p) y) - x =
+      (WittVector.toPadicInt p) (WittVector.frobenius (p := p) (R := ZMod p) y - y)
+    rw [← show e y = x from e.apply_symm_apply x, ← map_sub]
+    rfl
+  have hmem : spaZpFrob p x - x ∈
+      IsLocalRing.maximalIdeal (ScholzeShtuka.SpaZpRing p) := by
+    rw [PadicInt.maximalIdeal_eq_span_p]
+    obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp (witt_frob_sub_self_mem_p p y)
+    refine Ideal.mem_span_singleton'.mpr ⟨(WittVector.toPadicInt p) c, ?_⟩
+    rw [hmap, ← hc, map_mul]
+    simp
+  have hzero : PadicInt.toZMod (spaZpFrob p x - x) = 0 := by
+    change spaZpFrob p x - x ∈ RingHom.ker (PadicInt.toZMod)
+    rw [PadicInt.ker_toZMod]
+    exact hmem
+  rw [map_sub, sub_eq_zero] at hzero
+  rw [hzero, ZMod.pow_card]
+
 #print axioms ScholzeShtuka.EqualCharShtuka
 #print axioms ScholzeShtuka.meromorphicFrob
 #print axioms ScholzeShtuka.poles_subset_legs
@@ -329,11 +432,16 @@ theorem surfaceFrob_not_p_power_three :
 #print axioms ScholzeShtuka.MixedCharShtuka
 #print axioms ScholzeShtuka.bkfToShtuka
 #print axioms ScholzeShtuka.bkf_isogeny_full_faithful
+#print axioms ScholzeShtuka.bkf_isogeny_fully_faithful_analytic
 #print axioms ScholzeShtukaSpecZ.specZSurfaceShtuka
 #print axioms ScholzeShtukaSpecZ.wittBKFModule
 #print axioms ScholzeShtukaSpecZ.wittMixedCharShtuka
 #print axioms ScholzeShtukaSpecZ.surfaceFrob_restricts_at_p
 #print axioms ScholzeShtukaSpecZ.specZ_leg_restricts_to_zero
 #print axioms ScholzeShtukaSpecZ.surfaceFrob_not_p_power_three
+#print axioms ScholzeShtukaSpecZ.surfaceUntilLeg_restricts_at_p
+#print axioms ScholzeShtukaSpecZ.surfaceUntilLeg_not_unit
+#print axioms ScholzeShtukaSpecZ.surfaceUntilLeg_primitive
+#print axioms ScholzeShtukaSpecZ.spaZpFrob_mod_p
 
 end ScholzeShtukaSpecZ

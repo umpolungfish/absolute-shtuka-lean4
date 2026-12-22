@@ -741,21 +741,28 @@ structure IsocrystalIsogeny (ξ : T)
     isocrystal isogenies. -/
 noncomputable def bkfIsogenyToIsocrystal [IsDomain T] (ξ : T) (hξ : ξ ≠ 0)
     {k : ℕ} (hdiv : φT ξ ∣ ξ ^ k)
-    (f : BKFIsogeny (φT := φT) (n := n) (M := M) (M' := M') ξ B B') :
+    (B : BKFModule T φT ξ n M) (B' : BKFModule T φT ξ n M')
+    (f : BKFIsogeny (φT := φT) (n := n) ξ B B') :
     IsocrystalIsogeny (φT := φT) ξ (bkf_phi_xi_unit_of_dvd (φT := φT) hdiv) B B' where
   matrix := (algebraMap T (Localization.Away ξ)).mapMatrix f.matrix
   intertwines := by
     have h := congrArg (fun C => (algebraMap T (Localization.Away ξ)).mapMatrix C) f.intertwines
-    simpa only [RingHom.mapMatrix_apply, RingHom.map_mul, localFrob,
-      Localization.awayLift_mk] using h
+    rw [show (localFrob (φT := φT) ξ
+        (bkf_phi_xi_unit_of_dvd (φT := φT) hdiv)).mapMatrix
+        ((algebraMap T (Localization.Away ξ)).mapMatrix f.matrix) =
+      (algebraMap T (Localization.Away ξ)).mapMatrix (φT.mapMatrix f.matrix) by
+        ext i j
+        simp [localFrob, Localization.awayLift]]
+    simpa only [RingHom.mapMatrix_apply, RingHom.map_mul] using h
 
 /-- Lift 8, full faithfulness on the analytic locus: an integral
     BKF isogeny is determined by its localized isocrystal isogeny. -/
 theorem bkf_isogeny_fully_faithful_analytic [IsDomain T] (ξ : T) (hξ : ξ ≠ 0)
     {k : ℕ} (hdiv : φT ξ ∣ ξ ^ k)
-    (f g : BKFIsogeny (φT := φT) (n := n) (M := M) (M' := M') ξ B B')
-    (h : bkfIsogenyToIsocrystal (φT := φT) ξ hξ hdiv f =
-        bkfIsogenyToIsocrystal (φT := φT) ξ hξ hdiv g) : f = g := by
+    (B : BKFModule T φT ξ n M) (B' : BKFModule T φT ξ n M')
+    (f g : BKFIsogeny (φT := φT) (n := n) ξ B B')
+    (h : bkfIsogenyToIsocrystal (φT := φT) ξ hξ hdiv B B' f =
+        bkfIsogenyToIsocrystal (φT := φT) ξ hξ hdiv B B' g) : f = g := by
   cases f with
   | mk A hA =>
   cases g with
