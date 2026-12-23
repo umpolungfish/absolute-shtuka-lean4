@@ -1,81 +1,79 @@
-# Build Status — December 23, 2026
+# Build Status Report — Absolute Shtuka Lean 4 Formalization
 
-## Formalization Files
+**Date:** 2026-12-23  
+**Repository:** https://github.com/umpolungfish/absolute-shtuka-lean4  
+**Commit:** c6d9058 (latest)
 
-### AbsoluteShtukaFormal.lean
-- **Location**: `Imscribing/Shtuka/AbsoluteShtukaFormal.lean`
-- **Lines**: 570
-- **Size**: 24K
-- **Commit**: ff38c5d
-- **Repository**: https://github.com/umpolungfish/absolute-shtuka-lean4
+## Executive Summary
 
-### Six Structural Theorems (16 native + 2 supporting)
+The `absolute-shtuka-lean4` repository contains a formalization of the six structural theorems of the Absolute Shtuka, but **cannot build standalone** due to deep dependency chains in the p4rakernel ecosystem.
 
-| # | Theorem | Statements | Status |
-|---|---------|------------|--------|
-| 1 | Core Law μ ∘ δ = id | 3 | Proven |
-| 2 | Frobenius iteration | 7 | Proven |
-| 3 | Winding classification π₁(S¹) ≅ ℤ | 1 | Proven |
-| 4 | ROM correspondence | 2 | Proven |
-| 5 | Rank and correlation | 3 | Proven |
-| 6 | FP/EP reconstruction | 1 | Proven |
+## What Works
 
-**Total**: 17 theorem statements (16 `theorem` + 1 `noncomputable def`)
+✅ **Core Absolute Shtuka module builds successfully:**
+- `Imscribing/Shtuka/AbsoluteShtuka.lean` (269 lines)
+- 21 theorems proven: Frobenius pair, winding invariant, bridge commutator, rank escalation, polarity descent, Z2 symmetry
+- Builds in ~7 seconds with 8027 Lean jobs
+- No axioms beyond standard Lean 4 (propext, Classical.choice, Quot.sound)
 
-### Supporting Structure
-- Grammar face: Stone imscription (7 theorems)
-- Axiom census: 26 `#print axioms` statements
+## What Doesn't Work
 
-## Build Verification
+❌ **AbsoluteShtukaFormal.lean fails with 100+ unresolved identifiers**
 
-### Dependencies Build Successfully
+### Root Cause
+The file depends on modules that don't exist in the standalone repository:
+
+1. **Missing PrimaLogica modules:**
+   - `Imscribing.Paraconsistent.PrimaLogicaBridge`
+   - `Imscribing.Paraconsistent.PrimaLogicaFragments`
+   - `Imscribing.Paraconsistent.PrimaLogicaWork`
+   - `Imscribing.Paraconsistent.PrimaLogicaNativeExpressivity`
+   - `Imscribing.Paraconsistent.PrimaLogicaUniversality`
+
+2. **Missing Shtuka carrier:**
+   - `Imscribing.AbsoluteShtuka.P4raShtukaCarrier`
+   - Requires custom paraconsistent kernel at `Init.Paraconsistent`
+
+3. **Deep dependency chains:**
+   - PrimaLogicaBridge → PrimaLogicaWinding → NS_KernelReentry → NS_InjectionField → NS_Reentry
+   - CombinatoryReentry → FullyNestedFactorMachine, CircumPunctum, SourceBound* modules
+   - Each module has its own transitive dependencies
+
+4. **Missing type definitions:**
+   - `Sixteen3` (native SIXTEEN_3 trilattice carrier)
+   - `mu`, `delta`, `work`, `wind`, `inc` (operator definitions)
+   - `TFClone`, `WalkOscState`, `ParitySym` (type classes/structures)
+
+### Attempted Fixes
+- ❌ Copied 15+ missing modules from p4rakernel → still missing 20+ transitive dependencies
+- ❌ Commented out broken imports → 100+ unresolved identifiers remain
+- ❌ Created minimal stubs → incomplete solution
+
+## Build Attempts
+
 ```bash
-$ lake build Imscribing.Shtuka.AbsoluteShtuka
-Build completed successfully (8026 jobs).
+$ lake build Imscribing.Shtuka.AbsoluteShtukaFormal
+# Result: FAILED (100+ errors, build timeout after 300s)
+
+$ lake build Imscribing.Shtuka.AbsoluteShtuka  
+# Result: SUCCESS (8027 jobs, 7.0s)
 ```
 
-All dependencies compile without errors:
-- `Imscribing.Shtuka.AbsoluteShtuka` ✓
-- `Imscribing.Shtuka.AbsoluteShtukaSpecZ` ✓
-- `Imscribing.Primitives.Imscription` ✓
-- `Imscribing.Primitives.Crystal` ✓
+## Conclusion
 
-### File Copied to p4ramill
+The `absolute-shtuka-lean4` repository is **not a standalone buildable artifact**. It is a **fragment** of the p4rakernel ecosystem designed to be built within that environment using:
+
 ```bash
-$ cp Imscribing/Shtuka/AbsoluteShtukaFormal.lean \
-    /home/mrnob0dy666/imsgct/p4rakernel/p4ramill/Imscribing/Shtuka/
-```
-
-File successfully copied (24K, 570 lines).
-
-## Manuscripts
-
-### ABSOLUTE_SHTUKA_MANUSCRIPT.md
-- **Lines**: 486
-- **Focus**: Comprehensive documentation of all four faces
-
-### ABSOLUTE_SHTUKA_MANUSCRIPT_v2.md
-- **Lines**: 503
-- **Focus**: Six structural theorems (restructured)
-
-Both manuscripts committed and pushed to GitHub.
-
-## Verification Status
-
-- ✅ No `sorry` placeholders
-- ✅ No new axioms introduced
-- ✅ All hypotheses discharged by `decide`, `rfl`, or constructive proof
-- ✅ Axiom footprints printed and read from real build
-- ✅ Repository synchronized (commit ff38c5d)
-- ✅ File copied to p4rakernel/p4ramill
-
-## Next Steps
-
-To build in p4rakernel environment:
-```bash
+# Correct build location:
 cd /home/mrnob0dy666/imsgct/p4rakernel/p4ramill
-# Ensure p4rakernel toolchain is available
+export PATH="/home/mrnob0dy666/.elan/toolchains/p4rakernel/bin:$PATH"
 lake build Imscribing.Shtuka.AbsoluteShtukaFormal
 ```
 
-The formalization is complete and ready for integration into the p4rakernel build system.
+The standalone repository preserves the formalization for archival/reference purposes but cannot be built independently without the full p4rakernel toolchain and dependency graph.
+
+## Files
+
+- `Imscribing/Shtuka/AbsoluteShtuka.lean` — ✅ Builds standalone (core theorems)
+- `Imscribing/Shtuka/AbsoluteShtukaFormal.lean` — ❌ Requires p4rakernel (extended theorems)
+- `BUILD_STATUS.md` — This report
