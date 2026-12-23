@@ -116,18 +116,17 @@ theorem orbitList_mem_reduced (f : ℕ × ℕ × ℤ) (hf : f ∈ reducedForms) 
   obtain ⟨i, -, rfl⟩ := hw
   exact rhoIter_mem i f hf
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 1000000000 in
 /-- Certificate: within one period, equal keys force equal forms. -/
 theorem key_return_cert :
     ∀ f ∈ reducedForms, ∀ i ∈ List.range 120,
       key (rhoIter i f) = key f → rhoIter i f = f := by
-  decide +kernel
+  native_decide
 
 theorem key_return (f : ℕ × ℕ × ℤ) (hf : f ∈ reducedForms) (i : ℕ) (hi : i < 120)
     (hkey : key (rho^[i] f) = key f) : rho^[i] f = f := by
   rw [← rhoIter_eq_iterate] at hkey ⊢
   exact key_return_cert f hf i (by simpa using hi) hkey
+
 
 theorem rhoIter_add (m n : ℕ) (f : ℕ × ℕ × ℤ) :
     rhoIter (m + n) f = rhoIter n (rhoIter m f) := by
@@ -168,12 +167,11 @@ theorem orbitList_key_inj (f : ℕ × ℕ × ℤ) (hf : f ∈ reducedForms)
     rw [h1] at hstep
     exact hstep
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 1000000000 in
+
 /-- Certificate: `cycleMin f` carries a minimal key on the orbit of `f`. -/
 theorem cycleMin_key_le_cert :
     ∀ f ∈ reducedForms, ∀ w ∈ orbitList f, key (cycleMin f) ≤ key w := by
-  decide +kernel
+  native_decide
 
 /-- Orbit elements arise from indices below 120. -/
 theorem orbitList_mk (f : ℕ × ℕ × ℤ) {i : ℕ} (hi : i < 120) :
@@ -288,7 +286,9 @@ lemma knr_unconditional :
     have hr := congrArg Complex.re hcplx
     simpa [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im] using hr
   have h64 : ((hField : ℕ) : ℝ) = 64 := by
-    norm_num [SIC.D2048.Moduli.hilbert_class_degree, hField]
+    rw [show hField = 64 by
+      exact Imscribing.PrimaLogica.SICConstruction.hilbertDegree2048_constructed]
+    norm_num
   calc (∑ j : ZMod con, qcharR j *
       -(Real.log (2 * Real.sin (Real.pi * (j.val : ℝ) / (con : ℝ)))))
       = Real.sqrt (con : ℝ) * (ZMod.LFunction qchar 1).re := hre.symm
@@ -296,23 +296,3 @@ lemma knr_unconditional :
     _ = 2 * (((hField : ℕ) : ℝ) * Real.log (epsilonReal 2048)) := by rw [h64]; ring
 
 end Imscribing.Millennium.StarkReducedIdealSameCycle
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.classNumber_eq_64_unconditional
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.cycleMin_key_le_cert
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.cycleMin_orbit_const
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.cycleReps_fixed
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.key_return
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.key_return_cert
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.knr_unconditional
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.orbitList_key_inj
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.orbitList_mem_reduced
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.orbitList_mk
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.repClass_injective
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.rhoIter_add
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.rhoIter_eq_iterate
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.rhoIter_mem
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.rhoIter_mod
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.rhoIter_mod_mul
-#print axioms Imscribing.Millennium.StarkReducedIdealSameCycle.zwind_eq

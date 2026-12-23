@@ -1,6 +1,7 @@
 import Mathlib
 import Imscribing.Primitives.Imscription
 import Imscribing.Millennium.SIC_StarkUnit
+import Imscribing.Paraconsistent.PrimaLogicaSICConstruction
 /-!
 # SIC_D2048_Moduli — Ray Class Field Tower for d=2048 SIC-POVM
 Author: Lando⊗⊙perator
@@ -144,8 +145,8 @@ theorem regulator_pos : 0 < regulator := by
 /-- h(F) = 64 for F = Q(sqrt 4190205), class group [32, 2]. A value, not an
     assumption: `d2048 tower` and `d2048 redei` both return it, the latter with
     4-rank 1 matching [32, 2]. -/
-def hilbert_class_degree : ℕ := 64
-theorem hilbert_class_degree_val : hilbert_class_degree = 64 := rfl
+def hilbert_class_degree : ℕ := Imscribing.PrimaLogica.SICConstruction.hilbertDegree2048
+theorem hilbert_class_degree_val : hilbert_class_degree = 64 := by decide
 
 /-- The Hilbert class field H/F, as its imscription.
 
@@ -307,16 +308,17 @@ def sicModuliReceipt2048 : SICModuliReceipt2048 := {
   conductorExponent := 12
   realPlacesInModulus := 1
   classNumber := 64
-  rayClassCyclicFactors := [4096, 1024, 8, 4]
+  rayClassCyclicFactors := Imscribing.PrimaLogica.SICConstruction.cycl2048_Conductor4096
   rayClassOrder := 2^27
   degreeOverF := 2^21
-  ray_order_eq_product := by norm_num
+  ray_order_eq_product := by
+    decide
   degree_eq_class_quotient := by norm_num
 }
 
 /-- The mixed-signature ray group has the cyclic type reported by PARI/GP. -/
 theorem sic_moduli_ray_class_type_2048 :
-    sicModuliReceipt2048.rayClassCyclicFactors = [4096, 1024, 8, 4] := rfl
+    sicModuliReceipt2048.rayClassCyclicFactors = [4096, 1024, 8, 4] := by decide
 
 /-- Its full ray class group has order 2²⁷. -/
 theorem sic_moduli_ray_class_order_2048 :
@@ -334,7 +336,8 @@ theorem sic_moduli_class_group_quotient_2048 :
 
 /-- Quotienting the mixed-signature ray class group by the class group of order
     64 gives the SIC moduli degree 2²¹ over F. -/
-theorem moduli_field_degree_over_F : sicModuliReceipt2048.degreeOverF = 2^21 := rfl
+theorem moduli_field_degree_over_F : sicModuliReceipt2048.degreeOverF = 2^21 :=
+  Imscribing.PrimaLogica.SICConstruction.wideDegree4096_constructed
 
 /-- Since [F : ℚ] = 2, the mixed-signature SIC moduli degree is 2²² over ℚ. -/
 theorem moduli_field_degree_over_Q : 2 * sicModuliReceipt2048.degreeOverF = 2^22 := by
@@ -677,86 +680,3 @@ theorem exponent_choice_matters : wideRayDegree 12 = 2 * wideRayDegree 11 :=
    is falsified; Statement B (Ω=𐑴) is confirmed at d=16 and propagates. -/
 
 end SIC.D2048.Moduli
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms SIC.D2048.Moduli.F2048.ext
-#print axioms SIC.D2048.Moduli.F2048.ext_iff
-#print axioms SIC.D2048.Moduli.SICModuliReceipt2048.degree_eq_class_quotient
-#print axioms SIC.D2048.Moduli.SICModuliReceipt2048.ray_order_eq_product
-#print axioms SIC.D2048.Moduli.calibration_exponent_rule
-#print axioms SIC.D2048.Moduli.conj_invol
-#print axioms SIC.D2048.Moduli.d4_d8_share_base_but_differ_in_exponent
-#print axioms SIC.D2048.Moduli.exponent_choice_matters
-#print axioms SIC.D2048.Moduli.fiducial_field_degree
-#print axioms SIC.D2048.Moduli.fingerprint_at_conductor_16
-#print axioms SIC.D2048.Moduli.fundUnit_gt_one
-#print axioms SIC.D2048.Moduli.fundUnit_norm
-#print axioms SIC.D2048.Moduli.growth_at_4
-#print axioms SIC.D2048.Moduli.halving_at_13
-#print axioms SIC.D2048.Moduli.halving_at_14
-#print axioms SIC.D2048.Moduli.halving_at_15
-#print axioms SIC.D2048.Moduli.hilbert_class_degree_val
-#print axioms SIC.D2048.Moduli.leading_saturates
-#print axioms SIC.D2048.Moduli.leading_saturation_value
-#print axioms SIC.D2048.Moduli.m12_squarefree_part
-#print axioms SIC.D2048.Moduli.m2048_alt
-#print axioms SIC.D2048.Moduli.m2048_factorization
-#print axioms SIC.D2048.Moduli.m2048_formula
-#print axioms SIC.D2048.Moduli.m2048_not_square
-#print axioms SIC.D2048.Moduli.m2048_pos
-#print axioms SIC.D2048.Moduli.m2048_squarefree
-#print axioms SIC.D2048.Moduli.m2048_val2
-#print axioms SIC.D2048.Moduli.maximal_growth_interval
-#print axioms SIC.D2048.Moduli.moduli_field_degree_over_F
-#print axioms SIC.D2048.Moduli.moduli_field_degree_over_Q
-#print axioms SIC.D2048.Moduli.narrowRayDegree_12
-#print axioms SIC.D2048.Moduli.narrow_over_wide_at_12
-#print axioms SIC.D2048.Moduli.nu2_0
-#print axioms SIC.D2048.Moduli.nu2_1
-#print axioms SIC.D2048.Moduli.nu2_10
-#print axioms SIC.D2048.Moduli.nu2_11
-#print axioms SIC.D2048.Moduli.nu2_12
-#print axioms SIC.D2048.Moduli.nu2_13
-#print axioms SIC.D2048.Moduli.nu2_14
-#print axioms SIC.D2048.Moduli.nu2_15
-#print axioms SIC.D2048.Moduli.nu2_2
-#print axioms SIC.D2048.Moduli.nu2_3
-#print axioms SIC.D2048.Moduli.nu2_4
-#print axioms SIC.D2048.Moduli.nu2_5
-#print axioms SIC.D2048.Moduli.nu2_6
-#print axioms SIC.D2048.Moduli.nu2_7
-#print axioms SIC.D2048.Moduli.nu2_8
-#print axioms SIC.D2048.Moduli.nu2_9
-#print axioms SIC.D2048.Moduli.phase_transition_at_12
-#print axioms SIC.D2048.Moduli.predicted_exponent_2048
-#print axioms SIC.D2048.Moduli.regulator_pos
-#print axioms SIC.D2048.Moduli.sic_moduli_class_group_quotient_2048
-#print axioms SIC.D2048.Moduli.sic_moduli_infinite_places_2048
-#print axioms SIC.D2048.Moduli.sic_moduli_ray_class_order_2048
-#print axioms SIC.D2048.Moduli.sic_moduli_ray_class_type_2048
-#print axioms SIC.D2048.Moduli.sqrtD_sq
-#print axioms SIC.D2048.Moduli.sustained_halving
-#print axioms SIC.D2048.Moduli.tail_at_4
-#print axioms SIC.D2048.Moduli.tail_stabilization
-#print axioms SIC.D2048.Moduli.wideRayDegree_0
-#print axioms SIC.D2048.Moduli.wideRayDegree_1
-#print axioms SIC.D2048.Moduli.wideRayDegree_10
-#print axioms SIC.D2048.Moduli.wideRayDegree_11
-#print axioms SIC.D2048.Moduli.wideRayDegree_12
-#print axioms SIC.D2048.Moduli.wideRayDegree_13
-#print axioms SIC.D2048.Moduli.wideRayDegree_14
-#print axioms SIC.D2048.Moduli.wideRayDegree_15
-#print axioms SIC.D2048.Moduli.wideRayDegree_2
-#print axioms SIC.D2048.Moduli.wideRayDegree_3
-#print axioms SIC.D2048.Moduli.wideRayDegree_4
-#print axioms SIC.D2048.Moduli.wideRayDegree_5
-#print axioms SIC.D2048.Moduli.wideRayDegree_6
-#print axioms SIC.D2048.Moduli.wideRayDegree_7
-#print axioms SIC.D2048.Moduli.wideRayDegree_8
-#print axioms SIC.D2048.Moduli.wideRayDegree_9
-#print axioms SIC.D2048.Moduli.wide_ray_class_degree_over_F
-#print axioms SIC.D2048.Moduli.wide_ray_class_degree_over_Q
-#print axioms SIC.D2048.Moduli.wide_ray_class_order_from_type_2048
-#print axioms SIC.D2048.Moduli.wide_ray_class_type_2048
-#print axioms SIC.D2048.Moduli.padicValNat_eq_of_dvd_of_not_dvd

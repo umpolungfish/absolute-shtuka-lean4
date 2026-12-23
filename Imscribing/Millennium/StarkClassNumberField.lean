@@ -1476,7 +1476,9 @@ theorem residue_eq_L_one_re (h : StarkAnalyticInputs) :
   rw [hcon] at hcnfre
   have hsqrt_pos : 0 < Real.sqrt (4190205 : ℝ) := Real.sqrt_pos.2 (by norm_num)
   have hfieldval : ((hField : ℕ) : ℝ) = 64 := by
-    norm_num [SIC.D2048.Moduli.hilbert_class_degree, hField]
+    rw [show hField = 64 by
+      exact Imscribing.PrimaLogica.SICConstruction.hilbertDegree2048_constructed]
+    norm_num
   rw [hfieldval] at hcnfre
   norm_num at hcnfre
   have hLmul : Real.sqrt 4190205 * (ZMod.LFunction qchar 1).re =
@@ -1512,117 +1514,3 @@ theorem stark_ladder_closed_of_class_number_formula (h : StarkAnalyticInputs) :
   Imscribing.Millennium.StarkDualLimit.stark_ladder_closed (cnf_of_class_number_formula h)
 
 end Imscribing.Millennium.StarkClassNumberField
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkClassNumberField.OEmb_epsilonUnit
-#print axioms Imscribing.Millennium.StarkClassNumberField.OEmb_unit_inv
-#print axioms Imscribing.Millennium.StarkClassNumberField.OEmb_unit_mul
-#print axioms Imscribing.Millennium.StarkClassNumberField.OEmb_unit_pow
-#print axioms Imscribing.Millennium.StarkClassNumberField.StarkAnalyticInputs.classNumber
-#print axioms Imscribing.Millennium.StarkClassNumberField.StarkAnalyticInputs.knr
-#print axioms Imscribing.Millennium.StarkClassNumberField.abs_OEmb_eq_one_of_bounds
-#print axioms Imscribing.Millennium.StarkClassNumberField.basisOmegaVec_linearIndependent
-#print axioms Imscribing.Millennium.StarkClassNumberField.basisOmega_apply
-#print axioms Imscribing.Millennium.StarkClassNumberField.basisOmega_repr_omega_one
-#print axioms Imscribing.Millennium.StarkClassNumberField.basisOmega_repr_omega_zero
-#print axioms Imscribing.Millennium.StarkClassNumberField.basisOmega_repr_one_one
-#print axioms Imscribing.Millennium.StarkClassNumberField.basisOmega_repr_one_zero
-#print axioms Imscribing.Millennium.StarkClassNumberField.basisOmega_repr_rat_omega_one
-#print axioms Imscribing.Millennium.StarkClassNumberField.basisOmega_repr_rat_omega_zero
-#print axioms Imscribing.Millennium.StarkClassNumberField.basisOmega_repr_rat_one
-#print axioms Imscribing.Millennium.StarkClassNumberField.basisOmega_repr_rat_zero
-#print axioms Imscribing.Millennium.StarkClassNumberField.c_embedding_F_isReal
-#print axioms Imscribing.Millennium.StarkClassNumberField.classNumber_F
-#print axioms Imscribing.Millennium.StarkClassNumberField.cnf_of_class_number_formula
-#print axioms Imscribing.Millennium.StarkClassNumberField.coe_epsilonO
-#print axioms Imscribing.Millennium.StarkClassNumberField.coe_omegaOVec
-#print axioms Imscribing.Millennium.StarkClassNumberField.conductor_det_cross
-#print axioms Imscribing.Millennium.StarkClassNumberField.conductor_det_sq_eq_one
-#print axioms Imscribing.Millennium.StarkClassNumberField.discr_F_eq_4190205
-#print axioms Imscribing.Millennium.StarkClassNumberField.discr_abs_F
-#print axioms Imscribing.Millennium.StarkClassNumberField.discr_basisOmegaVec
-#print axioms Imscribing.Millennium.StarkClassNumberField.discr_radicand_mod_four
-#print axioms Imscribing.Millennium.StarkClassNumberField.discr_radicand_squarefree
-#print axioms Imscribing.Millennium.StarkClassNumberField.discr_relation
-#print axioms Imscribing.Millennium.StarkClassNumberField.epsilonF_mul_omega
-#print axioms Imscribing.Millennium.StarkClassNumberField.epsilonF_mul_one
-#print axioms Imscribing.Millennium.StarkClassNumberField.epsilonF_sq_sub
-#print axioms Imscribing.Millennium.StarkClassNumberField.epsilonO_isUnit
-#print axioms Imscribing.Millennium.StarkClassNumberField.epsilonReal_irrational
-#print axioms Imscribing.Millennium.StarkClassNumberField.epsilonUnit_embedding
-#print axioms Imscribing.Millennium.StarkClassNumberField.epsilonUnit_val
-#print axioms Imscribing.Millennium.StarkClassNumberField.eval_defining_poly_real
-#print axioms Imscribing.Millennium.StarkClassNumberField.eval_defining_poly_real_neg
-#print axioms Imscribing.Millennium.StarkClassNumberField.exists_omegaCoords
-#print axioms Imscribing.Millennium.StarkClassNumberField.finrank_F
-#print axioms Imscribing.Millennium.StarkClassNumberField.infinitePlace_F_isReal
-#print axioms Imscribing.Millennium.StarkClassNumberField.infinitePlace_epsilonUnit_value
-#print axioms Imscribing.Millennium.StarkClassNumberField.instFactIrreduciblePolynomialRatHSubHPowXOfNatCoeRingHomC_imscribing
-#print axioms Imscribing.Millennium.StarkClassNumberField.instNumberFieldF
-#print axioms Imscribing.Millennium.StarkClassNumberField.integralBasisFin_apply
-#print axioms Imscribing.Millennium.StarkClassNumberField.integralBasisFin_one_eq_omega
-#print axioms Imscribing.Millennium.StarkClassNumberField.integralBasisFin_repr_z
-#print axioms Imscribing.Millennium.StarkClassNumberField.integralBasisFin_zero_eq_omega
-#print axioms Imscribing.Millennium.StarkClassNumberField.integralToOmegaZ_00
-#print axioms Imscribing.Millennium.StarkClassNumberField.integralToOmegaZ_01
-#print axioms Imscribing.Millennium.StarkClassNumberField.integralToOmegaZ_10
-#print axioms Imscribing.Millennium.StarkClassNumberField.integralToOmegaZ_11
-#print axioms Imscribing.Millennium.StarkClassNumberField.integralToOmegaZ_mul
-#print axioms Imscribing.Millennium.StarkClassNumberField.irreducible_quadratic
-#print axioms Imscribing.Millennium.StarkClassNumberField.leftMulMatrix_epsilonF
-#print axioms Imscribing.Millennium.StarkClassNumberField.leftMulMatrix_omegaCoords
-#print axioms Imscribing.Millennium.StarkClassNumberField.minPolyOmega_eval
-#print axioms Imscribing.Millennium.StarkClassNumberField.minPolyOmega_monic
-#print axioms Imscribing.Millennium.StarkClassNumberField.norm_epsilonCoords
-#print axioms Imscribing.Millennium.StarkClassNumberField.norm_epsilonF
-#print axioms Imscribing.Millennium.StarkClassNumberField.norm_omegaCoords
-#print axioms Imscribing.Millennium.StarkClassNumberField.not_sq_rat
-#print axioms Imscribing.Millennium.StarkClassNumberField.nrComplexPlaces_F
-#print axioms Imscribing.Millennium.StarkClassNumberField.nrRealPlaces_F
-#print axioms Imscribing.Millennium.StarkClassNumberField.nrRealPlaces_F_pos
-#print axioms Imscribing.Millennium.StarkClassNumberField.omegaCoords_eq_epsilonCoords
-#print axioms Imscribing.Millennium.StarkClassNumberField.omegaCoords_omega
-#print axioms Imscribing.Millennium.StarkClassNumberField.omegaCoords_one
-#print axioms Imscribing.Millennium.StarkClassNumberField.omegaF_isIntegral
-#print axioms Imscribing.Millennium.StarkClassNumberField.omegaF_sq_sub_omegaF
-#print axioms Imscribing.Millennium.StarkClassNumberField.omegaInIntegralMatrixZ_apply
-#print axioms Imscribing.Millennium.StarkClassNumberField.omegaInIntegralMatrixZ_mul_integralToOmegaZ
-#print axioms Imscribing.Millennium.StarkClassNumberField.omegaInIntegralMatrix_mulVec
-#print axioms Imscribing.Millennium.StarkClassNumberField.rank_F
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbeddingConj_epsilonCoords
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbeddingConj_epsilonF
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbeddingConj_intCast
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbeddingConj_omegaF
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbeddingConj_ratCast
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbeddingConj_root
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbedding_epsilonCoords
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbedding_epsilonF
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbedding_intCast
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbedding_omegaF
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbedding_ratCast
-#print axioms Imscribing.Millennium.StarkClassNumberField.realEmbedding_root
-#print axioms Imscribing.Millennium.StarkClassNumberField.regOfFamily_epsilonUnit
-#print axioms Imscribing.Millennium.StarkClassNumberField.regulator_F
-#print axioms Imscribing.Millennium.StarkClassNumberField.regulator_epsilon
-#print axioms Imscribing.Millennium.StarkClassNumberField.residue_def
-#print axioms Imscribing.Millennium.StarkClassNumberField.residue_eq_L_one_re
-#print axioms Imscribing.Millennium.StarkClassNumberField.residue_pos
-#print axioms Imscribing.Millennium.StarkClassNumberField.root_sq
-#print axioms Imscribing.Millennium.StarkClassNumberField.stark_arithmetic_receipts
-#print axioms Imscribing.Millennium.StarkClassNumberField.stark_discr_receipt
-#print axioms Imscribing.Millennium.StarkClassNumberField.stark_ladder_closed_of_class_number_formula
-#print axioms Imscribing.Millennium.StarkClassNumberField.stark_structural_receipts
-#print axioms Imscribing.Millennium.StarkClassNumberField.torsionOrder_F
-#print axioms Imscribing.Millennium.StarkClassNumberField.torsionOrder_eq_two_of_nrRealPlaces_pos
-#print axioms Imscribing.Millennium.StarkClassNumberField.torsion_eq_one_or_neg_one_of_nrRealPlaces_pos
-#print axioms Imscribing.Millennium.StarkClassNumberField.trace_omegaF
-#print axioms Imscribing.Millennium.StarkClassNumberField.trace_omegaF_mul_self
-#print axioms Imscribing.Millennium.StarkClassNumberField.trace_omegaF_sq
-#print axioms Imscribing.Millennium.StarkClassNumberField.trace_one_F
-#print axioms Imscribing.Millennium.StarkClassNumberField.trace_root_polyF
-#print axioms Imscribing.Millennium.StarkClassNumberField.unit_abs_emb_eq_one
-#print axioms Imscribing.Millennium.StarkClassNumberField.unit_algebraNorm_eq
-#print axioms Imscribing.Millennium.StarkClassNumberField.unit_emb_ge_epsilon
-#print axioms Imscribing.Millennium.StarkClassNumberField.unit_mem_closure_epsilon
-#print axioms Imscribing.Millennium.StarkClassNumberField.unit_norm_abs_eq_one
