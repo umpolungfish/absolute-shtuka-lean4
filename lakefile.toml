@@ -80,6 +80,7 @@ globs = [
   "Imscribing.ShtukaCore.Figure8ParitySheet",
   "Imscribing.ShtukaCore.ValidationAppendix",
   "Imscribing.Shtuka.AbsoluteShtuka",
+  "Imscribing.Shtuka.AbsoluteShtukaFormal",
   "Imscribing.Shtuka.ScholzeShtuka",
   "Imscribing.Shtuka.ScholzeShtukaSpecZ",
   "Imscribing.Shtuka.ScholzePerfectoidAInf",
