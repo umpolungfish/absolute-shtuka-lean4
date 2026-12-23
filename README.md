@@ -39,6 +39,7 @@ winding is `2π`), so winding invariants are exact integers.
 | `Imscribing.Shtuka.AbsoluteShtukaTower` | 4906 | Arithmetic engine: Belnap semantics, the `Sixteen3` informational walk, the Stark subfield tower at `d = 2048` (`ksGen² = 4190205`, conductor legs `[5, 409, 3, 683]`), adelic reciprocity flow, Weyl–Heisenberg orbit. |
 | `Imscribing.Shtuka.AbsoluteShtukaGlue` | 636 | The glue: identifies `TruthVal` with `BelnapVal` (preserving negation, truth meet, information join, designatedness), builds the tower-indexed master system, and bridges the primal-sheaf carrier to the Tower `Sixteen3` walk. |
 | `Imscribing.Shtuka.AbsoluteShtuka` | 269 | Unified CL8NK/EP readout of the 30-entry catalog complex: exact 12-glyph tuples, FP/EP promoted atoms, distances, and the native operator/topology realization. |
+| `Imscribing.Shtuka.AbsoluteShtukaFormal` | 302 | Canonical formalization with four realized faces (Grammar, Register, Catalog, Carrier) plus the topological winding bridge. No `sorry`, no new axioms. |
 
 Two structural notes:
 
