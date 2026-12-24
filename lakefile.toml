@@ -293,7 +293,6 @@ globs = [
   "Imscribing.YangMills.WilsonLattice4D",
   "Imscribing.YangMills.YMFock",
   "Imscribing",
-  "Imscribing.+",
 ]
 
 [[lean_lib]]

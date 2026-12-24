@@ -14,6 +14,21 @@ namespace Hilbert12MathlibBridge
 
 open NumberField
 
+/-- The idele group of a number field, realized as units of its adele ring. -/
+abbrev IdeleGroup (K : Type*) [Field K] [NumberField K] :=
+  (NumberField.AdeleRing (NumberField.RingOfIntegers K) K)ˣ
+
+/-- The diagonal image of Kˣ inside the idele group. -/
+def principalIdeles (K : Type*) [Field K] [NumberField K] :
+    Subgroup (IdeleGroup K) :=
+  (Units.map
+    ((algebraMap K
+      (NumberField.AdeleRing (NumberField.RingOfIntegers K) K)).toMonoidHom)).range
+
+/-- The idele class group: ideles modulo principal ideles. -/
+abbrev IdeleClassGroup (K : Type*) [Field K] [NumberField K] :=
+  IdeleGroup K ⧸ principalIdeles K
+
 /-- Explicit analytic-arithmetic generating package over an arbitrary number field K. -/
 structure SpecZShtukaData (K : Type*) [Field K] [NumberField K] where
   /-- Integral moduli (finite ideal × real infinite place sign condition). -/

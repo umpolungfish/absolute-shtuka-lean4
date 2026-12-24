@@ -109,3 +109,84 @@ theorem weldedGap_gt_bound (Δ : ℝ) (hΔ : 0 < Δ) :
 end
 
 end Uroboraeus.YangMills
+
+namespace Imscribing.YangMills.SpectralWeld
+
+noncomputable section
+
+abbrev kappa : ℝ := Uroboraeus.YangMills.kappa
+
+abbrev q4D : ℝ := Uroboraeus.YangMills.q4D
+
+abbrev spectralBlockSteps (Δ : ℝ) : ℕ := Uroboraeus.YangMills.spectralBlockSteps Δ
+
+theorem spectralBlockSteps_pos (Δ : ℝ) : 0 < spectralBlockSteps Δ :=
+  Uroboraeus.YangMills.spectralBlockSteps_pos Δ
+
+abbrev weldedSpectralGap (Δ : ℝ) : ℝ := Uroboraeus.YangMills.weldedGap Δ
+
+theorem weldedSpectralGap_pos (Δ : ℝ) : 0 < weldedSpectralGap Δ :=
+  div_pos Uroboraeus.YangMills.kappa_pos
+    (by exact_mod_cast Uroboraeus.YangMills.spectralBlockSteps_pos Δ)
+
+theorem weldedSpectralGap_lt {Δ : ℝ} (hΔ : 0 < Δ) : weldedSpectralGap Δ < Δ :=
+  Uroboraeus.YangMills.weldedGap_lt_self Δ hΔ
+
+theorem weldedSpectralGap_uniform_lower {Δ₀ Δ : ℝ} (hΔ₀ : 0 < Δ₀) (hle : Δ₀ ≤ Δ) :
+    weldedSpectralGap Δ₀ ≤ weldedSpectralGap Δ := by
+  have hdiv : Uroboraeus.YangMills.kappa / Δ ≤ Uroboraeus.YangMills.kappa / Δ₀ :=
+    div_le_div_of_nonneg_left Uroboraeus.YangMills.kappa_pos.le hΔ₀ hle
+  have hceil : ⌈Uroboraeus.YangMills.kappa / Δ⌉ ≤ ⌈Uroboraeus.YangMills.kappa / Δ₀⌉ :=
+    Int.ceil_mono hdiv
+  have hsteps : Uroboraeus.YangMills.spectralBlockSteps Δ ≤
+      Uroboraeus.YangMills.spectralBlockSteps Δ₀ := by
+    unfold Uroboraeus.YangMills.spectralBlockSteps
+    omega
+  show Uroboraeus.YangMills.kappa / (Uroboraeus.YangMills.spectralBlockSteps Δ₀ : ℝ) ≤
+       Uroboraeus.YangMills.kappa / (Uroboraeus.YangMills.spectralBlockSteps Δ : ℝ)
+  apply div_le_div_of_nonneg_left Uroboraeus.YangMills.kappa_pos.le
+  · exact_mod_cast Uroboraeus.YangMills.spectralBlockSteps_pos Δ
+  · exact_mod_cast hsteps
+
+theorem exp_neg_kappa_eq_q4D : Real.exp (-kappa) = q4D := rfl
+
+theorem spectral_block_contraction {Δ : ℝ} (hΔ : 0 < Δ) :
+    (Real.exp (-Δ)) ^ (spectralBlockSteps Δ) < q4D := by
+  have hb := (Uroboraeus.YangMills.spectralBlockSteps_bounds Δ hΔ).1
+  have hpos : (0 : ℝ) < (spectralBlockSteps Δ : ℝ) := by
+    exact_mod_cast spectralBlockSteps_pos Δ
+  have h1 : Uroboraeus.YangMills.kappa / Δ < (spectralBlockSteps Δ : ℝ) := by
+    linarith [hb, hpos]
+  have hlt : Uroboraeus.YangMills.kappa < Δ * (spectralBlockSteps Δ : ℝ) := by
+    have h2 := (div_lt_iff₀ hΔ).mp h1
+    rwa [mul_comm (spectralBlockSteps Δ : ℝ) Δ] at h2
+  have hexp : Real.exp (-(Δ * (spectralBlockSteps Δ : ℝ))) <
+      Real.exp (-Uroboraeus.YangMills.kappa) :=
+    Real.exp_lt_exp.mpr (by linarith [hlt])
+  have hpow : (Real.exp (-Δ)) ^ (spectralBlockSteps Δ) =
+      Real.exp (-(Δ * (spectralBlockSteps Δ : ℝ))) := by
+    rw [← Real.exp_nat_mul]
+    congr 1
+    push_cast
+    ring
+  rw [hpow]
+  exact hexp
+
+def dobrushinAlpha (β : ℝ) : ℝ := 18 * (1 - Real.exp (-12 * β))
+
+theorem dobrushinAlpha_lt_one_of_bound {β : ℝ} (hβ : β < Real.log (18 / 17) / 12) :
+    dobrushinAlpha β < 1 := by
+  have h12 : 12 * β < Real.log (18 / 17) := by linarith [hβ]
+  have hlt : -(Real.log (18 / 17)) < -12 * β := by linarith [h12]
+  have h2 : Real.exp (-(Real.log (18 / 17))) < Real.exp (-12 * β) :=
+    Real.exp_lt_exp.mpr hlt
+  have h3 : Real.exp (-(Real.log (18 / 17))) = 17 / 18 := by
+    rw [Real.exp_neg, Real.exp_log (by norm_num : (0 : ℝ) < 18 / 17)]
+    norm_num
+  rw [h3] at h2
+  unfold dobrushinAlpha
+  linarith [h2]
+
+end
+
+end Imscribing.YangMills.SpectralWeld

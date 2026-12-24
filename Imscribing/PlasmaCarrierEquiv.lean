@@ -1,12 +1,13 @@
 -- Imscribing/PlasmaCarrierEquiv.lean
-import Init.Paraconsistent
+import Imscribing.Init.Paraconsistent
 import Imscribing.PlasmaShtukaBridge
 
 namespace Imscribing.PlasmaCarrier
 
-open PlasmaShtuka Imscribing.PlasmaBridge
+open PlasmaShtuka Imscribing.PlasmaBridge Paraconsistent
 
-enable_trilattice
+/-- Constructor from the four membership lanes, in `N, T, F, B` order. -/
+def mkSixteen3 (n t f b : Bool) : Sixteen3 := ⟨n, t, f, b⟩
 
 open Lean
 
@@ -20,12 +21,12 @@ def sixteen3ToPowerset4 (x : Sixteen3) : Powerset 4 := fun i =>
 
 /-- Project `Powerset 4` back to `Sixteen3`. -/
 def powerset4ToSixteen3 (p : Powerset 4) : Sixteen3 :=
-  Sixteen3.ofBelnap (p ⟨0, by decide⟩) (p ⟨1, by decide⟩) (p ⟨2, by decide⟩)
+  mkSixteen3 (p ⟨0, by decide⟩) (p ⟨1, by decide⟩) (p ⟨2, by decide⟩)
     (p ⟨3, by decide⟩)
 
 /-- Lane-wise union on `Sixteen3`: the composite transition of the carrier cocycle. -/
 def sixteen3LaneUnion (x z : Sixteen3) : Sixteen3 :=
-  Sixteen3.ofBelnap (x.hasN || z.hasN) (x.hasT || z.hasT) (x.hasF || z.hasF)
+  mkSixteen3 (x.hasN || z.hasN) (x.hasT || z.hasT) (x.hasF || z.hasF)
     (x.hasB || z.hasB)
 
 /-- `v < 4` splits into the four lane values. Binary search on `Nat.lt_or_ge`;
@@ -71,14 +72,14 @@ theorem sixteen3EquivPowerset4_right_inv (p : Powerset 4) (i : Fin 4) :
 
 /-- The sixteen canonical `Sixteen3` masks. -/
 def sixteen3Masks : List Sixteen3 :=
-  [Sixteen3.ofBelnap false false false false, Sixteen3.ofBelnap true false false false,
-   Sixteen3.ofBelnap false true false false, Sixteen3.ofBelnap true true false false,
-   Sixteen3.ofBelnap false false true false, Sixteen3.ofBelnap true false true false,
-   Sixteen3.ofBelnap false true true false, Sixteen3.ofBelnap true true true false,
-   Sixteen3.ofBelnap false false false true, Sixteen3.ofBelnap true false false true,
-   Sixteen3.ofBelnap false true false true, Sixteen3.ofBelnap true true false true,
-   Sixteen3.ofBelnap false false true true, Sixteen3.ofBelnap true false true true,
-   Sixteen3.ofBelnap false true true true, Sixteen3.ofBelnap true true true true]
+  [mkSixteen3 false false false false, mkSixteen3 true false false false,
+   mkSixteen3 false true false false, mkSixteen3 true true false false,
+   mkSixteen3 false false true false, mkSixteen3 true false true false,
+   mkSixteen3 false true true false, mkSixteen3 true true true false,
+   mkSixteen3 false false false true, mkSixteen3 true false false true,
+   mkSixteen3 false true false true, mkSixteen3 true true false true,
+   mkSixteen3 false false true true, mkSixteen3 true false true true,
+   mkSixteen3 false true true true, mkSixteen3 true true true true]
 
 theorem sixteen3Masks_length : sixteen3Masks.length = 16 := rfl
 

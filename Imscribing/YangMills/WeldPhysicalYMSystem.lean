@@ -1,3 +1,4 @@
+
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.Prod
@@ -58,7 +59,12 @@ theorem weldStepsSpectral_contraction {Δ : ℝ} (hΔ : 0 < Δ) :
 /-- The trilattice certificate and the spectral-weld constant coincide:
     both are `(27/52)² = 729/2704`. -/
 theorem q4D_bridge : q_4D = Imscribing.YangMills.SpectralWeld.q4D := by
-  norm_num [q_4D, Imscribing.YangMills.SpectralWeld.q4D]
+  unfold q_4D
+  show (729 / 2704 : ℝ) = Real.exp (-(2 * Real.log (52 / 27)))
+  rw [show (-(2 * Real.log (52 / 27)) : ℝ) = ((2 : ℕ) : ℝ) * (-(Real.log (52 / 27))) by
+        push_cast; ring,
+    Real.exp_nat_mul, Real.exp_neg, Real.exp_log (by norm_num : (0 : ℝ) < 52 / 27)]
+  norm_num
 
 /-- `weldStepsSpectral_contraction` stated against the trilattice certificate
     `q_4D` directly. -/
@@ -604,3 +610,17 @@ theorem dobrushinAlpha_lt_one {β : ℝ} (hβ : β < Real.log (18 / 17) / 12) :
 end SpectralSwap
 
 end Imscribing.YangMills.Weld
+
+#print axioms Imscribing.YangMills.Weld.weldStepsSpectral_pos
+#print axioms Imscribing.YangMills.Weld.weldStepsSpectral_contraction
+#print axioms Imscribing.YangMills.Weld.q4D_bridge
+#print axioms Imscribing.YangMills.Weld.weldStepsSpectral_contraction_q
+#print axioms Imscribing.YangMills.Weld.doobKernel_pos
+#print axioms Imscribing.YangMills.Weld.doobKernel_symm
+#print axioms Imscribing.YangMills.Weld.doobKernel_meas
+#print axioms Imscribing.YangMills.Weld.doobKernel_bound_hi
+#print axioms Imscribing.YangMills.Weld.weld_mass_gap_spectral
+#print axioms Imscribing.YangMills.Weld.weld_mass_gap_spectral_uniform
+#print axioms Imscribing.YangMills.Weld.weld_blocked_decay_spectral
+#print axioms Imscribing.YangMills.Weld.perpOp_blocked_decay
+#print axioms Imscribing.YangMills.Weld.dobrushinAlpha_lt_one

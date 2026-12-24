@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Ring
+
 /-!
 # Numbers as Composed of Plasma Tensors
 Pure Lean 4 (`Init`-only) formalization of:
@@ -13,6 +15,14 @@ Pure Lean 4 (`Init`-only) formalization of:
 
 namespace NumbersAsPlasmaTensors
 
+private theorem congrArg₂ {α β γ : Type} (f : α → β → γ) {x x' : α} {y y' : β}
+    (hx : x = x') (hy : y = y') : f x y = f x' y' := by rw [hx, hy]
+
+private theorem congrArg₄ {α β γ δ ε : Type} (f : α → β → γ → δ → ε)
+    {a a' : α} {b b' : β} {c c' : γ} {d d' : δ}
+    (ha : a = a') (hb : b = b') (hc : c = c') (hd : d = d') :
+    f a b c d = f a' b' c' d' := by rw [ha, hb, hc, hd]
+
 /-! ## 1. Integer Algebra & Gaussian Integers `ℤ[i]` -/
 
 private theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by
@@ -26,31 +36,14 @@ private theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by
     exact Int.mul_nonneg hn hn
 
 private theorem int_sq_pos_of_ne_zero (x : Int) (hx : x ≠ 0) : 1 ≤ x * x := by
-  if hp : 1 ≤ x then
-    have hk : x = (x - 1) + 1 := by omega
-    have hsq : x * x = (x - 1) * (x - 1) + (x - 1) + (x - 1) + 1 := by
-      rw [hk, Int.add_mul, Int.mul_add, Int.mul_add, Int.one_mul, Int.mul_one]
-      omega
-    have hnn := int_sq_nonneg (x - 1)
-    omega
-  else
-    have hneg : 1 ≤ -x := by omega
-    have hk : -x = (-x - 1) + 1 := by omega
-    have hsq0 : x * x = (-x) * (-x) := by
-      rw [Int.neg_mul, Int.mul_neg]; omega
-    have hsq : (-x) * (-x) = (-x - 1) * (-x - 1) + (-x - 1) + (-x - 1) + 1 := by
-      rw [hk, Int.add_mul, Int.mul_add, Int.mul_add, Int.one_mul, Int.mul_one]
-      omega
-    have hnn := int_sq_nonneg (-x - 1)
-    omega
+  have hnn := int_sq_nonneg x
+  have hne : x * x ≠ 0 := Int.mul_ne_zero hx hx
+  omega
 
 private theorem int_sub_sq (x y : Int) :
     (x - y) * (x - y) = x * x + y * y - x * y - x * y := by
-  have hsub : x - y = x + -y := by omega
-  rw [hsub, Int.add_mul, Int.mul_add, Int.mul_add, Int.neg_mul, Int.mul_neg, Int.mul_neg]
-  have hnn : -(-(y * y)) = y * y := by omega
   have hyx : y * x = x * y := Int.mul_comm y x
-  rw [hnn, hyx]
+  rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, hyx]
   omega
 
 private theorem int_add_sq (x y : Int) :
@@ -65,9 +58,7 @@ private theorem int_add_add_expand (x y u v : Int) :
 
 private theorem int_sub_mul_sub (x y u v : Int) :
     (x - y) * (u - v) = x * u - x * v - y * u + y * v := by
-  have h1 : x - y = x + -y := by omega
-  have h2 : u - v = u + -v := by omega
-  rw [h1, h2, Int.add_mul, Int.mul_add, Int.mul_add, Int.neg_mul, Int.mul_neg, Int.mul_neg]
+  rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
   omega
 
 private theorem mul4_mid (a b c d : Int) : (a * c) * (b * d) = (a * d) * (b * c) :=
@@ -94,13 +85,19 @@ private theorem int_sq_mod2 (a : Int) : (a * a) % 2 = a % 2 := by
   | inl h0 =>
     have ha : a = 2 * (a / 2) := by omega
     have hsq : a * a = 2 * ((a / 2) * (2 * (a / 2))) :=
-      calc a * a = (2 * (a / 2)) * (2 * (a / 2)) := by rw [ha]
+      calc a * a = (2 * (a / 2)) * (2 * (a / 2)) := by
+            conv =>
+              lhs
+              rw [ha]
         _ = 2 * ((a / 2) * (2 * (a / 2))) := Int.mul_assoc 2 (a / 2) (2 * (a / 2))
     rw [hsq]; omega
   | inr h1 =>
     have ha : a = 2 * (a / 2) + 1 := by omega
     have hsq : a * a = 2 * ((a / 2) * (2 * (a / 2))) + 2 * (a / 2) + (2 * (a / 2) + 1) :=
-      calc a * a = (2 * (a / 2) + 1) * (2 * (a / 2) + 1) := by rw [ha]
+      calc a * a = (2 * (a / 2) + 1) * (2 * (a / 2) + 1) := by
+            conv =>
+              lhs
+              rw [ha]
         _ = (2 * (a / 2)) * (2 * (a / 2) + 1) + 1 * (2 * (a / 2) + 1) := Int.add_mul _ _ _
         _ = ((2 * (a / 2)) * (2 * (a / 2)) + (2 * (a / 2)) * 1) + (2 * (a / 2) + 1) := by
           rw [Int.mul_add, Int.one_mul]
@@ -270,7 +267,9 @@ def unitCell : GradedMat where
   bound := by
     intro i j h
     cases h with
-    | inl hi => have hnot : ¬ (i = 0) := by omega; simp [hnot]
+    | inl hi =>
+      have hnot : ¬ (i = 0) := by omega
+      simp [hnot]
     | inr hj =>
       have hnot : ¬ (j = 0) := by omega
       by_cases hi0 : i = 0
@@ -483,12 +482,14 @@ theorem trace_kron (A B : GradedMat) :
           have hdm := div_mod_mul_add k B.dim j hj
           rw [dif_pos hlt, dif_pos hlt, dif_pos hbpos, hdm.1, hdm.2]
         rw [htail, sumRange_mul_left]
-    exact hgen A.dim (Nat.le_refl A.dim)
+    have hfinal := hgen A.dim (Nat.le_refl A.dim)
+    rw [hb0] at hfinal
+    exact hfinal
 
 theorem ofNat_dim (n : Nat) : (ofNat n).dim = n := by
   induction n with
   | zero => rfl
-  | succ n ih => simp [ofNat, directSum, ih]
+  | succ n ih => simp [ofNat, directSum, ih, unitCell]
 
 theorem ofNat_entry (n i j : Nat) :
     (ofNat n).entry i j =
@@ -497,32 +498,31 @@ theorem ofNat_entry (n i j : Nat) :
   induction n generalizing i j with
   | zero => simp [ofNat, vacuum]
   | succ n ih =>
-    simp only [ofNat, directSum, ofNat_dim, ih]
     by_cases hi : i < n
     · by_cases hj : j < n
       · have hi1 : i < n + 1 := by omega
         have hj1 : j < n + 1 := by omega
-        rw [dif_pos hi, dif_pos hj, dif_pos hi, dif_pos hj, dif_pos hi1, dif_pos hj1]
+        simp [ofNat, directSum, ofNat_dim, ih, hi, hj, hi1, hj1]
       · have hi1 : i < n + 1 := by omega
-        rw [dif_pos hi, dif_neg hj, dif_pos hi, dif_neg hj, dif_pos hi1]
         by_cases hj1 : j < n + 1
-        · rw [dif_pos hj1]
-          have hne : ¬ (i = j) := by omega
-          rw [if_neg hne]
-        · rw [dif_neg hj1]
+        · have hne : ¬ (i = j) := by omega
+          simp [ofNat, directSum, ofNat_dim, ih, hi, hj, hi1, hj1, hne]
+        · simp [ofNat, directSum, ofNat_dim, ih, hi, hj, hi1, hj1]
     · by_cases hi1 : i < n + 1
       · have hieq : i = n := by omega
         by_cases hj : j < n
         · have hj1 : j < n + 1 := by omega
           have hne : ¬ (i = j) := by omega
-          rw [dif_neg hi, dif_pos hi1, dif_pos hj, dif_pos hi1, dif_pos hj1, if_neg hne]
+          have hne2 : ¬ (n = j) := by omega
+          simp [ofNat, directSum, ofNat_dim, ih, hi, hj, hi1, hj1, hne, hne2, hieq]
         · by_cases hj1 : j < n + 1
           · have hjeq : j = n := by omega
             have hij : i = j := by omega
-            rw [dif_neg hi, dif_pos hi1, dif_neg hj, dif_pos hj1, dif_pos hi1, dif_pos hj1, if_pos hij]
-            simp [unitCell, hieq, hjeq]
-          · rw [dif_neg hi, dif_pos hi1, dif_neg hj, dif_neg hj1, dif_pos hi1, dif_neg hj1]
-      · rw [dif_neg hi, dif_neg hi1, dif_neg hi1]
+            simp [ofNat, directSum, ofNat_dim, ih, unitCell, hi, hj, hi1, hj1, hieq, hjeq, hij]
+          · have hne0 : ¬ (j - n = 0) := by omega
+            simp [ofNat, directSum, ofNat_dim, ih, unitCell, hi, hj, hi1, hj1, hieq, hne0]
+      · have hne0 : ¬ (i - n = 0) := by omega
+        simp [ofNat, directSum, ofNat_dim, ih, unitCell, hi, hi1, hne0]
 
 theorem ofNat_trace (n : Nat) : trace (ofNat n) = ⟨(n : Int), 0⟩ := by
   induction n with
@@ -532,7 +532,6 @@ theorem ofNat_trace (n : Nat) : trace (ofNat n) = ⟨(n : Int), 0⟩ := by
     have htr : trace unitCell = GaussInt.one := rfl
     rw [htr]
     simp [GaussInt.add, GaussInt.one]
-    omega
 
 /-- **Addition of natural numbers IS direct sum of plasma tensors**: `ofNat m ⊕ ofNat n = ofNat (m + n)`. -/
 theorem ofNat_directSum (m n : Nat) :
@@ -545,30 +544,27 @@ theorem ofNat_directSum (m n : Nat) :
     · by_cases hj : j < m
       · have hi2 : i < m + n := by omega
         have hj2 : j < m + n := by omega
-        rw [dif_pos hi, dif_pos hj, dif_pos hi, dif_pos hj, dif_pos hi2, dif_pos hj2]
+        simp [hi, hj, hi2, hj2]
       · have hi2 : i < m + n := by omega
-        rw [dif_pos hi, dif_neg hj, dif_pos hi2]
         by_cases hj2 : j < m + n
         · have hne : ¬ (i = j) := by omega
-          rw [dif_pos hj2, if_neg hne]
-        · rw [dif_neg hj2]
+          simp [hi, hj, hi2, hj2, hne]
+        · simp [hi, hj, hi2, hj2]
     · by_cases hi2 : i < m + n
       · by_cases hj : j < m
         · have hj2 : j < m + n := by omega
           have hne : ¬ (i = j) := by omega
-          rw [dif_neg hi, dif_pos hi2, dif_pos hj, dif_pos hi2, dif_pos hj2, if_neg hne]
+          simp [hi, hj, hi2, hj2, hne]
         · by_cases hj2 : j < m + n
           · have him : i - m < n := by omega
             have hjm : j - m < n := by omega
-            rw [dif_neg hi, dif_pos hi2, dif_neg hj, dif_pos hj2,
-                dif_pos him, dif_pos hjm, dif_pos hi2, dif_pos hj2]
             by_cases hij : i = j
             · have hsub : i - m = j - m := by omega
-              rw [if_pos hsub, if_pos hij]
+              simp [hi, hj, hi2, hj2, him, hjm, hij, hsub]
             · have hsub : ¬ (i - m = j - m) := by omega
-              rw [if_neg hsub, if_neg hij]
-          · rw [dif_neg hi, dif_pos hi2, dif_neg hj, dif_neg hj2, dif_pos hi2, dif_neg hj2]
-      · rw [dif_neg hi, dif_neg hi2, dif_neg hi2]
+              simp [hi, hj, hi2, hj2, him, hjm, hij, hsub]
+          · simp [hi, hj, hi2, hj2]
+      · simp [hi, hi2]
 
 /-- **Multiplication of natural numbers IS Kronecker tensor product**: `ofNat m ⊗ ofNat n = ofNat (m * n)`. -/
 theorem ofNat_kron (m n : Nat) :
@@ -585,22 +581,19 @@ theorem ofNat_kron (m n : Nat) :
         have hjd : j / n < m := div_lt_of_lt_mul hj
         have him : i % n < n := Nat.mod_lt i hn
         have hjm : j % n < n := Nat.mod_lt j hn
-        rw [dif_pos hi, dif_pos hj, dif_pos hn,
-            dif_pos hid, dif_pos hjd, dif_pos him, dif_pos hjm, dif_pos hi, dif_pos hj]
         by_cases hij : i = j
-        · rw [hij, if_pos rfl, if_pos rfl, if_pos rfl, GaussInt.one_mul]
-        · rw [if_neg hij]
-          by_cases hd : i / n = j / n
+        · simp [hi, hj, hn, hid, hjd, him, hjm, hij, GaussInt.one_mul]
+        · by_cases hd : i / n = j / n
           · have hm : ¬ (i % n = j % n) := by
               intro heq
               apply hij
               have h1 := Nat.div_add_mod i n
               have h2 := Nat.div_add_mod j n
               rw [← h1, ← h2, hd, heq]
-            rw [if_pos hd, if_neg hm, GaussInt.mul_zero]
-          · rw [if_neg hd, GaussInt.zero_mul]
-      · rw [dif_pos hi, dif_neg hj, dif_pos hi, dif_neg hj]
-    · rw [dif_neg hi, dif_neg hi]
+            simp [hi, hj, hn, hid, hjd, him, hjm, hij, hd, hm, GaussInt.mul_zero]
+          · simp [hi, hj, hn, hid, hjd, him, hjm, hij, hd, GaussInt.zero_mul]
+      · simp [hi, hj]
+    · simp [hi]
 
 /-- Prime numbers correspond to Kronecker-irreducible plasma tensors (`dim ≥ 2`). -/
 def IsKronPrime (A : GradedMat) : Prop :=
@@ -631,7 +624,10 @@ end GradedMat
 /-! ## 3. Bulk-Boundary Entanglement, `SL₂(ℤ)` Braids, Yang–Baxter `R`-Matrix & Heisenberg Bridge -/
 
 structure Mat2 where
-  a00 : Int; a01 : Int; a10 : Int; a11 : Int
+  a00 : Int
+  a01 : Int
+  a10 : Int
+  a11 : Int
   deriving DecidableEq, Repr
 
 namespace Mat2
@@ -812,10 +808,25 @@ theorem number_addition_via_burau (n m : Int) :
   refine congrArg₄ Mat2.mk (by omega) (by omega) (by omega) (by omega)
 
 /-- `4 × 4` and `8 × 8` Bell/Ising Yang–Baxter `R`-matrix (`BRAID_TRANSCENDENCE`). -/
-structure Vec2 (α : Type) where v0 : α; v1 : α deriving DecidableEq, Repr
-structure Vec4 (α : Type) where v0 : α; v1 : α; v2 : α; v3 : α deriving DecidableEq, Repr
+structure Vec2 (α : Type) where
+  v0 : α
+  v1 : α
+  deriving DecidableEq, Repr
+structure Vec4 (α : Type) where
+  v0 : α
+  v1 : α
+  v2 : α
+  v3 : α
+  deriving DecidableEq, Repr
 structure Vec8 (α : Type) where
-  v0 : α; v1 : α; v2 : α; v3 : α; v4 : α; v5 : α; v6 : α; v7 : α
+  v0 : α
+  v1 : α
+  v2 : α
+  v3 : α
+  v4 : α
+  v5 : α
+  v6 : α
+  v7 : α
   deriving DecidableEq, Repr
 
 abbrev Mat4 := Vec4 (Vec4 Int)
@@ -906,10 +917,11 @@ def sub (f g : GaussPoly) : GaussPoly :=
   { coeff := fun k => GaussInt.sub (f.coeff k) (g.coeff k)
     finSupp := by
       cases f.finSupp with
-      | mk d1 hd1 =>
+      | intro d1 hd1 =>
         cases g.finSupp with
-        | mk d2 hd2 =>
+        | intro d2 hd2 =>
           refine ⟨Nat.max d1 d2, fun k hk => ?_⟩
+          show GaussInt.sub (f.coeff k) (g.coeff k) = GaussInt.zero
           rw [hd1 k (Nat.le_trans (Nat.le_max_left d1 d2) hk),
               hd2 k (Nat.le_trans (Nat.le_max_right d1 d2) hk)]
           rfl }
@@ -918,13 +930,17 @@ def scale (c : GaussInt) (f : GaussPoly) : GaussPoly :=
   { coeff := fun k => GaussInt.mul c (f.coeff k)
     finSupp := by
       cases f.finSupp with
-      | mk d hd => refine ⟨d, fun k hk => ?_⟩; rw [hd k hk]; simp [GaussInt.mul, GaussInt.zero] }
+      | intro d hd =>
+        refine ⟨d, fun k hk => ?_⟩
+        show GaussInt.mul c (f.coeff k) = GaussInt.zero
+        rw [hd k hk]
+        simp [GaussInt.mul, GaussInt.zero] }
 
 def X_op (f : GaussPoly) : GaussPoly :=
   { coeff := fun k => match k with | 0 => GaussInt.zero | m + 1 => f.coeff m
     finSupp := by
       cases f.finSupp with
-      | mk d hd =>
+      | intro d hd =>
         refine ⟨d + 1, fun k hk => ?_⟩
         cases k with | zero => rfl | succ m => exact hd m (by omega) }
 
@@ -932,8 +948,9 @@ def P_op (ℏ : Int) (f : GaussPoly) : GaussPoly :=
   { coeff := fun k => GaussInt.mul ⟨0, -ℏ * ((k : Int) + 1)⟩ (f.coeff (k + 1))
     finSupp := by
       cases f.finSupp with
-      | mk d hd =>
+      | intro d hd =>
         refine ⟨d, fun k hk => ?_⟩
+        show GaussInt.mul ⟨0, -ℏ * ((k : Int) + 1)⟩ (f.coeff (k + 1)) = GaussInt.zero
         rw [hd (k + 1) (by omega)]
         simp [GaussInt.mul, GaussInt.zero] }
 
@@ -955,17 +972,7 @@ theorem comm_X_P (ℏ : Int) (f : GaussPoly) :
     exact congrArg₂ GaussInt.mk hre him
   | succ m =>
     simp only [comm, sub, X_op, P_op, scale, GaussInt.sub, GaussInt.mul]
-    have hm : (((m + 1 : Nat) : Int) + 1) = ((m : Int) + 1) + 1 := by omega
-    rw [hm, Int.mul_add, Int.mul_one, Int.add_mul, Int.add_mul, Int.neg_mul, Int.neg_mul]
-    have hre :
-        (0 * (f.coeff (m + 1)).re - (-ℏ * ((m : Int) + 1)) * (f.coeff (m + 1)).im) -
-        (0 * (f.coeff (m + 1)).re - ((-ℏ * ((m : Int) + 1)) * (f.coeff (m + 1)).im + -(ℏ * (f.coeff (m + 1)).im))) =
-        0 * (f.coeff (m + 1)).re - ℏ * (f.coeff (m + 1)).im := by omega
-    have him :
-        (0 * (f.coeff (m + 1)).im + (-ℏ * ((m : Int) + 1)) * (f.coeff (m + 1)).re) -
-        (0 * (f.coeff (m + 1)).im + ((-ℏ * ((m : Int) + 1)) * (f.coeff (m + 1)).re + -(ℏ * (f.coeff (m + 1)).re))) =
-        0 * (f.coeff (m + 1)).im + ℏ * (f.coeff (m + 1)).re := by omega
-    exact congrArg₂ GaussInt.mk hre him
+    exact congrArg₂ GaussInt.mk (by push_cast; ring) (by push_cast; ring)
 
 theorem comm_X_P_nontrivial (ℏ : Int) (hℏ : ℏ ≠ 0) :
     comm X_op (P_op ℏ) (const GaussInt.one) ≠ zero := by
@@ -981,7 +988,10 @@ end GaussPoly
 /-! ## 4. `SIXTEEN_3` Re-entrant Trilattice & Kinetic Gating -/
 
 structure Sixteen3 where
-  hasT : Bool; hasF : Bool; hast : Bool; hasf : Bool
+  hasT : Bool
+  hasF : Bool
+  hast : Bool
+  hasf : Bool
   deriving DecidableEq, Repr
 
 namespace Sixteen3
@@ -1030,7 +1040,15 @@ theorem trilattice_system_axioms :
     (bothVal.hasT = true ∧ bothVal.hasF = true ∧ ¬ le_t bothVal falseVal) ∧
     (le_i voidVal falseVal ∧ ¬ le_t voidVal falseVal) ∧
     (le_t falseVal trueVal ∧ ¬ le_f falseVal trueVal) := by
-  decide
+  refine ⟨by decide, by decide, fun x => ?_, by decide, ?_, ?_, ?_⟩
+  · cases x with
+    | mk a b c d => cases a <;> cases b <;> cases c <;> cases d <;> rfl
+  · unfold le_t
+    decide
+  · unfold le_i le_t
+    decide
+  · unfold le_t le_f
+    decide
 
 theorem frobenius_sixteen3 (x : Sixteen3) : mu2 (delta2 x) = x := by
   cases x with
@@ -1038,13 +1056,13 @@ theorem frobenius_sixteen3 (x : Sixteen3) : mu2 (delta2 x) = x := by
 
 theorem walk_monotone (n : Nat) : le_i (walkCanonical n) (walkCanonical (n + 1)) := by
   cases n with
-  | zero => decide
+  | zero => unfold le_i; decide
   | succ n => cases n with
-    | zero => decide
+    | zero => unfold le_i; decide
     | succ n => cases n with
-      | zero => decide
+      | zero => unfold le_i; decide
       | succ n => cases n with
-        | zero => decide
+        | zero => unfold le_i; decide
         | succ _ => exact ⟨fun h => h, fun h => h, fun h => h, fun h => h⟩
 
 theorem walk_converges (n : Nat) (hn : 4 ≤ n) : walkCanonical n = totalVal := by
@@ -1116,7 +1134,7 @@ def vacuum (B : Nat) (hB : 2 ≤ B) : PlasmaNumber where
                    moatCoord := ⟨1, 0⟩, moatCount := 3 }
   bridge      := { hbar := 1, bridgeCount := 5, braid := [], scale := 1 }
   gateState   := Sixteen3.voidVal
-  asymStoich  := by decide
+  asymStoich  := by show (3 : Nat) ≠ 5; decide
   nonzeroHbar := by decide
   posScale    := by decide
 
@@ -1124,7 +1142,7 @@ def vacuum (B : Nat) (hB : 2 ≤ B) : PlasmaNumber where
 def stepAscent (X : PlasmaNumber) : PlasmaNumber :=
   if h : X.moat.cycleRank + 1 < X.moat.base then
     { bulkTensor  := GradedMat.directSum X.bulkTensor GradedMat.unitCell
-      moat        := { X.moat with cycleRank := X.moat.cycleRank + 1 }
+      moat        := { X.moat with cycleRank := X.moat.cycleRank + 1, rankLt := h }
       bridge      := { X.bridge with scale := X.bridge.scale + 1 }
       gateState   := Sixteen3.join_i X.gateState Sixteen3.trueVal
       asymStoich  := X.asymStoich
@@ -1132,8 +1150,8 @@ def stepAscent (X : PlasmaNumber) : PlasmaNumber :=
       posScale    := Nat.succ_pos _ }
   else
     { bulkTensor  := GradedMat.directSum X.bulkTensor GradedMat.unitCell
-      moat        := { X.moat with cycleRank := 0, rankLt := by omega }
-      bridge      := { X.bridge with braid := X.bridge.braid ++ [.s1], scale := X.bridge.scale + 1 }
+      moat        := { X.moat with cycleRank := 0, rankLt := Nat.lt_of_le_of_lt (Nat.zero_le _) X.moat.rankLt }
+      bridge      := { X.bridge with braid := X.bridge.braid ++ [BraidGen.s1], scale := X.bridge.scale + 1 }
       gateState   := Sixteen3.join_i X.gateState Sixteen3.bothVal
       asymStoich  := X.asymStoich
       nonzeroHbar := X.nonzeroHbar
@@ -1147,18 +1165,19 @@ theorem stepAscent_value (X : PlasmaNumber) :
   simp only [stepAscent]
   by_cases h : X.moat.cycleRank + 1 < X.moat.base
   · rw [dif_pos h]
-    simp only [cycleValue, winding, GradedMat.directSum, GradedMat.unitCell]
-    refine ⟨?_, rfl⟩
+    simp only [cycleValue, winding, GradedMat.directSum, GradedMat.unitCell, Nat.cast_add, Nat.cast_one]
+    refine ⟨?_, by simp⟩
+    push_cast
     omega
   · rw [dif_neg h]
-    simp only [cycleValue, winding, GradedMat.directSum, GradedMat.unitCell]
+    simp only [cycleValue, winding, GradedMat.directSum, GradedMat.unitCell, Nat.cast_add, Nat.cast_one]
     have hwrap : X.moat.cycleRank + 1 = X.moat.base := by
       have hlt := X.moat.rankLt
       omega
-    have hw : (X.bridge.braid ++ [.s1]).winding = X.bridge.braid.winding + 1 := by
+    have hw : (X.bridge.braid ++ [BraidGen.s1]).winding = X.bridge.braid.winding + 1 := by
       rw [BraidWord.winding_append]; rfl
     rw [hw, Int.add_mul, Int.one_mul]
-    refine ⟨?_, rfl⟩
+    refine ⟨?_, by simp⟩
     omega
 
 def iterateAscent (B : Nat) (hB : 2 ≤ B) : Nat → PlasmaNumber
@@ -1173,8 +1192,7 @@ theorem iterateAscent_realizes_nat (B : Nat) (hB : 2 ≤ B) (n : Nat) :
     GradedMat.trace (iterateAscent B hB n).bulkTensor = ⟨(n : Int), 0⟩ := by
   induction n with
   | zero =>
-    simp [iterateAscent, vacuum, cycleValue, winding, GradedMat.ofNat, GradedMat.trace]
-    rfl
+    refine ⟨by simp [iterateAscent, vacuum, cycleValue, winding, BraidWord.winding], rfl, rfl⟩
   | succ n ih =>
     have hstep := stepAscent_value (iterateAscent B hB n)
     have hval : (iterateAscent B hB (n + 1)).cycleValue = ((n + 1 : Nat) : Int) := by
@@ -1195,8 +1213,8 @@ def ofInt (n : Int) (B : Nat) (hB : 2 ≤ B) : PlasmaNumber where
                    moatCoord := ⟨n, 1⟩, moatCount := 3 }
   bridge      := { hbar := 1, bridgeCount := 5, braid := BraidWord.ofInt n, scale := n.natAbs + 1 }
   gateState   := Sixteen3.totalVal
-  asymStoich  := by decide
-  nonzeroHbar := by decide
+  asymStoich  := by show (3 : Nat) ≠ 5; decide
+  nonzeroHbar := by show (1 : Int) ≠ 0; decide
   posScale    := Nat.succ_pos _
 
 theorem ofInt_winding (n : Int) (B : Nat) (hB : 2 ≤ B) :
@@ -1205,7 +1223,9 @@ theorem ofInt_winding (n : Int) (B : Nat) (hB : 2 ≤ B) :
 
 theorem ofInt_cycleValue (n : Int) (B : Nat) (hB : 2 ≤ B) :
     (ofInt n B hB).cycleValue = n * (B : Int) := by
-  simp [cycleValue, ofInt_winding, ofInt]
+  show (ofInt n B hB).winding * (B : Int) + ((0 : Nat) : Int) = n * (B : Int)
+  rw [ofInt_winding]
+  simp
 
 /-- `∈` Frobenius split `δ` and `∋` fuse `μ` at criticality (`μ ∘ δ = id`, `ΔS = 0`). -/
 def splitPlasma (X : PlasmaNumber) : SplitPlasmaNumber :=
@@ -1301,6 +1321,16 @@ theorem plasma_numbers_complete_theorem (n m : Nat) (k : Int) (B : Nat) (hB : 2 
      Mat8.mul R12 R23 ≠ Mat8.mul R23 R12 ∧
      R_mat ≠ R_mat.transpose ∧
      X.winding = k) := by
+  have hchiral : ∃ x y z : NestedRankObj, chiralMem y x ∧ chiralMem z y ∧
+      ¬ chiralMem z x ∧ z.rank < y.rank := by
+    refine ⟨NestedRankObj.mk 0 2 none, NestedRankObj.mk 1 1 (some 0),
+      NestedRankObj.mk 2 0 (some 1), ?_, ?_, ?_, ?_⟩
+    · exact ⟨rfl, by decide⟩
+    · exact ⟨rfl, by decide⟩
+    · intro h
+      obtain ⟨h1, -⟩ := h
+      cases h1
+    · decide
   refine ⟨GradedMat.ofNat_directSum n m,
           GradedMat.ofNat_kron n m,
           GradedMat.ofNat_trace n,
@@ -1314,9 +1344,8 @@ theorem plasma_numbers_complete_theorem (n m : Nat) (k : Int) (B : Nat) (hB : 2 
           ⟨rfl, rfl⟩,
           (ofInt k B hB).posScale,
           fun f => ⟨by simp [causalSeq], by simp [causalSeq]; omega⟩,
-          ⟨fun M => ⟨M, by simp [corrLength]; omega⟩, frobenius_reconstitution _⟩,
-          ⟨⟨0, 2, none⟩, ⟨1, 1, some 0⟩, ⟨2, 0, some 1⟩, ⟨rfl, by decide⟩, ⟨rfl, by decide⟩,
-            fun h => by cases h.1, by decide⟩,
+          ⟨fun M => ⟨M, by simp [corrLength]⟩, frobenius_reconstitution _⟩,
+          hchiral,
           ⟨by decide, (ofInt k B hB).asymStoich⟩,
           R_yang_baxter,
           R_nonabelian,
