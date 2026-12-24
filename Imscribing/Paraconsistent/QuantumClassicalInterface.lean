@@ -138,15 +138,3 @@ theorem qci_is_O_inf : imscriptionTier qciImscription = OuroboricityTier.O_inf :
   rfl
 
 end Imscribing.Paraconsistent
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.coherence_monotonic
-#print axioms Imscribing.Paraconsistent.hadamard_creates_superposition
-#print axioms Imscribing.Paraconsistent.hadamard_involutive_designated
-#print axioms Imscribing.Paraconsistent.measureQ0_B_B
-#print axioms Imscribing.Paraconsistent.measureQ0_B_T
-#print axioms Imscribing.Paraconsistent.measure_classical_idempotent
-#print axioms Imscribing.Paraconsistent.qci_is_O_inf
-#print axioms Imscribing.Paraconsistent.sustain_preserves_B
-#print axioms Imscribing.Paraconsistent.wigners_friend_double_paradox

@@ -608,25 +608,3 @@ theorem idealCnt_pow_double {p : ℕ} [Fact (Nat.Prime p)] (hp : p.Prime) (θ : 
 end KD
 
 end Imscribing.Millennium.StarkIdealCountKD
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkIdealCountKD.adjoin_omegaO_eq_top
-#print axioms Imscribing.Millennium.StarkIdealCountKD.aeval_omegaO_minPolyOmega
-#print axioms Imscribing.Millennium.StarkIdealCountKD.coe_aeval_omegaO
-#print axioms Imscribing.Millennium.StarkIdealCountKD.eq_of_associated_ideal
-#print axioms Imscribing.Millennium.StarkIdealCountKD.eq_pow_of_absNorm_eq_pow
-#print axioms Imscribing.Millennium.StarkIdealCountKD.exponent_omegaO_eq_one
-#print axioms Imscribing.Millennium.StarkIdealCountKD.idealCnt_pow_double
-#print axioms Imscribing.Millennium.StarkIdealCountKD.idealCnt_pow_single
-#print axioms Imscribing.Millennium.StarkIdealCountKD.idealCnt_pow_two_primes
-#print axioms Imscribing.Millennium.StarkIdealCountKD.idealCnt_pow_unique
-#print axioms Imscribing.Millennium.StarkIdealCountKD.isPrime_of_mem_normalizedFactors
-#print axioms Imscribing.Millennium.StarkIdealCountKD.liesOver_of_mem
-#print axioms Imscribing.Millennium.StarkIdealCountKD.mem_prime_of_absNorm_dvd
-#print axioms Imscribing.Millennium.StarkIdealCountKD.mem_prime_of_mem_normalizedFactors
-#print axioms Imscribing.Millennium.StarkIdealCountKD.minPolyOmega_natDegree
-#print axioms Imscribing.Millennium.StarkIdealCountKD.minpoly_omegaF
-#print axioms Imscribing.Millennium.StarkIdealCountKD.minpoly_omegaO
-#print axioms Imscribing.Millennium.StarkIdealCountKD.omegaF_ne_algebraMap
-#print axioms Imscribing.Millennium.StarkIdealCountKD.omegaO_isIntegral

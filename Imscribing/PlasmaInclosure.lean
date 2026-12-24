@@ -9,6 +9,7 @@
      in `Powerset n`.
 -/
 
+import Init.Omega
 
 namespace PlasmaShtuka
 

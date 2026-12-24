@@ -1,5 +1,5 @@
 import Imscribing.PlasmaInclosure
-
+import Init.Omega
 
 namespace Imscribing.SpecZOverF1
 

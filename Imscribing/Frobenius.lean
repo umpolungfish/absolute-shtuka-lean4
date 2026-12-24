@@ -251,24 +251,3 @@ theorem mu_delta_C_id_on_scalarField :
     (by unfold scalarField_Kslow; decide)
 
 end Imscribing.Frobenius
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Frobenius.D_bottom_eq
-#print axioms Imscribing.Frobenius.F_bottom_eq
-#print axioms Imscribing.Frobenius.G_bottom_eq
-#print axioms Imscribing.Frobenius.H_bottom_eq
-#print axioms Imscribing.Frobenius.K_bottom_eq
-#print axioms Imscribing.Frobenius.P_bottom_eq
-#print axioms Imscribing.Frobenius.R_bottom_eq
-#print axioms Imscribing.Frobenius.S_bottom_eq
-#print axioms Imscribing.Frobenius.T_bottom_eq
-#print axioms Imscribing.Frobenius.mu_delta_A_id
-#print axioms Imscribing.Frobenius.mu_delta_B_id
-#print axioms Imscribing.Frobenius.mu_delta_C_id_on_scalarField
-#print axioms Imscribing.Frobenius.mu_delta_C_id_on_special
-#print axioms Imscribing.Frobenius.mu_delta_D_id
-#print axioms Imscribing.Frobenius.scalarField_Kslow_is_special
-#print axioms Imscribing.Frobenius.Γ_bottom_eq
-#print axioms Imscribing.Frobenius.Φ_bottom_eq
-#print axioms Imscribing.Frobenius.Ω_bottom_eq

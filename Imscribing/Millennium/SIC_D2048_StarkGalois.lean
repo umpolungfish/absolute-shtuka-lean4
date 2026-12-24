@@ -112,16 +112,3 @@ theorem aut_compose_pointwise (g h : E ≃ₐ[ℚ] E) : g (h sE : E) = h (g sE :
 end Imscribing.Millennium.StarkGaloisD2048
 
 end
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkGaloisD2048.aeval_aut_quartic_E
-#print axioms Imscribing.Millennium.StarkGaloisD2048.aeval_sqrt_quartic_E
-#print axioms Imscribing.Millennium.StarkGaloisD2048.alpha_mem
-#print axioms Imscribing.Millennium.StarkGaloisD2048.aut_case
-#print axioms Imscribing.Millennium.StarkGaloisD2048.aut_compose_pointwise
-#print axioms Imscribing.Millennium.StarkGaloisD2048.neg_s_mem
-#print axioms Imscribing.Millennium.StarkGaloisD2048.quartic_form_of_aeval
-#print axioms Imscribing.Millennium.StarkGaloisD2048.sE_ne_zero
-#print axioms Imscribing.Millennium.StarkGaloisD2048.s_inv_eq_tE
-#print axioms Imscribing.Millennium.StarkGaloisD2048.tE_mem

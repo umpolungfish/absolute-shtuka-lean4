@@ -622,28 +622,3 @@ theorem gaussSum_odd_three (d : ℕ) [NeZero d] (hd3 : d % 4 = 3) (hsq : Squaref
   exact hres.symm
 
 end Imscribing.Millennium.StarkChirpEven4
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkChirpEven4.chirpPhaseSum_four_mul
-#print axioms Imscribing.Millennium.StarkChirpEven4.gaussSum_odd_three
-#print axioms Imscribing.Millennium.StarkChirpEven4.chiExp_add
-#print axioms Imscribing.Millennium.StarkChirpEven4.chiExp_congr
-#print axioms Imscribing.Millennium.StarkChirpEven4.chiExp_dvd_one
-#print axioms Imscribing.Millennium.StarkChirpEven4.chiExp_four
-#print axioms Imscribing.Millennium.StarkChirpEven4.chiExp_three_fourth
-#print axioms Imscribing.Millennium.StarkChirpEven4.chiExp_zero
-#print axioms Imscribing.Millennium.StarkChirpEven4.chirpPhaseSum_qexpZ
-#print axioms Imscribing.Millennium.StarkChirpEven4.chirpSplit
-#print axioms Imscribing.Millennium.StarkChirpEven4.evenPart_eq
-#print axioms Imscribing.Millennium.StarkChirpEven4.fourZ_mul_inv
-#print axioms Imscribing.Millennium.StarkChirpEven4.fourZ_mul_inv_one
-#print axioms Imscribing.Millennium.StarkChirpEven4.fourZ_mul_inv_three
-#print axioms Imscribing.Millennium.StarkChirpEven4.oddConst
-#print axioms Imscribing.Millennium.StarkChirpEven4.oddPart_eq
-#print axioms Imscribing.Millennium.StarkChirpEven4.oddShift
-#print axioms Imscribing.Millennium.StarkChirpEven4.qexpZ_add
-#print axioms Imscribing.Millennium.StarkChirpEven4.qexpZ_eq_of_val_eq
-#print axioms Imscribing.Millennium.StarkChirpEven4.qexpZ_natCast
-#print axioms Imscribing.Millennium.StarkChirpEven4.sum_fin_four_split
-#print axioms Imscribing.Millennium.StarkChirpEven4.twoZ_mul_inv

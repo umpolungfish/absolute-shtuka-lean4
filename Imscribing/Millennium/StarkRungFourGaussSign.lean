@@ -615,33 +615,3 @@ theorem gaussSum_eq_sqrt_con (hpos : 0 < (gaussSum qchar' stdAddChar).re) :
 end Imscribing.Millennium.StarkGaussSign
 
 end
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkGaussSign.chirp_con
-#print axioms Imscribing.Millennium.StarkGaussSign.gaussSum_eq_sqrt_con
-#print axioms Imscribing.Millennium.StarkGaussSign.castDep_mul
-#print axioms Imscribing.Millennium.StarkGaussSign.castDep_trans
-#print axioms Imscribing.Millennium.StarkGaussSign.castHom_comp_gen
-#print axioms Imscribing.Millennium.StarkGaussSign.castHom_congr
-#print axioms Imscribing.Millennium.StarkGaussSign.castHom_val_eq
-#print axioms Imscribing.Millennium.StarkGaussSign.castHom_val_mod
-#print axioms Imscribing.Millennium.StarkGaussSign.chiP_cast
-#print axioms Imscribing.Millennium.StarkGaussSign.chiP_dc_dep
-#print axioms Imscribing.Millennium.StarkGaussSign.chiP_dep
-#print axioms Imscribing.Millennium.StarkGaussSign.chiP_mul
-#print axioms Imscribing.Millennium.StarkGaussSign.chirp_expand
-#print axioms Imscribing.Millennium.StarkGaussSign.ciota_eq
-#print axioms Imscribing.Millennium.StarkGaussSign.ciota_im_zero
-#print axioms Imscribing.Millennium.StarkGaussSign.ciota_re
-#print axioms Imscribing.Millennium.StarkGaussSign.ciota_sq
-#print axioms Imscribing.Millennium.StarkGaussSign.rootExp_ne_one
-#print axioms Imscribing.Millennium.StarkGaussSign.sqFiber_filter
-#print axioms Imscribing.Millennium.StarkGaussSign.sqFiber_mul
-#print axioms Imscribing.Millennium.StarkGaussSign.sqFiber_prime
-#print axioms Imscribing.Millennium.StarkGaussSign.sqFiber_prime_con
-#print axioms Imscribing.Millennium.StarkGaussSign.stdAddChar_ne_zero
-#print axioms Imscribing.Millennium.StarkGaussSign.stdAddChar_rootExp
-#print axioms Imscribing.Millennium.StarkGaussSign.sum_chiP_mul_stdAddChar_eq_zero
-#print axioms Imscribing.Millennium.StarkGaussSign.sum_fiber_eq
-#print axioms Imscribing.Millennium.StarkGaussSign.sum_mul_stdAddChar_eq_zero

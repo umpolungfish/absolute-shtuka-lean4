@@ -184,12 +184,3 @@ theorem shintani_barnes_mellin_convergent {ω : Imscribing.Millennium.Shintani.P
 #print axioms shintani_barnes_mellin_convergent
 
 end Imscribing.Millennium.ShintaniMaster
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.ShintaniMaster.ShintaniMasterPayload.h_L_deriv_shintani
-#print axioms Imscribing.Millennium.ShintaniMaster.ShintaniMasterPayload.h_reps_def
-#print axioms Imscribing.Millennium.ShintaniMaster.ShintaniMasterPayload.h_reps_interior
-#print axioms Imscribing.Millennium.ShintaniMaster.ShintaniMasterPayload.h_ω₁
-#print axioms Imscribing.Millennium.ShintaniMaster.ShintaniMasterPayload.h_ω₂
-#print axioms Imscribing.Millennium.ShintaniMaster.ShintaniMasterPayload.heps_gt_one

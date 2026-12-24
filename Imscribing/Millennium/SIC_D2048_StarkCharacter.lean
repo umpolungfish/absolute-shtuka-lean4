@@ -215,26 +215,3 @@ theorem lFunction_zero : ZMod.LFunction qchar 0 = -qchar 0 / 2 :=
   ZMod.LFunction_apply_zero_of_even qchar_even
 
 end Imscribing.Millennium.StarkCharacterD2048
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkCharacterD2048.conNeZero
-#print axioms Imscribing.Millennium.StarkCharacterD2048.con_mod_eight
-#print axioms Imscribing.Millennium.StarkCharacterD2048.con_mod_four
-#print axioms Imscribing.Millennium.StarkCharacterD2048.con_ne_zero
-#print axioms Imscribing.Millennium.StarkCharacterD2048.con_odd
-#print axioms Imscribing.Millennium.StarkCharacterD2048.con_one_lt
-#print axioms Imscribing.Millennium.StarkCharacterD2048.con_pos
-#print axioms Imscribing.Millennium.StarkCharacterD2048.lFunction_differentiable_at_one
-#print axioms Imscribing.Millennium.StarkCharacterD2048.lFunction_zero
-#print axioms Imscribing.Millennium.StarkCharacterD2048.qchar'_ne_one
-#print axioms Imscribing.Millennium.StarkCharacterD2048.qchar_apply
-#print axioms Imscribing.Millennium.StarkCharacterD2048.qchar_eq_zero_iff
-#print axioms Imscribing.Millennium.StarkCharacterD2048.qchar_even
-#print axioms Imscribing.Millennium.StarkCharacterD2048.qchar_mul
-#print axioms Imscribing.Millennium.StarkCharacterD2048.qchar_neg_one
-#print axioms Imscribing.Millennium.StarkCharacterD2048.qchar_one
-#print axioms Imscribing.Millennium.StarkCharacterD2048.qchar_two
-#print axioms Imscribing.Millennium.StarkCharacterD2048.qchar_zero
-#print axioms Imscribing.Millennium.StarkCharacterD2048.sum_qchar_eq_zero
-#print axioms Imscribing.Millennium.StarkCharacterD2048.sum_val_mul_qchar_eq_zero

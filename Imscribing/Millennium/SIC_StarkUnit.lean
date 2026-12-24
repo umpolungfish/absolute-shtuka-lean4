@@ -113,17 +113,3 @@ theorem d12 : disc 12 = 117 ∧ (117 : ℚ) = 11 ^ 2 - 4 := by
   constructor <;> [unfold disc; skip] <;> norm_num
 
 end SIC.StarkUnit
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms SIC.StarkUnit.d12
-#print axioms SIC.StarkUnit.d16
-#print axioms SIC.StarkUnit.d20
-#print axioms SIC.StarkUnit.d2048
-#print axioms SIC.StarkUnit.disc_eq
-#print axioms SIC.StarkUnit.norm_one
-#print axioms SIC.StarkUnit.norm_one_conj
-#print axioms SIC.StarkUnit.norm_one_coords
-#print axioms SIC.StarkUnit.norm_one_of_shift
-#print axioms SIC.StarkUnit.sqrt5_dims_correct
-#print axioms SIC.StarkUnit.sqrt5_ks_are_fib

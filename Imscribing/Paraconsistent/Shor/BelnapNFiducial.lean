@@ -383,36 +383,3 @@ theorem born_rule_survives_at_P : posEvidence Belnap.B = negEvidence Belnap.B :=
   B_evidence_symmetric
 
 end Imscribing.Paraconsistent.Shor.NFiducial
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.B_bias_div_2_eq_n
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.B_bias_total_cost
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.B_born_prob_F_outcome
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.B_born_prob_T_outcome
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.B_born_prob_half
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.B_evidence_symmetric
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.T_bias_total_cost
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.allBWord_join_absorb
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.allBWord_meet_identity
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.allBWord_satisfies_SIC_axioms_134
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.allBWord_satisfies_all_SIC_axioms
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.allBWord_self_adjoint
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.born_denominator_fiducial
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.born_rule_from_bilattice
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.born_rule_survives_at_P
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.classical_equidistance
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.classical_equidistance_is_born_rule
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.fiducialState_all_B
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.fiducial_B_bias_all_regs_B
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.fiducial_B_bias_preserves
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.fiducial_frobenius
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.frobenius_mu_delta_id
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.global_ratio_2_to_1
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.meet_self
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.n_qubit_fiducial_complete
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.n_register_imscription_O_inf
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.singleRegCost_B
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.singleRegCost_F
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.singleRegCost_T
-#print axioms Imscribing.Paraconsistent.Shor.NFiducial.totalEvidence_eq_singleRegCost

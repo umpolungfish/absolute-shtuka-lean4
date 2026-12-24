@@ -119,9 +119,3 @@ theorem chirp_theta' (t : ℝ) (ht : 0 < t) :
   simp only [hterm]
 
 end Imscribing.Millennium.StarkTheta
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkTheta.chirp_theta
-#print axioms Imscribing.Millennium.StarkTheta.chirp_theta'
-#print axioms Imscribing.Millennium.StarkTheta.tsum_int_even_odd

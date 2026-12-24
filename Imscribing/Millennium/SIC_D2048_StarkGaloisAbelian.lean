@@ -111,12 +111,3 @@ theorem galois_abelian_trans (g h : E ≃ₐ[ℚ] E) : g.trans h = h.trans g := 
 end Imscribing.Millennium.StarkGaloisD2048
 
 end
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkGaloisD2048.aevalE_coe
-#print axioms Imscribing.Millennium.StarkGaloisD2048.aeval_aut_apply
-#print axioms Imscribing.Millennium.StarkGaloisD2048.aut_ext
-#print axioms Imscribing.Millennium.StarkGaloisD2048.galois_abelian_pointwise
-#print axioms Imscribing.Millennium.StarkGaloisD2048.galois_abelian_trans
-#print axioms Imscribing.Millennium.StarkGaloisD2048.mem_eq_frac

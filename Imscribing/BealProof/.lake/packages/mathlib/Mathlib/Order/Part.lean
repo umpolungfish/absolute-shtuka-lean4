@@ -1,0 +1,83 @@
+/-
+Copyright (c) 2024 Yaël Dillies. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yaël Dillies
+-/
+module
+
+public import Mathlib.Data.Part
+public import Mathlib.Order.Hom.Basic
+public import Mathlib.Tactic.Common
+
+/-!
+# Monotonicity of monadic operations on `Part`
+-/
+
+@[expose] public section
+
+open Part
+
+variable {α β γ : Type*} [Preorder α]
+
+section bind
+variable {f : α → Part β} {g : α → β → Part γ}
+
+lemma Monotone.partBind (hf : Monotone f) (hg : Monotone g) :
+#print axioms Monotone.partBind
+    Monotone fun x ↦ (f x).bind (g x) := by
+  rintro x y h a
+  simp only [and_imp, Part.mem_bind_iff, exists_imp]
+  exact fun b hb ha ↦ ⟨b, hf h _ hb, hg h _ _ ha⟩
+
+lemma Antitone.partBind (hf : Antitone f) (hg : Antitone g) :
+#print axioms Antitone.partBind
+    Antitone fun x ↦ (f x).bind (g x) := by
+  rintro x y h a
+  simp only [and_imp, Part.mem_bind_iff, exists_imp]
+  exact fun b hb ha ↦ ⟨b, hf h _ hb, hg h _ _ ha⟩
+
+end bind
+
+section map
+variable {f : β → γ} {g : α → Part β}
+
+lemma Monotone.partMap (hg : Monotone g) : Monotone fun x ↦ (g x).map f := by
+#print axioms Monotone.partMap
+  simpa only [← bind_some_eq_map] using hg.partBind monotone_const
+
+lemma Antitone.partMap (hg : Antitone g) : Antitone fun x ↦ (g x).map f := by
+#print axioms Antitone.partMap
+  simpa only [← bind_some_eq_map] using hg.partBind antitone_const
+
+end map
+
+section seq
+variable {β γ : Type _} {f : α → Part (β → γ)} {g : α → Part β}
+
+lemma Monotone.partSeq (hf : Monotone f) (hg : Monotone g) : Monotone fun x ↦ f x <*> g x := by
+#print axioms Monotone.partSeq
+  simpa only [seq_eq_bind_map] using hf.partBind <| Monotone.of_apply₂ fun _ ↦ hg.partMap
+
+lemma Antitone.partSeq (hf : Antitone f) (hg : Antitone g) : Antitone fun x ↦ f x <*> g x := by
+#print axioms Antitone.partSeq
+  simpa only [seq_eq_bind_map] using hf.partBind <| Antitone.of_apply₂ fun _ ↦ hg.partMap
+
+end seq
+
+namespace OrderHom
+
+/-- `Part.bind` as a monotone function -/
+@[simps]
+def partBind (f : α →o Part β) (g : α →o β → Part γ) : α →o Part γ where
+  toFun x := (f x).bind (g x)
+  monotone' := f.2.partBind g.2
+
+end OrderHom
+
+#print axioms Monotone.partBind
+#print axioms Antitone.partBind
+#print axioms Monotone.partMap
+#print axioms Antitone.partMap
+#print axioms Monotone.partSeq
+#print axioms Antitone.partSeq
+#print axioms partBind

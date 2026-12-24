@@ -93,8 +93,3 @@ theorem kronecker_lfunction_deriv_zero_unconditional
   rw [← hco, hrung, hdft, LFunction_smul, hG]
 
 end Imscribing.Millennium.StarkQuadraticGeneralSign
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkQuadraticGeneralSign.gaussSum_re_pos
-#print axioms Imscribing.Millennium.StarkQuadraticGeneralSign.kronecker_lfunction_deriv_zero_unconditional

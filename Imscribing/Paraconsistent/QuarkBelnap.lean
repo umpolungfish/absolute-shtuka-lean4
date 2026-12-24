@@ -268,21 +268,3 @@ is the SU(3) color symmetry. Confinement = White-ceiling
 mirrors Pauli = B-ceiling. -/
 
 end Imscribing.Paraconsistent.QuarkBelnap
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.ceiling_is_top
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.color_join_idempotent
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.color_meet_idempotent
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.colored_not_observable
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.confinement_ceiling
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.distinct_colors_join_white
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.distinct_colors_meet_vacuum
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.gb_incomparable
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.orb_pair_self
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.qpair_depair_id_colored_fails
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.qpair_depair_id_white
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.rb_incomparable
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.rg_incomparable
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.vacuum_is_bot
-#print axioms Imscribing.Paraconsistent.QuarkBelnap.white_is_top

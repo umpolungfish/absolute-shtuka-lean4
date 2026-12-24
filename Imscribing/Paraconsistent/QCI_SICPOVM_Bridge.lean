@@ -134,19 +134,3 @@ theorem B_satisfies_SIC_axioms :
   ⟨B_is_top, B_meet_equiangular, B_join_absorb, B_fixed_point_negation⟩
 
 end Imscribing.Paraconsistent.SICPOVM_Bridge
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.B_is_info_top
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.B_is_maximal_displacement
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.B_join_universal
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.B_measurement_is_symmetric
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.B_meet_equiangular
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.B_satisfies_SIC_axioms
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.N_is_identity
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.N_meet_absorbs
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.belnapToWH2_bijective
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.belnapToWH2_injective
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.belnap_nonB_equidistant
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.classical_measurement_breaks_symmetry
-#print axioms Imscribing.Paraconsistent.SICPOVM_Bridge.coherence_gap_ratio

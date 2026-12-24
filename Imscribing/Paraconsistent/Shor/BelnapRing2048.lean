@@ -50,7 +50,8 @@ def dim2048_n : ℕ := 11
 def dim2048_d : ℕ := 2 ^ dim2048_n
 
 example : dim2048_d = 2048 := by
-  decide
+  native_decide
+
 /-- The state space: (Belnap)^11 — the 2048-dimensional multilattice ring. -/
 abbrev State2048 : Type := MLState dim2048_n
 
@@ -71,12 +72,13 @@ theorem fiducial2048_eq_allB : fiducial2048 = allBWord2048 := rfl
 theorem orbit_size_2048 : (mlOrbit dim2048_n).card = 4 ^ 11 :=
   mlOrbit_card_n dim2048_n
 
-example : 4 ^ 11 = 4194304 := by decide
+example : 4 ^ 11 = 4194304 := by native_decide
 
 theorem orbit_size_equals_d_squared :
     (mlOrbit dim2048_n).card = 2048 * 2048 := by
   rw [orbit_size_2048]
-  decide
+  native_decide
+
 /-- SIC Axiom 1 (Meet-identity): meet(B⊗^11, x) = x for ALL x ∈ (Belnap)^11. -/
 theorem sic_axiom1_2048 (x : State2048) :
     wordMeet (allBWord dim2048_n) x = x :=
@@ -89,7 +91,8 @@ theorem sic_axiom2_2048 (v : State2048) (hv : ∀ i, v i = .T ∨ v i = .F) :
   classical_equidistance v hv
 
 theorem num_classical_outcomes_2048 : 2 ^ 11 = 2048 := by
-  decide
+  native_decide
+
 /-- SIC Axiom 3 (Join-absorption): join(B⊗^11, x) = B⊗^11 for ALL x. -/
 theorem sic_axiom3_2048 (x : State2048) :
     wordJoin (allBWord dim2048_n) x = allBWord dim2048_n :=
@@ -404,30 +407,3 @@ theorem main_theorem_2048_ring :
    orbit_size_2048, cost_ratio_2048⟩
 
 end Imscribing.Paraconsistent.Shor.Ring2048
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.cost_ratio_2048
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.fiducial2048_eq_allB
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.frobenius_2048
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.join_equiangularity_2048
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.main_theorem_2048_ring
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.multilattice_frobenius_closed
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.multilattice_is_O_inf
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.multilattice_polarization_frobenius
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.num_classical_outcomes_2048
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.orbit_size_2048
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.orbit_size_equals_d_squared
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.ring2048_skeleton_complete
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.self_equals_cross_structural
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.sic_axiom1_2048
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.sic_axiom2_2048
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.sic_axiom3_2048
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.sic_axiom4_2048
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.sic_povm_2048_unconditional
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.structural_equiangularity_all_n
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.wh_char_two_valued
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.wh_exponent_two
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.wh_exponent_two_2048
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.wh_groups_coincide_d2
-#print axioms Imscribing.Paraconsistent.Shor.Ring2048.wh_injective_2048

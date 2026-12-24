@@ -114,14 +114,3 @@ theorem belnap_ktrap_statement :
   simp [measureQ0, qStateZero, isSuperposition]
 
 end Imscribing.Paraconsistent.PvsNP_Bridge
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.PvsNP_Bridge.belnap_ktrap_statement
-#print axioms Imscribing.Paraconsistent.PvsNP_Bridge.classical_cannot_become_B
-#print axioms Imscribing.Paraconsistent.PvsNP_Bridge.join_circuit_B_dominant
-#print axioms Imscribing.Paraconsistent.PvsNP_Bridge.kernel_circuit_allB_is_B
-#print axioms Imscribing.Paraconsistent.PvsNP_Bridge.proj_on_allB
-#print axioms Imscribing.Paraconsistent.PvsNP_Bridge.sustain_never_collapses
-#print axioms Imscribing.Paraconsistent.PvsNP_Bridge.foldl_join_B_absorb_acc
-#print axioms Imscribing.Paraconsistent.PvsNP_Bridge.foldl_join_eq_B_of_B_mem

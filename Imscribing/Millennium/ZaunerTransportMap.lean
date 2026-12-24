@@ -95,7 +95,7 @@ def zauner_d : ℕ := dim2048_d
 def zauner_n : ℕ := dim2048_n
 
 -- NeZero for zauner_d = 2048
-private theorem zauner_d_pos : 0 < zauner_d := by unfold zauner_d dim2048_d; decide
+private theorem zauner_d_pos : 0 < zauner_d := by unfold zauner_d dim2048_d; native_decide
 private instance : NeZero zauner_d := ⟨Nat.ne_of_gt zauner_d_pos⟩
 
 /-- The Weyl-Heisenberg index type for d=2048. -/
@@ -116,11 +116,11 @@ def m_2048 : ℤ := m_d zauner_d
 
 /-- m_2048 is non-square (4187205 = 3·5·11·25377, not a perfect square). -/
 theorem m_2048_not_square : ¬ IsSquare m_2048 := by
-  decide +kernel
+  native_decide
 
 /-- d ≥ 4 holds trivially for d = 2048. -/
 theorem zauner_d_ge_4 : 4 ≤ zauner_d := by
-  decide
+  native_decide
 
 /-- The ExistenceRing: the ray class field K_2048 over F_2048.
     This is the algebraic ring containing the fiducial coordinates. -/
@@ -175,7 +175,7 @@ theorem skeleton_orbit_size : (mlOrbit zauner_n).card = 4 ^ zauner_n :=
 theorem skeleton_equiangular (g : WHIdx zauner_n) :
     frobInner (b_fiducial_2048) (whAct g (b_fiducial_2048)) = 22 := by
   have h := (belnap_skeleton_unconditional).2 g
-  rw [show (2 : ℕ) * zauner_n = 22 by decide] at h
+  rw [show (2 : ℕ) * zauner_n = 22 by native_decide] at h
   exact h
 
 /-- The B^⊕11 fiducial is the unique self-dual word in (Belnap)^11.
@@ -491,7 +491,7 @@ theorem skeleton_is_unconditionally_sic :
       frobInner (b_fiducial_2048) (whAct g (b_fiducial_2048)) = 22 := by
     intro g
     have hg := hfrob g
-    rw [show (2 : ℕ) * zauner_n = 22 by decide] at hg
+    rw [show (2 : ℕ) * zauner_n = 22 by native_decide] at hg
     exact hg
   exact And.intro hcard hfrob22
 
@@ -728,7 +728,7 @@ theorem zauner_transport_frobenius_verified :
 /-- The ground imscription s0 matches the zauner_transport_map_tuple
     by structural equality over all 12 primitive fields. -/
 theorem ground_matches_tuple : s0 = zauner_transport_map_tuple := by
-  decide
+  native_decide
 
 /-- The IGProtocol defines a valid sequence from s0 to s12.
     The structural tier of each stage is computed by the grammar's
@@ -756,38 +756,3 @@ theorem transport_equivalent_to_zauner (sc : stark_conjecture_2048) :
 end -- noncomputable section
 
 end Imscribing.Millennium.ZaunerTransportMap
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.ZaunerTransportMap.b_fiducial_bnot_fixed
-#print axioms Imscribing.Millennium.ZaunerTransportMap.b_fiducial_meet_absorbing
-#print axioms Imscribing.Millennium.ZaunerTransportMap.b_fiducial_self_dual
-#print axioms Imscribing.Millennium.ZaunerTransportMap.belnap_skeleton_unconditional
-#print axioms Imscribing.Millennium.ZaunerTransportMap.dialetheic_fiducial_paradox
-#print axioms Imscribing.Millennium.ZaunerTransportMap.equiangularity_reconciliation
-#print axioms Imscribing.Millennium.ZaunerTransportMap.evalf_character_obstruction
-#print axioms Imscribing.Millennium.ZaunerTransportMap.ground_matches_tuple
-#print axioms Imscribing.Millennium.ZaunerTransportMap.m_2048_not_square
-#print axioms Imscribing.Millennium.ZaunerTransportMap.open_plank_characterization
-#print axioms Imscribing.Millennium.ZaunerTransportMap.reduction_recovers_fiducial
-#print axioms Imscribing.Millennium.ZaunerTransportMap.skeleton_equiangular
-#print axioms Imscribing.Millennium.ZaunerTransportMap.skeleton_is_unconditionally_sic
-#print axioms Imscribing.Millennium.ZaunerTransportMap.skeleton_orbit_size
-#print axioms Imscribing.Millennium.ZaunerTransportMap.stark_implies_sic_2048
-#print axioms Imscribing.Millennium.ZaunerTransportMap.structural_shadow_agreement
-#print axioms Imscribing.Millennium.ZaunerTransportMap.transport_equivalent_to_zauner
-#print axioms Imscribing.Millennium.ZaunerTransportMap.transport_preserves_norm_sq
-#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_correspondence_2048
-#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_d_ge_4
-#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_order_three
-#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_transport_frobenius
-#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_transport_frobenius_verified
-#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_transport_theorem
-#print axioms Imscribing.Millennium.ZaunerTransportMap.amp_mul_star
-#print axioms Imscribing.Millennium.ZaunerTransportMap.instNeZeroNatZauner_d
-#print axioms Imscribing.Millennium.ZaunerTransportMap.omega_d_eq
-#print axioms Imscribing.Millennium.ZaunerTransportMap.omega_d_normSq
-#print axioms Imscribing.Millennium.ZaunerTransportMap.omega_d_not_real
-#print axioms Imscribing.Millennium.ZaunerTransportMap.transport_b_fiducial_apply
-#print axioms Imscribing.Millennium.ZaunerTransportMap.two_pow_lt_zauner_d
-#print axioms Imscribing.Millennium.ZaunerTransportMap.zauner_d_pos

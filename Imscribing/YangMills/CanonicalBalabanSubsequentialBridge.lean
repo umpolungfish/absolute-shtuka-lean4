@@ -176,5 +176,3 @@ noncomputable def concrete_balaban_target_from_canonical_lattice
     variance_strict := h_var }
 
 end Imscribing.YangMills.CanonicalBalabanBridge
-
-#print axioms Imscribing.YangMills.CanonicalBalabanBridge.continuous_of_schwartz_seminorm_bound

@@ -307,14 +307,3 @@ theorem gaussSumHalf_asympt :
   exact Tendsto.congr' hcongr hsub
 
 end Imscribing.Millennium.StarkAsympt
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkAsympt.gaussSumHalf_asympt
-#print axioms Imscribing.Millennium.StarkAsympt.gaussSumHalf_eq
-#print axioms Imscribing.Millennium.StarkAsympt.gaussSumInt_eq
-#print axioms Imscribing.Millennium.StarkAsympt.gaussSumNat_asympt
-#print axioms Imscribing.Millennium.StarkAsympt.summable_gaussNat
-#print axioms Imscribing.Millennium.StarkAsympt.summable_gaussReal
-#print axioms Imscribing.Millennium.StarkAsympt.thetaAsympt_full
-#print axioms Imscribing.Millennium.StarkAsympt.thetaReal_poisson

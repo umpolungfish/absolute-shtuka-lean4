@@ -367,28 +367,3 @@ theorem gaussSum_sq_conj :
 end Imscribing.Millennium.StarkGaussSum
 
 end
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkGaussSum.con_factorization
-#print axioms Imscribing.Millennium.StarkGaussSum.gaussSum_sq_conj
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar'_isPrimitive
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar'_isQuadratic
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar'inv_isPrimitive
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar_dft
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar_fourierReindex
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar_twistedExp
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar_twistedExp_nat
-#print axioms Imscribing.Millennium.StarkGaussSum.stdAddChar_eq_rootExp
-#print axioms Imscribing.Millennium.StarkGaussSum.con_prime_div
-#print axioms Imscribing.Millennium.StarkGaussSum.conj_stdAddChar
-#print axioms Imscribing.Millennium.StarkGaussSum.exists_certificate
-#print axioms Imscribing.Millennium.StarkGaussSum.exists_prime_dividing_quotient
-#print axioms Imscribing.Millennium.StarkGaussSum.factorsThrough_contra
-#print axioms Imscribing.Millennium.StarkGaussSum.gaussSum_inv_eq_conj
-#print axioms Imscribing.Millennium.StarkGaussSum.not_factorsThrough_of_lt
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar'_conj
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar'_inv_neg
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar'_inv_self
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar'_neg
-#print axioms Imscribing.Millennium.StarkGaussSum.qchar_trichotomy

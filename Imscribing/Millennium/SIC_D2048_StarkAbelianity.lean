@@ -247,32 +247,3 @@ theorem natDegree_minpoly_sqrt_le :
 end Imscribing.Millennium.StarkAbelianityD2048
 
 end
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.aeval_sqrt_quartic
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.alpha_beta_mul
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.alpha_beta_sum
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.alpha_beta_sum'
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.alpha_pos
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.alpha_quadratic
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.beta_pos
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.beta_quadratic
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.complex_root_structure
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.complex_sq_real
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.minpoly_sqrt_dvd
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.natDegree_minpoly_sqrt_le
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.quartic_coeff_four
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.quartic_natDegree_le
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.quartic_ne_zero
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.real_root_structure
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.s_mul_t
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.s_ne_zero
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.s_pos
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.s_quartic
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.s_sq
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.t_eq_inv_s
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.t_ne_zero
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.t_pos
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.t_quartic
-#print axioms Imscribing.Millennium.StarkAbelianityD2048.t_sq

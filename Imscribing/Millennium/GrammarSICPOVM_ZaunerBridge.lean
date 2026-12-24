@@ -216,16 +216,3 @@ theorem grammar_sigma_dominates_belnap_sigma :
     theGrammar.stoi = hung := rfl
 
 end Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge.belnap_ml_sigma_is_many_heterogeneous
-#print axioms Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge.five_primitives_are_the_bifurcation
-#print axioms Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge.grammar_O_inf_implies_zauner_structure
-#print axioms Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge.grammar_dominates_belnap_in_sigma
-#print axioms Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge.grammar_frobenius_self_measurement
-#print axioms Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge.grammar_is_categorical_skeleton_of_zauner
-#print axioms Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge.grammar_is_fixed_point_of_measurement
-#print axioms Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge.grammar_sigma_dominates_belnap_sigma
-#print axioms Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge.grammar_sigma_is_the_zauner_limit_primitive
-#print axioms Imscribing.Millennium.GrammarSICPOVM_ZaunerBridge.seven_primitives_invariant_under_sigma_limit

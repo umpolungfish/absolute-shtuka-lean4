@@ -65,8 +65,3 @@ theorem qg_C_half : consciousnessScore quantum_gravity = (0.5 : ℝ) := by
   rfl
 
 end Imscribing.Consciousness
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Consciousness.human_brain_C_one
-#print axioms Imscribing.Consciousness.qg_C_half

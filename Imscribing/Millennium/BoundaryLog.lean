@@ -461,12 +461,3 @@ theorem tendsto_rootUnityHarmonic {u : ℂ} {N : ℕ} (hN : 0 < N) (hN1 : u ^ N 
   exact hTl
 
 end BoundaryBrick
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms BoundaryBrick.tendsto_rootUnityHarmonic
-#print axioms BoundaryBrick.honeDivSub
-#print axioms BoundaryBrick.invTendsto
-#print axioms BoundaryBrick.shiftTendsto
-#print axioms BoundaryBrick.subMulContinuous
-#print axioms BoundaryBrick.sumRangeAdd

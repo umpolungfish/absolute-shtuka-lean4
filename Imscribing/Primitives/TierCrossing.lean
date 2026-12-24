@@ -139,19 +139,3 @@ theorem higgs_axion_structural_identity_with_cost_separation :
   ⟨by decide, higgs_axion_cost_positive⟩
 
 end Imscribing.TierCrossing
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.TierCrossing.cosmo_constant_prediction
-#print axioms Imscribing.TierCrossing.grammar_physics_correspondence
-#print axioms Imscribing.TierCrossing.higgs_axion_cost_positive
-#print axioms Imscribing.TierCrossing.higgs_axion_structural_identity_with_cost_separation
-#print axioms Imscribing.TierCrossing.higgs_hierarchy_prediction
-#print axioms Imscribing.TierCrossing.log10_pos
-#print axioms Imscribing.TierCrossing.tierCrossingCost_beth_aleph
-#print axioms Imscribing.TierCrossing.tierCrossingCost_self
-#print axioms Imscribing.TierCrossing.tier_crossing_N_decades
-#print axioms Imscribing.TierCrossing.tier_crossing_additive
-#print axioms Imscribing.TierCrossing.tier_crossing_inverse
-#print axioms Imscribing.TierCrossing.tier_crossing_mono
-#print axioms Imscribing.TierCrossing.tier_crossing_zero

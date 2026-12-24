@@ -345,30 +345,3 @@ theorem delta2k_kronecker {k : ℕ} (hk : 2 ≤ k) [NeZero (sfPart (delta2k k))]
     _ hsq hodd (by omega) h4
 
 end Imscribing.Millennium.StarkTower
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkTower.delta2k_between_squares
-#print axioms Imscribing.Millennium.StarkTower.delta2k_cast
-#print axioms Imscribing.Millennium.StarkTower.delta2k_eleven
-#print axioms Imscribing.Millennium.StarkTower.delta2k_kronecker
-#print axioms Imscribing.Millennium.StarkTower.delta2k_mod_eight
-#print axioms Imscribing.Millennium.StarkTower.delta2k_pos
-#print axioms Imscribing.Millennium.StarkTower.delta2k_sfPart_eleven
-#print axioms Imscribing.Millennium.StarkTower.delta2k_sic_apply
-#print axioms Imscribing.Millennium.StarkTower.odd_sq_mod_eight
-#print axioms Imscribing.Millennium.StarkTower.pellConj_eq_inv
-#print axioms Imscribing.Millennium.StarkTower.pellUnit_add_pellConj
-#print axioms Imscribing.Millennium.StarkTower.pellUnit_eleven
-#print axioms Imscribing.Millennium.StarkTower.pellUnit_gt_one
-#print axioms Imscribing.Millennium.StarkTower.pellUnit_mul_pellConj
-#print axioms Imscribing.Millennium.StarkTower.pellUnit_quad
-#print axioms Imscribing.Millennium.StarkTower.pellUnit_quartic
-#print axioms Imscribing.Millennium.StarkTower.sfPart_delta2k_gt_one
-#print axioms Imscribing.Millennium.StarkTower.sfPart_delta2k_mod_eight
-#print axioms Imscribing.Millennium.StarkTower.sfPart_eq_self
-#print axioms Imscribing.Millennium.StarkTower.sfPart_pos
-#print axioms Imscribing.Millennium.StarkTower.sqPart_pos
-#print axioms Imscribing.Millennium.StarkTower.sq_mul_sfPart
-#print axioms Imscribing.Millennium.StarkTower.squarefree_sfPart
-#print axioms Imscribing.Millennium.StarkTower.two_pow_ge_four

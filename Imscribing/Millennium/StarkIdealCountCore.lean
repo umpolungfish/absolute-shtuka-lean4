@@ -289,17 +289,3 @@ theorem idealCnt_mul (m n : ℕ) (hcop : Nat.Coprime m n) :
     exact Prod.ext (Subtype.ext hsupL) (Subtype.ext hsupR)
 
 end Imscribing.Millennium.StarkIdealCountCore
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkIdealCountCore.absNorm_span_int
-#print axioms Imscribing.Millennium.StarkIdealCountCore.absNorm_span_nat
-#print axioms Imscribing.Millennium.StarkIdealCountCore.algebraMap_natCast_eq
-#print axioms Imscribing.Millennium.StarkIdealCountCore.cardChooseBasisK
-#print axioms Imscribing.Millennium.StarkIdealCountCore.eq_of_dvd_mul
-#print axioms Imscribing.Millennium.StarkIdealCountCore.finrankOK
-#print axioms Imscribing.Millennium.StarkIdealCountCore.gcd_mul_pow
-#print axioms Imscribing.Millennium.StarkIdealCountCore.idealCnt_mul
-#print axioms Imscribing.Millennium.StarkIdealCountCore.idealCnt_one
-#print axioms Imscribing.Millennium.StarkIdealCountCore.idealCnt_zero
-#print axioms Imscribing.Millennium.StarkIdealCountCore.norm_algebraMap_int

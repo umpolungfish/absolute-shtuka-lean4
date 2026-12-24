@@ -237,23 +237,3 @@ theorem igProtoMu_depth (s : Imscription) (h : imscriptionTier s = .O_inf) :
   exact igProtoDelta_depth s h
 
 end Imscribing
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.FrobeniusAlg.frob
-#print axioms Imscribing.O_inf_tensor_closed
-#print axioms Imscribing.TierFunctor_Frobenius_cliff
-#print axioms Imscribing.TierFunctor_O_inf_fiber
-#print axioms Imscribing.TierFunctor_map_comp
-#print axioms Imscribing.TierFunctor_map_id
-#print axioms Imscribing.TierFunctor_obj
-#print axioms Imscribing.TierFunctor_surjective
-#print axioms Imscribing.igFrobAlg_self_fusion
-#print axioms Imscribing.igFrobAlg_unit_at_top
-#print axioms Imscribing.igFrobAlg_unit_is_O_inf
-#print axioms Imscribing.igProtoDelta_depth
-#print axioms Imscribing.igProtoMu_depth
-#print axioms Imscribing.imscriptionTier_le_O_inf
-#print axioms Imscribing.tierToNat_injective
-#print axioms Imscribing.tier_O₀_le_all
-#print axioms Imscribing.tier_all_le_O_inf

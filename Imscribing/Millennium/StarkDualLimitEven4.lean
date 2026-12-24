@@ -332,14 +332,3 @@ theorem chirpPhaseSum_re_pos (hQ0 : Q % 4 = 0) :
   exact Real.sqrt_pos.2 hQ
 
 end Imscribing.Millennium.StarkDualLimitEven4
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkDualLimitEven4.chirpPhaseSum_eq
-#print axioms Imscribing.Millennium.StarkDualLimitEven4.chirpPhaseSum_re_pos
-#print axioms Imscribing.Millennium.StarkDualLimitEven4.dualOdd_eq4
-#print axioms Imscribing.Millennium.StarkDualLimitEven4.dualOdd_limit4
-#print axioms Imscribing.Millennium.StarkDualLimitEven4.dualOdd_term4
-#print axioms Imscribing.Millennium.StarkDualLimitEven4.dualTheta_limit4
-#print axioms Imscribing.Millennium.StarkDualLimitEven4.sqrt_t_chirpSum_tendsto_one_plusI
-#print axioms Imscribing.Millennium.StarkDualLimitEven4.sqrt_t_chirp_theta_tendsto_one_plusI

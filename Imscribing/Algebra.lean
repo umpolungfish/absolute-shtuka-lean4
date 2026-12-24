@@ -97,6 +97,3 @@ def consciousness_score_gate2 (s : Imscription) : Bool := k_slow_gate s.kin
 noncomputable def consciousness_score (s : Imscription) : ℝ := consciousnessScore s
 
 end Imscribing.Primitives
-
--- Axiom audit: definition-only module (no theorems).
--- Full library enumeration: docs/AXIOM_AUDIT.md.

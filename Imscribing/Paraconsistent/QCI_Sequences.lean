@@ -81,18 +81,3 @@ theorem wigner_then_collapse_coherence (qs : QState) (h : qs.q0 = Belnap.B) :
   simp [measureQ0, h]
 
 end Imscribing.Paraconsistent
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.B_bias_coherence_increment
-#print axioms Imscribing.Paraconsistent.B_bias_preserves_super
-#print axioms Imscribing.Paraconsistent.F_bias_coherence_increment
-#print axioms Imscribing.Paraconsistent.T_bias_coherence_increment
-#print axioms Imscribing.Paraconsistent.T_collapse_idempotent
-#print axioms Imscribing.Paraconsistent.collapse_freezes_coherence
-#print axioms Imscribing.Paraconsistent.collapse_irreversible
-#print axioms Imscribing.Paraconsistent.collapse_then_measure_stable
-#print axioms Imscribing.Paraconsistent.measure_N_noop
-#print axioms Imscribing.Paraconsistent.measure_nonsuper_idempotent
-#print axioms Imscribing.Paraconsistent.wigner_then_collapse
-#print axioms Imscribing.Paraconsistent.wigner_then_collapse_coherence

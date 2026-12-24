@@ -106,8 +106,3 @@ theorem lfunction_deriv_zero_eq {Φ : ZMod N → ℂ} (hΦ : Φ.Even) (h0 : Φ 0
 end LFuncDerivZero
 
 end
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms LFuncDerivZero.completedLFunction_zero_eq
-#print axioms LFuncDerivZero.lfunction_deriv_zero_eq

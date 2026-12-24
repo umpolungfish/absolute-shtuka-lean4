@@ -1,0 +1,116 @@
+-- IGProtocol scaffold: ⊢ → ⊣ → ⊙ → ≻ → ≺ → ⋈ → ∈ → ⊤ → ⊥ → ⊞ → ∋ → ⊡
+-- Class: what_does_the_Grammar_indicate_about_why_there_are_so_many_galaxies
+-- Fingerprint: sig=(6,2,3,1)
+--   self_ref=False | frobenius_order=1
+--   dialetheia_complete=True | period=12
+-- Expected tier: O₂dag
+-- ∈/∋ pairs: [(6, 10)]
+
+import Imscribing.IGMorphism
+import Imscribing.IGFunctor
+
+namespace Imscribing
+open Primitives Frobenius IGProtocol
+open Dimensionality Topology Relational Polarity Grammar
+     Fidelity KineticChar Granularity Criticality Protection Stoichiometry Chirality
+
+-- ── Token → IG field mapping ──────────────────────────────────────────────
+--   [0] ⊢     dim    := 𐑼               𐑼 → 𐑼  | initial object — ground of distinction
+--   [1] ⊣     top    := 𐑡               𐑡 → 𐑡  | terminal object — connectivity boundary
+--   [2] ⊙   gram   := 𐑠               𐑠 → 𐑠  | identity — self-imscription
+--   [3] ≻      rel    := 𐑾               𐑾 → 𐑾  | forward morphism — bidirectional arrow
+--   [4] ≺      pol    := 𐑗               𐑗 → 𐑗  | reverse morphism — parity flip
+--   [5] ⋈     fid    := 𐑱               𐑱 → 𐑱  | composition — regime coherence
+--   [6] ∈    gran   := 𐑚               𐑚 → 𐑚  | split δ — range decomposition
+--   [7] ⊤     crit   := ⊙               ⊙ → ⊙  | evaluate-true — criticality gate open
+--   [8] ⊥     chir   := 𐑖               𐑖 → 𐑖  | evaluate-false — chirality check
+--   [9] ⊞    stoi   := 𐑳               𐑳 → 𐑳  | engage paradox — B-state, both arms
+--   [10] ∋     stoi   := 𐑙               𐑙 → 𐑙  | fuse μ — assembly mode
+--   [11] ⊡      prot   := 𐑭               𐑭 → 𐑭  | irreversible fixation — winding number
+
+-- ── Stage Imscriptions (per-node cumulative) ────────────────
+private def what_does_the_grammar_indicate_about_cd082d_initial : Imscription :=
+  { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s0 : Imscription :=
+  { dim := array, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s1 : Imscription :=
+  { dim := array, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s2 : Imscription :=
+  { dim := array, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := measure, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s3 : Imscription :=
+  { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := bib, gram := measure, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s4 : Imscription :=
+  { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := bib, gram := measure, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s5 : Imscription :=
+  { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := bib, gram := measure, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s6 : Imscription :=
+  { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s7 : Imscription :=
+  { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s8 : Imscription :=
+  { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := sure, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s9 : Imscription :=
+  { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := sure, stoi := up, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s10 : Imscription :=
+  { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := sure, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_s11 : Imscription :=
+  { dim := array, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := thigh, gram := measure, crit := monad, chir := sure, stoi := hung, prot := ah }
+
+-- ── Label Imscriptions (per-node delta) ─────────────────────
+private def what_does_the_grammar_indicate_about_cd082d_l0 : Imscription :=
+  { dim := array, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_l1 : Imscription :=
+  { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_l2 : Imscription :=
+  { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := measure, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_l3 : Imscription :=
+  { dim := dead, top := judge, rel := ian, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_l4 : Imscription :=
+  { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_l5 : Imscription :=
+  { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_l6 : Imscription :=
+  { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := thigh, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_l7 : Imscription :=
+  { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := monad, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_l8 : Imscription :=
+  { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := sure, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_l9 : Imscription :=
+  { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := up, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_l10 : Imscription :=
+  { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := awe }
+private def what_does_the_grammar_indicate_about_cd082d_l11 : Imscription :=
+  { dim := dead, top := judge, rel := ado, pol := church, fid := age, kin := yea, gran := bib, gram := vow, crit := woe, chir := fee, stoi := hung, prot := ah }
+
+-- ── Main IGProtocol term ────────────────────────────────────
+noncomputable def what_does_the_grammar_indicate_about_cd082d_protocol : IGProtocol what_does_the_grammar_indicate_about_cd082d_initial what_does_the_grammar_indicate_about_cd082d_s11 :=
+  .withGram Grammar.measure <|
+  (.seq (.arrow what_does_the_grammar_indicate_about_cd082d_l0 what_does_the_grammar_indicate_about_cd082d_initial what_does_the_grammar_indicate_about_cd082d_s0) (.seq (.arrow what_does_the_grammar_indicate_about_cd082d_l1 what_does_the_grammar_indicate_about_cd082d_s0 what_does_the_grammar_indicate_about_cd082d_s1) (.seq (.arrow what_does_the_grammar_indicate_about_cd082d_l2 what_does_the_grammar_indicate_about_cd082d_s1 what_does_the_grammar_indicate_about_cd082d_s2) (.seq (.arrow what_does_the_grammar_indicate_about_cd082d_l3 what_does_the_grammar_indicate_about_cd082d_s2 what_does_the_grammar_indicate_about_cd082d_s3) (.seq (.arrow what_does_the_grammar_indicate_about_cd082d_l4 what_does_the_grammar_indicate_about_cd082d_s3 what_does_the_grammar_indicate_about_cd082d_s4) (.seq (.arrow what_does_the_grammar_indicate_about_cd082d_l5 what_does_the_grammar_indicate_about_cd082d_s4 what_does_the_grammar_indicate_about_cd082d_s5) (.seq (.arrow what_does_the_grammar_indicate_about_cd082d_l6 what_does_the_grammar_indicate_about_cd082d_s5 what_does_the_grammar_indicate_about_cd082d_s6) (.seq (.prod (.arrow what_does_the_grammar_indicate_about_cd082d_l7 what_does_the_grammar_indicate_about_cd082d_s6 what_does_the_grammar_indicate_about_cd082d_s7) (.seq (.arrow what_does_the_grammar_indicate_about_cd082d_l8 what_does_the_grammar_indicate_about_cd082d_s6 what_does_the_grammar_indicate_about_cd082d_s8) (.arrow what_does_the_grammar_indicate_about_cd082d_l9 what_does_the_grammar_indicate_about_cd082d_s8 what_does_the_grammar_indicate_about_cd082d_s9))) (.seq (.arrow what_does_the_grammar_indicate_about_cd082d_l10 (tensorProduct what_does_the_grammar_indicate_about_cd082d_s7 what_does_the_grammar_indicate_about_cd082d_s9) what_does_the_grammar_indicate_about_cd082d_s10) (.arrow what_does_the_grammar_indicate_about_cd082d_l11 what_does_the_grammar_indicate_about_cd082d_s10 what_does_the_grammar_indicate_about_cd082d_s11))))))))))
+
+-- ── Evaluation arm sub-defs ───────────────────────────────────
+
+-- truth arm
+noncomputable def what_does_the_grammar_indicate_about_cd082d_true_arm : IGProtocol what_does_the_grammar_indicate_about_cd082d_initial what_does_the_grammar_indicate_about_cd082d_s11 :=
+  (what_does_the_grammar_indicate_about_cd082d_protocol).restrictToEVALT
+
+-- false arm
+noncomputable def what_does_the_grammar_indicate_about_cd082d_false_arm : IGProtocol what_does_the_grammar_indicate_about_cd082d_initial what_does_the_grammar_indicate_about_cd082d_s11 :=
+  (what_does_the_grammar_indicate_about_cd082d_protocol).restrictToEVALF
+
+-- ── Verification theorems ─────────────────────────────────────
+
+-- Tier: apply the Grammar to the object (self-application). assess_tier verdict on the imscribed tuple: .O₂dag.
+def what_does_the_grammar_indicate_about_cd082d_tier_ground : OuroboricityTier := TierFunctor.obj what_does_the_grammar_indicate_about_cd082d_initial
+def what_does_the_grammar_indicate_about_cd082d_tier : OuroboricityTier := TierFunctor.obj what_does_the_grammar_indicate_about_cd082d_s11
+#eval what_does_the_grammar_indicate_about_cd082d_tier_ground  -- tier of the ground (pre-transformation)
+#eval what_does_the_grammar_indicate_about_cd082d_tier  -- the Grammar's tuple-tier verdict
+
+-- Frobenius (split → fuse): μ∘δ = id on the ground imscription
+theorem what_does_the_grammar_indicate_about_cd082d_frobenius :
+    igFrobeniusAlg.mul what_does_the_grammar_indicate_about_cd082d_initial what_does_the_grammar_indicate_about_cd082d_initial = what_does_the_grammar_indicate_about_cd082d_initial :=
+  igFrobAlg_self_fusion what_does_the_grammar_indicate_about_cd082d_initial
+
+theorem what_does_the_grammar_indicate_about_cd082d_protocol_depth :
+    what_does_the_grammar_indicate_about_cd082d_protocol.depth = 11 := by rfl
+
+end Imscribing

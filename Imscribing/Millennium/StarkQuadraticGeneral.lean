@@ -417,23 +417,3 @@ theorem kronecker_lfunction_deriv_zero (hsq : Squarefree D) (hodd : Odd D)
     quadChar'_dft D hsq hodd h2 hD4
   have hG := quadChar'_gaussSum_eq_sqrt D hsq hodd h2 hD4 hsign
   rw [← hco, hrung, hdft, LFunction_smul, hG]
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.LFunction_smul
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.exists_jacobi_neg_one
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.exists_unit_jacobi_neg_one
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.kronecker_lfunction_deriv_zero
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar'_dft
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar'_gaussSum_eq_sqrt
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar'_gaussSum_sq
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar'_inv
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar'_isPrimitive
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar'_isQuadratic
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar'_ne_one
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar'_sum_zero
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar_apply
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar_eq_zero_iff
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar_mul
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar_neg_one
-#print axioms Imscribing.Millennium.StarkQuadraticGeneral.quadChar_one

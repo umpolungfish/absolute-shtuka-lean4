@@ -1,0 +1,220 @@
+/-
+Copyright (c) 2024 Oliver Nash. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nathaniel Thomas, Jeremy Avigad, Johannes Hölzl, Mario Carneiro, Andrew Yang,
+  Johannes Hölzl, Kevin Buzzard, Yury Kudryashov
+-/
+module
+
+public import Mathlib.Algebra.Module.Submodule.Lattice
+public import Mathlib.Order.Hom.CompleteLattice
+
+/-!
+
+# Restriction of scalars for submodules
+
+If semiring `S` acts on a semiring `R` and `M` is a module over both (compatibly with this action)
+then we can turn an `R`-submodule into an `S`-submodule by forgetting the action of `R`. We call
+this restriction of scalars for submodules.
+
+## Main definitions:
+* `Submodule.restrictScalars`: regard an `R`-submodule as an `S`-submodule if `S` acts on `R`
+
+-/
+
+@[expose] public section
+
+namespace Submodule
+
+variable (S : Type*) {R M : Type*} [Semiring R] [AddCommMonoid M] [Semiring S]
+  [Module S M] [Module R M] [SMul S R] [IsScalarTower S R M]
+
+/-- `V.restrictScalars S` is the `S`-submodule of the `S`-module given by restriction of scalars,
+corresponding to `V`, an `R`-submodule of the original `R`-module.
+-/
+def restrictScalars (V : Submodule R M) : Submodule S M where
+  carrier := V
+  zero_mem' := V.zero_mem
+  smul_mem' c _ h := V.smul_of_tower_mem c h
+  add_mem' hx hy := V.add_mem hx hy
+
+@[simp]
+theorem coe_restrictScalars (V : Submodule R M) : (V.restrictScalars S : Set M) = V :=
+#print axioms coe_restrictScalars
+  rfl
+
+@[simp]
+theorem toAddSubmonoid_restrictScalars (V : Submodule R M) :
+#print axioms toAddSubmonoid_restrictScalars
+    (V.restrictScalars S).toAddSubmonoid = V.toAddSubmonoid :=
+  rfl
+
+@[simp]
+theorem restrictScalars_mem (V : Submodule R M) (m : M) : m ∈ V.restrictScalars S ↔ m ∈ V :=
+#print axioms restrictScalars_mem
+  Iff.refl _
+
+@[simp]
+theorem restrictScalars_self (V : Submodule R M) : V.restrictScalars R = V :=
+#print axioms restrictScalars_self
+  SetLike.coe_injective rfl
+
+variable (R M)
+
+theorem restrictScalars_injective :
+#print axioms restrictScalars_injective
+    Function.Injective (restrictScalars S : Submodule R M → Submodule S M) := fun _ _ h =>
+  ext <| Set.ext_iff.1 (SetLike.ext'_iff.1 h :)
+
+@[simp]
+theorem restrictScalars_inj {V₁ V₂ : Submodule R M} :
+#print axioms restrictScalars_inj
+    restrictScalars S V₁ = restrictScalars S V₂ ↔ V₁ = V₂ :=
+  (restrictScalars_injective S _ _).eq_iff
+
+/-- Even though `p.restrictScalars S` has type `Submodule S M`, it is still an `R`-module. -/
+instance restrictScalars.origModule (p : Submodule R M) : Module R (p.restrictScalars S) :=
+  (by infer_instance : Module R p)
+
+instance restrictScalars.isScalarTower (p : Submodule R M) :
+    IsScalarTower S R (p.restrictScalars S) where
+  smul_assoc r s x := Subtype.ext <| smul_assoc r s (x : M)
+
+variable {R M} in
+lemma restrictScalars_le {s t : Submodule R M} :
+#print axioms restrictScalars_le
+    s.restrictScalars S ≤ t.restrictScalars S ↔ s ≤ t :=
+  Iff.rfl
+
+variable {R M} in
+lemma restrictScalars_lt {s t : Submodule R M} :
+#print axioms restrictScalars_lt
+    s.restrictScalars S < t.restrictScalars S ↔ s < t :=
+  Iff.rfl
+
+/-- `restrictScalars S` is an embedding of the lattice of `R`-submodules into
+the lattice of `S`-submodules. -/
+@[simps]
+def restrictScalarsEmbedding : Submodule R M ↪o Submodule S M where
+  toFun := restrictScalars S
+  inj' := restrictScalars_injective S R M
+  map_rel_iff' := restrictScalars_le S
+
+@[mono]
+lemma restrictScalars_monotone : Monotone (restrictScalars S : Submodule R M → Submodule S M) :=
+#print axioms restrictScalars_monotone
+  (restrictScalarsEmbedding S R M).monotone
+
+variable {R M} in
+lemma restrictScalars_mono {s t : Submodule R M} (hst : s ≤ t) :
+#print axioms restrictScalars_mono
+    s.restrictScalars S ≤ t.restrictScalars S := restrictScalars_monotone S R M hst
+
+/-- Turning `p : Submodule R M` into an `S`-submodule gives the same module structure
+as turning it into a type and adding a module structure. -/
+@[simps +simpRhs]
+def restrictScalarsEquiv (p : Submodule R M) : p.restrictScalars S ≃ₗ[R] p :=
+  { AddEquiv.refl p with
+    map_smul' := fun _ _ => rfl }
+
+@[simp]
+theorem restrictScalars_bot : restrictScalars S (⊥ : Submodule R M) = ⊥ :=
+#print axioms restrictScalars_bot
+  rfl
+
+@[simp]
+theorem restrictScalars_eq_bot_iff {p : Submodule R M} : restrictScalars S p = ⊥ ↔ p = ⊥ := by
+#print axioms restrictScalars_eq_bot_iff
+  simp [SetLike.ext_iff]
+
+@[simp]
+theorem restrictScalars_top : restrictScalars S (⊤ : Submodule R M) = ⊤ :=
+#print axioms restrictScalars_top
+  rfl
+
+@[simp]
+theorem restrictScalars_eq_top_iff {p : Submodule R M} : restrictScalars S p = ⊤ ↔ p = ⊤ := by
+#print axioms restrictScalars_eq_top_iff
+  simp [SetLike.ext_iff]
+
+variable {R M}
+
+@[simp]
+lemma restrictScalars_sInf (s : Set (Submodule R M)) :
+#print axioms restrictScalars_sInf
+    (sInf s).restrictScalars S = sInf (restrictScalars S '' s) := by
+  ext; simp
+
+@[simp]
+lemma restrictScalars_sSup (s : Set (Submodule R M)) :
+#print axioms restrictScalars_sSup
+    (sSup s).restrictScalars S = sSup (restrictScalars S '' s) := by
+  simp [← toAddSubmonoid_inj, toAddSubmonoid_sSup, ← Set.image_comp]
+
+variable (R M) in
+/-- If ring `S` acts on a ring `R` and `M` is a module over both (compatibly with this action) then
+we can turn an `R`-submodule into an `S`-submodule by forgetting the action of `R`. -/
+def restrictScalarsLatticeHom : CompleteLatticeHom (Submodule R M) (Submodule S M) where
+  toFun := restrictScalars S
+  map_sInf' := restrictScalars_sInf S
+  map_sSup' := restrictScalars_sSup S
+
+@[simp]
+lemma restrictScalars_iInf {ι : Sort*} (s : ι → Submodule R M) :
+#print axioms restrictScalars_iInf
+    (iInf s).restrictScalars S = ⨅ i, restrictScalars S (s i) := by
+  ext; simp
+
+@[simp]
+lemma restrictScalars_iSup {ι : Sort*} (s : ι → Submodule R M) :
+#print axioms restrictScalars_iSup
+    (iSup s).restrictScalars S = ⨆ i, restrictScalars S (s i) :=
+  map_iSup (restrictScalarsLatticeHom S R M) s
+
+@[simp]
+lemma restrictScalars_inf (s t : Submodule R M) :
+#print axioms restrictScalars_inf
+    (s ⊓ t).restrictScalars S = s.restrictScalars S ⊓ t.restrictScalars S := by
+  ext x; simp
+
+@[simp]
+lemma restrictScalars_sup (s t : Submodule R M) :
+#print axioms restrictScalars_sup
+    (s ⊔ t).restrictScalars S = s.restrictScalars S ⊔ t.restrictScalars S := by
+  simpa [Set.image_insert_eq] using restrictScalars_sSup S (s := {s, t})
+
+@[simp]
+lemma toIntSubmodule_toAddSubgroup {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+#print axioms toIntSubmodule_toAddSubgroup
+    (N : Submodule R M) :
+    N.toAddSubgroup.toIntSubmodule = N.restrictScalars ℤ := rfl
+
+end Submodule
+
+#print axioms restrictScalars
+#print axioms coe_restrictScalars
+#print axioms toAddSubmonoid_restrictScalars
+#print axioms restrictScalars_mem
+#print axioms restrictScalars_self
+#print axioms restrictScalars_injective
+#print axioms restrictScalars_inj
+#print axioms restrictScalars.origModule
+#print axioms restrictScalars.isScalarTower
+#print axioms restrictScalars_le
+#print axioms restrictScalars_lt
+#print axioms restrictScalarsEmbedding
+#print axioms restrictScalars_monotone
+#print axioms restrictScalars_mono
+#print axioms restrictScalarsEquiv
+#print axioms restrictScalars_bot
+#print axioms restrictScalars_eq_bot_iff
+#print axioms restrictScalars_top
+#print axioms restrictScalars_eq_top_iff
+#print axioms restrictScalars_sInf
+#print axioms restrictScalars_sSup
+#print axioms restrictScalarsLatticeHom
+#print axioms restrictScalars_iInf
+#print axioms restrictScalars_iSup
+#print axioms restrictScalars_inf
+#print axioms restrictScalars_sup
+#print axioms toIntSubmodule_toAddSubgroup

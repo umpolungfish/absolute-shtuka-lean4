@@ -483,21 +483,3 @@ theorem chirpPhaseSum_eq_gaussSum (Q : ℕ) [NeZero Q] (hQ1 : 1 < Q) (hodd : Odd
   rfl
 
 end Imscribing.Millennium.StarkChirpGaussGeneral
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.chiExp_ne_one
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.chiExp_val_mod
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.chiF_add
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.chiF_cast
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.chiF_level_cast
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.chiF_mul
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.chirpPhaseSum_eq_gaussSum
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.phase_eq_stdAddChar
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.sqFiber_eq_sum
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.sqFiber_filter
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.sqFiber_mul
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.sqFiber_prime
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.stdAddChar_chiExp
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.sum_chiF_mul_stdAddChar_eq_zero
-#print axioms Imscribing.Millennium.StarkChirpGaussGeneral.sum_fiber_eq

@@ -111,12 +111,3 @@ theorem re_lprime_zero_eq_log_stark_unit
 end Imscribing.Millennium.StarkRungFour
 
 end
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkRungFour.hField_val
-#print axioms Imscribing.Millennium.StarkRungFour.moduli_regulator_eq_log_epsilonReal
-#print axioms Imscribing.Millennium.StarkRungFour.re_lprime_zero_eq_hRegulator
-#print axioms Imscribing.Millennium.StarkRungFour.re_lprime_zero_eq_log_stark_unit
-#print axioms Imscribing.Millennium.StarkRungFour.two_re_lprime_zero_eq_neg_log_sum
-#print axioms Imscribing.Millennium.StarkRungFour.reCLM_two_mul

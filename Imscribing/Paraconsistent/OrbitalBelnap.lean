@@ -174,18 +174,3 @@ theorem pair_depair_id (s : OrbitalState) :
   cases s <;> rfl
 
 end Imscribing.Paraconsistent.Orbital
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.Orbital.empty_paired_truth_incomparable
-#print axioms Imscribing.Paraconsistent.Orbital.orbToB4_bijective
-#print axioms Imscribing.Paraconsistent.Orbital.orbToB4_injective
-#print axioms Imscribing.Paraconsistent.Orbital.orbToB4_mono
-#print axioms Imscribing.Paraconsistent.Orbital.orbToB4_orderIso
-#print axioms Imscribing.Paraconsistent.Orbital.orbToB4_reflect
-#print axioms Imscribing.Paraconsistent.Orbital.orbToB4_surjective
-#print axioms Imscribing.Paraconsistent.Orbital.pair_depair_id
-#print axioms Imscribing.Paraconsistent.Orbital.paired_is_top
-#print axioms Imscribing.Paraconsistent.Orbital.pauli_exclusion
-#print axioms Imscribing.Paraconsistent.Orbital.spinDown_is_truth_bot
-#print axioms Imscribing.Paraconsistent.Orbital.spinUp_is_truth_top

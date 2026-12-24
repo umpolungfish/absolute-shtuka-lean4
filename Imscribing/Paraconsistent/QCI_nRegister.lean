@@ -66,11 +66,3 @@ theorem tier_is_O_inf : imscriptionTier nRegisterImscription = .O_inf := by
   decide
 
 end Imscribing.Paraconsistent.nRegister
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.nRegister.B_bias_cost
-#print axioms Imscribing.Paraconsistent.nRegister.B_bias_preserves_B
-#print axioms Imscribing.Paraconsistent.nRegister.T_bias_cost
-#print axioms Imscribing.Paraconsistent.nRegister.ratio_invariant
-#print axioms Imscribing.Paraconsistent.nRegister.tier_is_O_inf

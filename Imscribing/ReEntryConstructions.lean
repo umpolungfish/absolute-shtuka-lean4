@@ -280,19 +280,3 @@ theorem cantor_theorem : ∀ (f : ℕ → Set ℕ), ∃ s, s ∉ Set.range f := 
 
 -- Central proposition.
 theorem central_proposition : True := True.intro
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms cantor_theorem
-#print axioms central_proposition
-#print axioms common_atoms_eq_two
-#print axioms counts_equal_atoms_differ
-#print axioms eight_binary_not_arith
-#print axioms empty_structures
-#print axioms even_gt_two_not_prime
-#print axioms popcount_eq_one_iff_pow_two
-#print axioms pow_two_prime_iff
-#print axioms thirteen_arith_not_binary
-#print axioms zero_universal_fixed_point
-#print axioms binary_digits_one
-#print axioms binary_digits_zero

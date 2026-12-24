@@ -286,7 +286,6 @@ end WindingBridge
 #print axioms concrete_absolute_mu_delta_id
 #print axioms carrier_mu16_delta16
 
-end Imscribing.Shtuka.FormalAbsolute
 
 /-! ## Theorem 1: Core Law μ ∘ δ = id with reverse-composition asymmetry -/
 
@@ -482,62 +481,6 @@ theorem theorem_6_fp_ep_separation :
     (∃ x : Fin 2, twistSwap x ≠ x) ∧
     cellX * cellP - cellP * cellX ≠ 0 := fp_ep_separation
 
-/-! ## Grammar face: Stone imscription (supporting structure) -/
-
-/-- The Stone imscription: the absolute shtuka's own 12-slot tuple,
-    in the fixed slot order [1]..[12]. -/
-def stone : Imscription := {
-  dim  := Dimensionality.if'    -- [1]  imscriptive: encoding writes what it encodes
-  top  := Topology.are          -- [2]  holographic boundary
-  rel  := Relational.ian        -- [3]  lateral/symmetric morphism
-  pol  := Polarity.or'          -- [4]  Special Frobenius: μ ∘ δ = id, exact Z2
-  fid  := Fidelity.peep         -- [5]  quantum
-  kin  := KineticChar.egg       -- [6]  thermal; Gate 2 passes at egg
-  gran := Granularity.ice       -- [7]  global
-  gram := Grammar.measure       -- [8]  broadcast
-  crit := Criticality.monad     -- [9]  real-axis critical, meet-absorbing
-  chir := Chirality.wool        -- [10] topologically protected chirality
-  stoi := Stoichiometry.up      -- [11] n:m moat-bridge
-  prot := Protection.ah         -- [12] integer (Z) winding protection
-}
-
-/-- The Stone tuple rendered in Shavian, slot order. -/
-theorem stone_shavian_eq :
-    ShavianNotation.imscriptionShavian stone = "⟨𐑦𐑸𐑾𐑹𐑐𐑧𐑲𐑠⊙𐑫𐑳𐑭⟩" := by
-  rfl
-
-/-- Axiom C, discharged not assumed: an imscriptive topology forces
-    imscriptive dimensionality. The Stone tuple passes by computation. -/
-theorem stone_imscriptive_topology : ImscriptiveTopology stone :=
-  of_decide_eq_true (by decide)
-
-/-- Axiom B, discharged: integer winding requires persistent chirality. -/
-theorem stone_winding_needs_chirality : WindingNeedsChirality stone :=
-  of_decide_eq_true (by decide)
-
-/-- Full imscriptive closure: dim = if' → top = are → prot ≥ ah → pol = or'.
-    The Stone tuple satisfies every hypothesis, and the conclusion is the
-    Special Frobenius polarity of slot [4]: the shtuka's μ ∘ δ = id
-    grammar, checked rather than axiomatized. -/
-theorem stone_imscriptive_closure : ImscriptiveClosure stone :=
-  imscriptiveClosure_of_decide stone (by decide)
-
-/-- R1 dominates: or' at monad gives terminal closure O_inf. The absolute
-    shtuka is terminally closed, not laterally replicative. -/
-theorem stone_is_O_inf : imscriptionTier stone = .O_inf := by decide
-
-/-- The Frobenius cliff: O_inf holds exactly at the Special Frobenius gate
-    (or' at monad or roar). Read at the Stone tuple this is the biconditional
-    form of the μ ∘ δ = id grammar at criticality. -/
-theorem stone_O_inf_iff_gate :
-    imscriptionTier stone = .O_inf ↔
-    (stone.crit = .monad ∨ stone.crit = .roar) ∧ stone.pol = .or' :=
-  o_inf_iff_P_pm_sym_at_phi_c stone
-
-/-- Codec: the Stone tuple has a Frobenius address in the 17,280,000-crystal,
-    and encode-decode returns it exactly — encode-decode is one winding step. -/
-theorem stone_codec_roundtrip : crystal_decode (crystal_encode stone) = stone :=
-  crystal_roundtrip stone
 
 /-! ## Axiom census (read from the real build) -/
 

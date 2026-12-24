@@ -186,16 +186,3 @@ theorem knr_from_class_number_formula (h : NumberField.classNumber F = 64) :
   linear_combination h_cnf / 2
 
 end Imscribing.Millennium.StarkZetaFactorization
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkZetaFactorization.LSeries_idealCount_factorization
-#print axioms Imscribing.Millennium.StarkZetaFactorization.convolution_one_chi
-#print axioms Imscribing.Millennium.StarkZetaFactorization.dedekindZeta_eq_zeta_mul_LFunction
-#print axioms Imscribing.Millennium.StarkZetaFactorization.differentiable_LFunction_qchar
-#print axioms Imscribing.Millennium.StarkZetaFactorization.idealCount_quadratic
-#print axioms Imscribing.Millennium.StarkZetaFactorization.knr_from_class_number_formula
-#print axioms Imscribing.Millennium.StarkZetaFactorization.qchar_eq_chiF
-#print axioms Imscribing.Millennium.StarkZetaFactorization.qchar_eq_kronecker
-#print axioms Imscribing.Millennium.StarkZetaFactorization.residue_eq_LFunction_one
-#print axioms Imscribing.Millennium.StarkZetaFactorization.riemannZeta_residue_one

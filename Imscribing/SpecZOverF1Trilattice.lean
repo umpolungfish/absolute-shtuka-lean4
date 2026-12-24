@@ -1,4 +1,5 @@
 import Imscribing.SpecZOverF1
+import Init.Omega
 
 namespace Imscribing.SpecZOverF1
 

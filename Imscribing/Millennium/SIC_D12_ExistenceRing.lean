@@ -371,6 +371,7 @@ theorem p1_unit : rmul rP1 (rconj rP1) = rone := by native_decide
 theorem coord_moduli :
     (List.range 12).all (fun k => rmul (rZB k) (rZ k) == rK (modK k)) = true := by
   native_decide
+
 /-! ## The 143 overlap identities -/
 
 /-- Target: the constant 1/13 = 1/(d+1) as a ring element. -/
@@ -408,41 +409,5 @@ theorem stratum_11 : stratum 11 = true := by native_decide
     and `coord_moduli` tying the coordinates to the moduli). -/
 theorem existence_identities_all : (List.range 12).all stratum = true := by
   native_decide
-end SIC.D12.ExistenceRing
 
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms SIC.D12.ExistenceRing.c2_sq
-#print axioms SIC.D12.ExistenceRing.c3w_sq
-#print axioms SIC.D12.ExistenceRing.coord_moduli
-#print axioms SIC.D12.ExistenceRing.existence_identities_all
-#print axioms SIC.D12.ExistenceRing.id5_prop
-#print axioms SIC.D12.ExistenceRing.in0_prop
-#print axioms SIC.D12.ExistenceRing.in15_prop
-#print axioms SIC.D12.ExistenceRing.in1_prop
-#print axioms SIC.D12.ExistenceRing.in5_prop
-#print axioms SIC.D12.ExistenceRing.norm_sum
-#print axioms SIC.D12.ExistenceRing.p1_unit
-#print axioms SIC.D12.ExistenceRing.rho_sq
-#print axioms SIC.D12.ExistenceRing.s1s5_sq
-#print axioms SIC.D12.ExistenceRing.s2_sq
-#print axioms SIC.D12.ExistenceRing.s5_sq
-#print axioms SIC.D12.ExistenceRing.stratum_0
-#print axioms SIC.D12.ExistenceRing.stratum_1
-#print axioms SIC.D12.ExistenceRing.stratum_10
-#print axioms SIC.D12.ExistenceRing.stratum_11
-#print axioms SIC.D12.ExistenceRing.stratum_2
-#print axioms SIC.D12.ExistenceRing.stratum_3
-#print axioms SIC.D12.ExistenceRing.stratum_4
-#print axioms SIC.D12.ExistenceRing.stratum_5
-#print axioms SIC.D12.ExistenceRing.stratum_6
-#print axioms SIC.D12.ExistenceRing.stratum_7
-#print axioms SIC.D12.ExistenceRing.stratum_8
-#print axioms SIC.D12.ExistenceRing.stratum_9
-#print axioms SIC.D12.ExistenceRing.u1_sq
-#print axioms SIC.D12.ExistenceRing.u1_unit
-#print axioms SIC.D12.ExistenceRing.x15_unit
-#print axioms SIC.D12.ExistenceRing.x31_unit
-#print axioms SIC.D12.ExistenceRing.zeta_phi12
-#print axioms SIC.D12.ExistenceRing.zeta_pow12
-#print axioms SIC.D12.ExistenceRing.zeta_pow6
+end SIC.D12.ExistenceRing

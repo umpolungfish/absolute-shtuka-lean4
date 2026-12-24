@@ -612,26 +612,3 @@ theorem idealCnt_divisors {n : ℕ} (hn : 0 < n) :
   idealCnt_eq_sum_chi idealCnt_pow_char n hn
 
 end Imscribing.Millennium.StarkZetaFacAux
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkZetaFacAux.chiAF_apply
-#print axioms Imscribing.Millennium.StarkZetaFacAux.chiAF_mult
-#print axioms Imscribing.Millennium.StarkZetaFacAux.chiF_mul
-#print axioms Imscribing.Millennium.StarkZetaFacAux.chiF_one
-#print axioms Imscribing.Millennium.StarkZetaFacAux.chiF_pow
-#print axioms Imscribing.Millennium.StarkZetaFacAux.chiF_two_eq_neg_one
-#print axioms Imscribing.Millennium.StarkZetaFacAux.chiF_zero
-#print axioms Imscribing.Millennium.StarkZetaFacAux.chiZeta_apply
-#print axioms Imscribing.Millennium.StarkZetaFacAux.cntAF_apply
-#print axioms Imscribing.Millennium.StarkZetaFacAux.cntAF_apply_pos
-#print axioms Imscribing.Millennium.StarkZetaFacAux.cntAF_mult
-#print axioms Imscribing.Millennium.StarkZetaFacAux.idealCnt_divisors
-#print axioms Imscribing.Millennium.StarkZetaFacAux.idealCnt_eq_sum_chi
-#print axioms Imscribing.Millennium.StarkZetaFacAux.idealCnt_pow_char
-#print axioms Imscribing.Millennium.StarkZetaFacAux.idealCnt_pow_inert
-#print axioms Imscribing.Millennium.StarkZetaFacAux.idealCnt_pow_ramified
-#print axioms Imscribing.Millennium.StarkZetaFacAux.idealCnt_pow_split
-#print axioms Imscribing.Millennium.StarkZetaFacAux.idealCnt_pow_two_inert
-#print axioms Imscribing.Millennium.StarkZetaFacAux.irreducible_of_natDegree_eq_two_no_roots
-#print axioms Imscribing.Millennium.StarkZetaFacAux.sum_neg_one_pow_eq

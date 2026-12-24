@@ -88,7 +88,7 @@ theorem modelFromDoubleSine_barnesDoubleSine (ω : Shintani.PeriodPair) (S : ℝ
   dsimp only
   set x := S w
   have hx : 0 < x := hS_pos w
-  have href : S (ω.total - w) = x⁻¹ := eq_inv_of_mul_eq_one_right (hS_refl w)
+  have href : S (ω.total - w) = x⁻¹ := eq_inv_of_mul_eq_one_left (hS_refl w)
   have hnum : (x⁻¹) ^ (-(1 / 2 : ℝ)) = x ^ (1 / 2 : ℝ) := by
     rw [Real.inv_rpow hx.le, Real.rpow_neg hx.le, inv_inv]
   have hden : (x ^ (-(1 / 2 : ℝ)))⁻¹ = x ^ (1 / 2 : ℝ) := by

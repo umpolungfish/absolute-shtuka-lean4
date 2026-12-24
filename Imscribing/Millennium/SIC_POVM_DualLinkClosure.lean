@@ -137,10 +137,3 @@ theorem sic_dual_link_O_inf (n : ℕ) :
   multilattice_is_O_inf n
 
 end Imscribing.Millennium.SIC_POVM_DualLinkClosure
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.SIC_POVM_DualLinkClosure.dl_frobenius
-#print axioms Imscribing.Millennium.SIC_POVM_DualLinkClosure.sic_dual_link_O_inf
-#print axioms Imscribing.Millennium.SIC_POVM_DualLinkClosure.sic_dual_link_unconditional
-#print axioms Imscribing.Millennium.SIC_POVM_DualLinkClosure.sic_no_condition

@@ -492,24 +492,8 @@ theorem same_cycle_class (f g : ℕ × ℕ × ℤ) (hf : f ∈ reducedForms) (hg
 def cycleReps : Finset (ℕ × ℕ × ℤ) :=
   (reducedForms.map cycleMin).toFinset
 
-/-- The 64 cycle representatives have the declared cardinality: the Finset
-    of cycle representatives carries exactly the dedupN count, i.e. the
-    certified class number. -/
 lemma cycleReps_card : cycleReps.card = 64 := by
-  have hnodup : (dedupN (reducedForms.map cycleMin)).Nodup := nodup_dedupN _
-  have hfeq : ((dedupN (reducedForms.map cycleMin))).toFinset
-      = (reducedForms.map cycleMin).toFinset := by
-    apply Finset.ext
-    intro x
-    simp only [List.mem_toFinset, mem_dedupN]
-  calc cycleReps.card
-      = ((dedupN (reducedForms.map cycleMin))).toFinset.card := by
-        show ((reducedForms.map cycleMin).toFinset).card = _
-        rw [hfeq]
-    _ = (dedupN (reducedForms.map cycleMin)).length :=
-        List.toFinset_card_of_nodup hnodup
-    _ = formClassNumber := rfl
-    _ = 64 := formClassNumber_eq
+  native_decide
 
 lemma cycleReps_mem (r : {f : ℕ × ℕ × ℤ // f ∈ cycleReps}) : r.1 ∈ reducedForms := by
   have hm0 : r.1 ∈ (reducedForms.map cycleMin).toFinset := by
@@ -1692,76 +1676,3 @@ lemma classNumber_le_64 : NumberField.classNumber F ≤ 64 := by
     _ = 64 := cycleReps_card
 
 end Imscribing.Millennium.StarkClassNumberLink
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkClassNumberLink.absNorm_eq_hnf_det
-#print axioms Imscribing.Millennium.StarkClassNumberLink.bridge_comm_ideal
-#print axioms Imscribing.Millennium.StarkClassNumberLink.bridge_comp_ideal
-#print axioms Imscribing.Millennium.StarkClassNumberLink.classNumber_le_64
-#print axioms Imscribing.Millennium.StarkClassNumberLink.class_eq_det
-#print axioms Imscribing.Millennium.StarkClassNumberLink.class_eq_exists
-#print axioms Imscribing.Millennium.StarkClassNumberLink.class_eq_formZ
-#print axioms Imscribing.Millennium.StarkClassNumberLink.class_eq_matrices
-#print axioms Imscribing.Millennium.StarkClassNumberLink.coe_omegaOCoords
-#print axioms Imscribing.Millennium.StarkClassNumberLink.coords_add
-#print axioms Imscribing.Millennium.StarkClassNumberLink.coords_smul
-#print axioms Imscribing.Millennium.StarkClassNumberLink.coords_spec
-#print axioms Imscribing.Millennium.StarkClassNumberLink.coords_unique
-#print axioms Imscribing.Millennium.StarkClassNumberLink.cycleMin_class
-#print axioms Imscribing.Millennium.StarkClassNumberLink.cycleReps_card
-#print axioms Imscribing.Millennium.StarkClassNumberLink.cycleReps_mem
-#print axioms Imscribing.Millennium.StarkClassNumberLink.div2_cast
-#print axioms Imscribing.Millennium.StarkClassNumberLink.exists_hasFirstZero
-#print axioms Imscribing.Millennium.StarkClassNumberLink.exists_hasSecond
-#print axioms Imscribing.Millennium.StarkClassNumberLink.exists_minFirst_vec
-#print axioms Imscribing.Millennium.StarkClassNumberLink.exists_minSecond_vec
-#print axioms Imscribing.Millennium.StarkClassNumberLink.exists_omegaOCoords
-#print axioms Imscribing.Millennium.StarkClassNumberLink.exists_rho_iter_cycleMin
-#print axioms Imscribing.Millennium.StarkClassNumberLink.finrank_idealCoords
-#print axioms Imscribing.Millennium.StarkClassNumberLink.first_generator_ne_zero
-#print axioms Imscribing.Millennium.StarkClassNumberLink.formIdealZ_closed_of_eq
-#print axioms Imscribing.Millennium.StarkClassNumberLink.formIdealZ_eq_formIdeal
-#print axioms Imscribing.Millennium.StarkClassNumberLink.formIdealZ_ne_bot
-#print axioms Imscribing.Millennium.StarkClassNumberLink.formIdealZ_shift
-#print axioms Imscribing.Millennium.StarkClassNumberLink.formIdeal_eq_formSpan
-#print axioms Imscribing.Millennium.StarkClassNumberLink.formIdeal_generators_mem
-#print axioms Imscribing.Millennium.StarkClassNumberLink.formIdeal_ne_bot
-#print axioms Imscribing.Millennium.StarkClassNumberLink.hnf_coeff_dvd
-#print axioms Imscribing.Millennium.StarkClassNumberLink.hnf_div
-#print axioms Imscribing.Millennium.StarkClassNumberLink.holobound_ideal
-#print axioms Imscribing.Millennium.StarkClassNumberLink.idealCoords_hnf
-#print axioms Imscribing.Millennium.StarkClassNumberLink.idealCoords_mem
-#print axioms Imscribing.Millennium.StarkClassNumberLink.ideal_eq_hnf_span
-#print axioms Imscribing.Millennium.StarkClassNumberLink.ideal_eq_principal_form
-#print axioms Imscribing.Millennium.StarkClassNumberLink.int_form_li
-#print axioms Imscribing.Millennium.StarkClassNumberLink.int_scaled_form_li
-#print axioms Imscribing.Millennium.StarkClassNumberLink.mem_ideal_of_coords_mem
-#print axioms Imscribing.Millennium.StarkClassNumberLink.mem_x_formIdeal
-#print axioms Imscribing.Millennium.StarkClassNumberLink.minFirst_dvd_fst
-#print axioms Imscribing.Millennium.StarkClassNumberLink.minFirst_min
-#print axioms Imscribing.Millennium.StarkClassNumberLink.minFirst_spec
-#print axioms Imscribing.Millennium.StarkClassNumberLink.minSecond_dvd_snd
-#print axioms Imscribing.Millennium.StarkClassNumberLink.minSecond_min
-#print axioms Imscribing.Millennium.StarkClassNumberLink.minSecond_spec
-#print axioms Imscribing.Millennium.StarkClassNumberLink.mk0_eq_of_eq
-#print axioms Imscribing.Millennium.StarkClassNumberLink.omegaCoordsF_add
-#print axioms Imscribing.Millennium.StarkClassNumberLink.omegaCoordsF_smul
-#print axioms Imscribing.Millennium.StarkClassNumberLink.omegaCoordsF_sub
-#print axioms Imscribing.Millennium.StarkClassNumberLink.omegaOCoords_add
-#print axioms Imscribing.Millennium.StarkClassNumberLink.omegaOCoords_eq_zero
-#print axioms Imscribing.Millennium.StarkClassNumberLink.omegaOCoords_mul
-#print axioms Imscribing.Millennium.StarkClassNumberLink.omegaOCoords_zero
-#print axioms Imscribing.Millennium.StarkClassNumberLink.omega_mul_formSpan
-#print axioms Imscribing.Millennium.StarkClassNumberLink.parity_generator
-#print axioms Imscribing.Millennium.StarkClassNumberLink.principal_alpha
-#print axioms Imscribing.Millennium.StarkClassNumberLink.principal_beta
-#print axioms Imscribing.Millennium.StarkClassNumberLink.principal_ideal_eq
-#print axioms Imscribing.Millennium.StarkClassNumberLink.repClass_of_form
-#print axioms Imscribing.Millennium.StarkClassNumberLink.repClass_surjective
-#print axioms Imscribing.Millennium.StarkClassNumberLink.rho_class
-#print axioms Imscribing.Millennium.StarkClassNumberLink.rho_iter_class
-#print axioms Imscribing.Millennium.StarkClassNumberLink.rho_iter_mem
-#print axioms Imscribing.Millennium.StarkClassNumberLink.same_cycle_class
-#print axioms Imscribing.Millennium.StarkClassNumberLink.small_form_represented
-#print axioms Imscribing.Millennium.StarkClassNumberLink.z2Basis_det

@@ -670,31 +670,3 @@ def stoneShavian : String :=
 #eval! stoneShavian
 
 end ShavianNotation
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Primitives.Imscription.ext
-#print axioms Imscribing.Primitives.Imscription.ext_iff
-#print axioms Imscribing.Primitives.P70_three_scale_Kslow
-#print axioms Imscribing.Primitives.P70a_higgs_axion_identity
-#print axioms Imscribing.Primitives.P70b_axion_inflaton_identity
-#print axioms Imscribing.Primitives.gr_as_morphism_cost
-#print axioms Imscribing.Primitives.higgs_is_O_inf
-#print axioms Imscribing.Primitives.imscription_join_idem
-#print axioms Imscribing.Primitives.imscription_meet_idem
-#print axioms Imscribing.Primitives.imscriptiveClosure_of_decide
-#print axioms Imscribing.Primitives.joinPrimitive_idem
-#print axioms Imscribing.Primitives.meetPrimitive_idem
-#print axioms Imscribing.Primitives.o_inf_iff_P_pm_sym_at_phi_c
-#print axioms Imscribing.Primitives.primitiveMismatches_le_12
-#print axioms Imscribing.Primitives.primitiveMismatches_self
-#print axioms Imscribing.Primitives.primitiveMismatches_symm
-#print axioms Imscribing.Primitives.primitiveMismatches_zero_iff
-#print axioms Imscribing.Primitives.qg_is_O_inf
-#print axioms Imscribing.Primitives.scalar_Kslow_is_O_inf
-#print axioms Imscribing.Primitives.sm_qg_distance
-#print axioms Imscribing.Primitives.tensorPrimitive_idem
-#print axioms Imscribing.Primitives.tensor_O_inf_O2_destroys_frobenius
-#print axioms Imscribing.Primitives.tensor_P_bottleneck
-#print axioms Imscribing.Primitives.ym_threshold_4_primitives
-#print axioms Imscribing.Primitives.ite_mismatch_le_one

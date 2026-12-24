@@ -99,13 +99,3 @@ theorem mlOrbit_card_11 (ψ₀ : PhaseSpace 11) :
   mlOrbit_card 11 ψ₀
 
 end Imscribing.Millennium.SIC2k
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.SIC2k.card_phaseSpace
-#print axioms Imscribing.Millennium.SIC2k.instNeZeroHPowNatOfNat_imscribing
-#print axioms Imscribing.Millennium.SIC2k.mem_mlOrbit
-#print axioms Imscribing.Millennium.SIC2k.mlOrbit_card
-#print axioms Imscribing.Millennium.SIC2k.mlOrbit_card_11
-#print axioms Imscribing.Millennium.SIC2k.stabilizer_eq_bot_of_faithful
-#print axioms Imscribing.Millennium.SIC2k.symplecticForm_nondegenerate

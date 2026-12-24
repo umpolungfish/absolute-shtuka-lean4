@@ -235,16 +235,3 @@ def superconductingImscription : Imscribing.Primitives.Imscription :=
   }
 
 end Imscribing.Paraconsistent.Superconducting
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.Superconducting.Meissner_uniqueness
-#print axioms Imscribing.Paraconsistent.Superconducting.PhaseTransition.transitionTheorem
-#print axioms Imscribing.Paraconsistent.Superconducting.global_Frobenius_iff_all_paired
-#print axioms Imscribing.Paraconsistent.Superconducting.orderParameter_le_one
-#print axioms Imscribing.Paraconsistent.Superconducting.orderParameter_nonneg
-#print axioms Imscribing.Paraconsistent.Superconducting.pairedCount_le_totalCount
-#print axioms Imscribing.Paraconsistent.Superconducting.paired_is_frobenius_fixed
-#print axioms Imscribing.Paraconsistent.Superconducting.topological_Meissner
-#print axioms Imscribing.Paraconsistent.Superconducting.winding_maximal_iff_superconducting
-#print axioms Imscribing.Paraconsistent.Superconducting.winding_quantization

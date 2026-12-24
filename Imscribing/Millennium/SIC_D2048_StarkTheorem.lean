@@ -143,17 +143,3 @@ theorem stark_theorem_d2048 :
     linarith
 
 end Imscribing.Millennium.StarkTheoremD2048
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkTheoremD2048.corrected_mixed_signature_2048
-#print axioms Imscribing.Millennium.StarkTheoremD2048.dominant_embedding_exceeds_smallness
-#print axioms Imscribing.Millennium.StarkTheoremD2048.epsilonConjReal_2048_bounds
-#print axioms Imscribing.Millennium.StarkTheoremD2048.epsilonConjReal_2048_ne_zero
-#print axioms Imscribing.Millennium.StarkTheoremD2048.epsilonReal_2048_bounds
-#print axioms Imscribing.Millennium.StarkTheoremD2048.epsilonReal_2048_ne_zero
-#print axioms Imscribing.Millennium.StarkTheoremD2048.log_signature_2048
-#print axioms Imscribing.Millennium.StarkTheoremD2048.regulator_2048
-#print axioms Imscribing.Millennium.StarkTheoremD2048.sqrt_4190205_gt_2046
-#print axioms Imscribing.Millennium.StarkTheoremD2048.sqrt_4190205_lt_2047
-#print axioms Imscribing.Millennium.StarkTheoremD2048.stark_theorem_d2048

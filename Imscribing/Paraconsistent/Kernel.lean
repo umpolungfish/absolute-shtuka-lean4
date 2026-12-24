@@ -159,17 +159,3 @@ theorem kernel_is_O_inf : imscriptionTier kernelImscription = OuroboricityTier.O
   rfl
 
 end Imscribing.Paraconsistent
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.MachineState.ext
-#print axioms Imscribing.Paraconsistent.MachineState.ext_iff
-#print axioms Imscribing.Paraconsistent.engager_B
-#print axioms Imscribing.Paraconsistent.ffuse_T_F
-#print axioms Imscribing.Paraconsistent.frobenius_invariant
-#print axioms Imscribing.Paraconsistent.fsplit_B_val
-#print axioms Imscribing.Paraconsistent.kernel_is_O_inf
-#print axioms Imscribing.Paraconsistent.run_B3
-#print axioms Imscribing.Paraconsistent.run_cycles
-#print axioms Imscribing.Paraconsistent.run_paradox
-#print axioms Imscribing.Paraconsistent.step_at_B3

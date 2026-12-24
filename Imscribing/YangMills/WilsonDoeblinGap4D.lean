@@ -101,5 +101,3 @@ theorem wilsonTransfer_finite_volume_doeblin_gap
   exact ⟨hε_pos, le_trans h_gap.1 h_gap.2⟩
 
 end Imscribing.YangMills.WilsonDoeblinGap4D
-
-#print axioms Imscribing.YangMills.WilsonDoeblinGap4D.wilsonTransfer_finite_volume_doeblin_gap

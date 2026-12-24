@@ -356,15 +356,3 @@ theorem exists_ideal_generators {F : Type*} [Field F] [NumberField F]
   exact this
 
 end Imscribing.Millennium.Shintani
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.Shintani.EmbeddedLatticeCoset.coord_bound
-#print axioms Imscribing.Millennium.Shintani.EmbeddedLatticeCoset.det_ne_zero
-#print axioms Imscribing.Millennium.Shintani.existsUnique_shintani_translate
-#print axioms Imscribing.Millennium.Shintani.exists_ideal_generators
-#print axioms Imscribing.Millennium.Shintani.fundParallelepiped_bounds
-#print axioms Imscribing.Millennium.Shintani.fundParallelepiped_subset_cone
-#print axioms Imscribing.Millennium.Shintani.mem_halfOpenCone_iff
-#print axioms Imscribing.Millennium.Shintani.mem_parallelepipedReps_iff
-#print axioms Imscribing.Millennium.Shintani.nonzeroIdealZBasis

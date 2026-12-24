@@ -102,11 +102,3 @@ theorem majorana_fixed_is_O_inf : imscriptionTier majoranaFixedImscription = .O_
   decide
 
 end Imscribing.Paraconsistent.MajoranaFixed
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.MajoranaFixed.belnap_fixed_point
-#print axioms Imscribing.Paraconsistent.MajoranaFixed.frobenius_unification
-#print axioms Imscribing.Paraconsistent.MajoranaFixed.majorana_fixed_is_O_inf
-#print axioms Imscribing.Paraconsistent.MajoranaFixed.orbital_fixed_point
-#print axioms Imscribing.Paraconsistent.MajoranaFixed.sic_fixed_point

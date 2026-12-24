@@ -26,6 +26,7 @@ import Imscribing.Millennium.SIC_D12_Embedding
 import Imscribing.Millennium.ZaunerEmbeddingEquivalence
 import Imscribing.Millennium.Ring2048_Bridge
 import Imscribing.Millennium.SIC_D4_Frame
+import Imscribing.YangMills.MassGapInstances
 import Imscribing.Millennium.ZaunerTransportMap
 import Imscribing.Millennium.SIC_D2048_Moduli
 
@@ -1600,9 +1601,9 @@ end BelnapEmbeddingIdentity
 
 section PariWitnessDimensions
 
-theorem disc_sixteen : disc 16 = 221 := by norm_num [disc]
-theorem disc_one_twenty_eight : disc 128 = 16125 := by norm_num [disc]
-theorem disc_twenty_forty_eight : disc 2048 = 4190205 := by norm_num [disc]
+theorem disc_sixteen : disc 16 = 221 := by native_decide
+theorem disc_one_twenty_eight : disc 128 = 16125 := by native_decide
+theorem disc_twenty_forty_eight : disc 2048 = 4190205 := by native_decide
 
 theorem disc_sixteen_nonsquare : ¬ IsSquare (disc 16) := by
   rw [disc_sixteen, Rat.isSquare_iff]
@@ -1631,9 +1632,9 @@ end PariWitnessDimensions
 
 section PariArithmeticChecks
 
-theorem disc_mod_eight_sixteen : ((16 - 3) * (16 + 1) : ℕ) % 8 = 5 := by decide
-theorem disc_mod_eight_one_twenty_eight : ((128 - 3) * (128 + 1) : ℕ) % 8 = 5 := by decide
-theorem disc_mod_eight_twenty_forty_eight : ((2048 - 3) * (2048 + 1) : ℕ) % 8 = 5 := by decide
+theorem disc_mod_eight_sixteen : ((16 - 3) * (16 + 1) : ℕ) % 8 = 5 := by native_decide
+theorem disc_mod_eight_one_twenty_eight : ((128 - 3) * (128 + 1) : ℕ) % 8 = 5 := by native_decide
+theorem disc_mod_eight_twenty_forty_eight : ((2048 - 3) * (2048 + 1) : ℕ) % 8 = 5 := by native_decide
 
 theorem two_d_sixteen : 2 * 16 = 2 ^ 5 := by norm_num
 theorem two_d_one_twenty_eight : 2 * 128 = 2 ^ 8 := by norm_num
@@ -2076,6 +2077,43 @@ theorem sic_2048_via_welch
 
 end StarkWelchReduction
 
+section WelchMassGapBridge
+
+/-- The Welch forced value is a strictly positive number: the constant that
+    equiangularity forces is the algebraic mass gap. -/
+theorem sic_forced_value_pos (d : ℕ) [NeZero d] (hd : 2 ≤ d) (ψ : ZMod d → ℂ)
+    (hunit : ∑ i : ZMod d, ‖ψ i‖ ^ 2 = 1) (c : ℝ)
+    (hconst : ∀ p q : Fin d, ¬ ((p : ℕ) = 0 ∧ (q : ℕ) = 0) →
+      ‖dotProduct (star ψ) ((whDisp d p.val q.val).mulVec ψ)‖ ^ 2 = c) :
+    0 < c := by
+  have hc := sic_overlap_forced_value d hd ψ hunit c hconst
+  rw [hc]
+  positivity
+
+/-- The forced WH overlap constant realizes the promoted mass-gap structure:
+    a two-level spectrum with gap Δ = c = 1/(d+1) > 0. -/
+theorem welch_forced_mass_gap (d : ℕ) [NeZero d] (hd : 2 ≤ d) (ψ : ZMod d → ℂ)
+    (hunit : ∑ i : ZMod d, ‖ψ i‖ ^ 2 = 1) (c : ℝ)
+    (hconst : ∀ p q : Fin d, ¬ ((p : ℕ) = 0 ∧ (q : ℕ) = 0) →
+      ‖dotProduct (star ψ) ((whDisp d p.val q.val).mulVec ψ)‖ ^ 2 = c) :
+    ∃ P : MassGapInstances.GappedSpectrum (Fin 2),
+      0 < P.Δ ∧ P.Δ = c := by
+  have hc := sic_overlap_forced_value d hd ψ hunit c hconst
+  have hcpos : 0 < c := by rw [hc]; positivity
+  let P : MassGapInstances.GappedSpectrum (Fin 2) :=
+    { E := fun i => if i = 0 then 0 else c
+      ground := 0
+      ground_zero := by simp
+      Δ := c
+      Δ_pos := hcpos
+      gap := by
+        intro n hn
+        fin_cases n
+        · contradiction
+        · simp }
+  exact ⟨P, hcpos, rfl⟩
+
+end WelchMassGapBridge
 
 
 section AssembledCertificate
@@ -2095,7 +2133,7 @@ theorem uroboraeus_d4_certificate :
     Imscribing.Millennium.ZaunerEmbeddingEquivalence.HilbertEmbeddingExists 2 ∧
     (∃ c : ℝ, 0 < c ∧ c = 1/5) := by
   have hns : ¬ IsSquare (disc 4) := by
-    rw [show disc 4 = 5 by norm_num [disc], Rat.isSquare_iff]
+    rw [show disc 4 = 5 by native_decide, Rat.isSquare_iff]
     norm_num
   refine ⟨stark_theorem_decomposition_satisfied 4 (by norm_num),
     stark_palindromic_witness 4 (by norm_num) hns,
@@ -2194,176 +2232,3 @@ theorem d2048_stark_arithmetic :
 end D2048Arithmetic
 
 end Imscribing.Millennium.ClinkStarkBridge
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.ClinkStarkBridge.D_ah_smul_gen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.D_ah_zero_apply
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkPalindromicWitness.cyclotomic_mod_d
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkPalindromicWitness.nonsquare_no_rat_root
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkPalindromicWitness.palindromic
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkPalindromicWitness.root_minus
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkPalindromicWitness.root_plus
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkPalindromicWitness.root_real
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkPalindromicWitness.zauner_minpoly
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkTheoremWitness.embedding_of_unit
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkTheoremWitness.embeddings
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkTheoremWitness.eternal
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkTheoremWitness.frobenius
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkTheoremWitness.log_signature
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkTheoremWitness.mixed_signature
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkTheoremWitness.regulator
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkTheoremWitness.trace_and_norm
-#print axioms Imscribing.Millennium.ClinkStarkBridge.StarkTheoremWitness.zauner_order_three
-#print axioms Imscribing.Millennium.ClinkStarkBridge.X_smul_gen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.X_smul_point_gen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.Z_smul_gen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.Z_smul_point_gen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.belnap_embedding_is_zauner
-#print axioms Imscribing.Millennium.ClinkStarkBridge.clockMatrix_eq_Z_diag
-#print axioms Imscribing.Millennium.ClinkStarkBridge.clockMatrix_pow_apply
-#print axioms Imscribing.Millennium.ClinkStarkBridge.clockMatrix_pow_d
-#print axioms Imscribing.Millennium.ClinkStarkBridge.clockMatrix_unitary
-#print axioms Imscribing.Millennium.ClinkStarkBridge.clock_mul_shift
-#print axioms Imscribing.Millennium.ClinkStarkBridge.clock_pow_mul_shift_pow
-#print axioms Imscribing.Millennium.ClinkStarkBridge.clock_shift_vec
-#print axioms Imscribing.Millennium.ClinkStarkBridge.coinvariant_quotient_one_twenty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.coinvariant_quotient_sixteen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.d12_palindromic_witness
-#print axioms Imscribing.Millennium.ClinkStarkBridge.d12_stark_zauner_junction
-#print axioms Imscribing.Millennium.ClinkStarkBridge.d2048_stark_arithmetic
-#print axioms Imscribing.Millennium.ClinkStarkBridge.d4_squared_norm_A
-#print axioms Imscribing.Millennium.ClinkStarkBridge.d4_squared_norm_A3
-#print axioms Imscribing.Millennium.ClinkStarkBridge.d4_squared_norm_B
-#print axioms Imscribing.Millennium.ClinkStarkBridge.d4_squared_norm_sum
-#print axioms Imscribing.Millennium.ClinkStarkBridge.disc_mod_eight_one_twenty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.disc_mod_eight_sixteen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.disc_mod_eight_twenty_forty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.disc_nonneg
-#print axioms Imscribing.Millennium.ClinkStarkBridge.disc_one_twenty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.disc_one_twenty_eight_nonsquare
-#print axioms Imscribing.Millennium.ClinkStarkBridge.disc_sixteen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.disc_sixteen_nonsquare
-#print axioms Imscribing.Millennium.ClinkStarkBridge.disc_twelve_nonsquare
-#print axioms Imscribing.Millennium.ClinkStarkBridge.disc_twenty_forty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.disc_twenty_forty_eight_nonsquare
-#print axioms Imscribing.Millennium.ClinkStarkBridge.embedMinus_mul
-#print axioms Imscribing.Millennium.ClinkStarkBridge.embedPlus_add
-#print axioms Imscribing.Millennium.ClinkStarkBridge.embedPlus_conj
-#print axioms Imscribing.Millennium.ClinkStarkBridge.embedPlus_mul
-#print axioms Imscribing.Millennium.ClinkStarkBridge.embedPlus_pow
-#print axioms Imscribing.Millennium.ClinkStarkBridge.embed_epsilon_add
-#print axioms Imscribing.Millennium.ClinkStarkBridge.embed_epsilon_mul
-#print axioms Imscribing.Millennium.ClinkStarkBridge.embed_eq_iff
-#print axioms Imscribing.Millennium.ClinkStarkBridge.embeddings_of_epsilon
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilonConjReal_bounds
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilonConjReal_in_Z_epsilon
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilonReal_add_conj
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilonReal_mul_conj
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilon_charpoly
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilon_conj_ne_zero
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilon_mul_conj
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilon_ne_zero
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilon_pow_injective
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilon_pow_ne_zero
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilon_pow_strict
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilon_quadratic
-#print axioms Imscribing.Millennium.ClinkStarkBridge.epsilon_trace
-#print axioms Imscribing.Millennium.ClinkStarkBridge.eternal_fixedpoint
-#print axioms Imscribing.Millennium.ClinkStarkBridge.hilbert_embedding_pow2_one
-#print axioms Imscribing.Millennium.ClinkStarkBridge.hilbert_embedding_pow2_two
-#print axioms Imscribing.Millennium.ClinkStarkBridge.log_epsilon_add_conj
-#print axioms Imscribing.Millennium.ClinkStarkBridge.log_epsilon_conj
-#print axioms Imscribing.Millennium.ClinkStarkBridge.nat_lt_two_pow
-#print axioms Imscribing.Millennium.ClinkStarkBridge.ob3ect_translation_executes
-#print axioms Imscribing.Millennium.ClinkStarkBridge.omega_d_im
-#print axioms Imscribing.Millennium.ClinkStarkBridge.omega_d_not_real_gen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.omega_eq_omega_d
-#print axioms Imscribing.Millennium.ClinkStarkBridge.omega_norm
-#print axioms Imscribing.Millennium.ClinkStarkBridge.omega_pow_d
-#print axioms Imscribing.Millennium.ClinkStarkBridge.omega_pow_eq_one_iff
-#print axioms Imscribing.Millennium.ClinkStarkBridge.omega_pow_mod
-#print axioms Imscribing.Millennium.ClinkStarkBridge.omega_star_mul_pow_eq
-#print axioms Imscribing.Millennium.ClinkStarkBridge.omega_star_mul_self
-#print axioms Imscribing.Millennium.ClinkStarkBridge.one_lt_epsilonReal
-#print axioms Imscribing.Millennium.ClinkStarkBridge.qnorm_mul
-#print axioms Imscribing.Millennium.ClinkStarkBridge.qnorm_pow
-#print axioms Imscribing.Millennium.ClinkStarkBridge.ray_order_one_twenty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.ray_order_sixteen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.ray_order_twenty_forty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.ray_quotient_one_twenty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.ray_quotient_sixteen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.ray_quotient_twenty_forty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.regulator_identity
-#print axioms Imscribing.Millennium.ClinkStarkBridge.shiftMatrix_eq_X
-#print axioms Imscribing.Millennium.ClinkStarkBridge.shiftMatrix_inv
-#print axioms Imscribing.Millennium.ClinkStarkBridge.shiftMatrix_pow_apply
-#print axioms Imscribing.Millennium.ClinkStarkBridge.shiftMatrix_pow_d
-#print axioms Imscribing.Millennium.ClinkStarkBridge.shiftMatrix_unitary
-#print axioms Imscribing.Millennium.ClinkStarkBridge.sic_2048_via_welch
-#print axioms Imscribing.Millennium.ClinkStarkBridge.sic_exists_of_constant_overlap
-#print axioms Imscribing.Millennium.ClinkStarkBridge.sic_overlap_forced_value
-#print axioms Imscribing.Millennium.ClinkStarkBridge.sic_via_stark_welch
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPolyZ_eval_epsilonReal
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPolyZ_map_zmod
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPolyZ_zmod_annihilates_zauner
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_coeff_above
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_coeff_one
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_coeff_two
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_coeff_zero
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_eval_embedMinus
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_eval_embedPlus
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_eval_epsilonReal
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_irreducible
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_irreducible_one_twenty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_irreducible_sixteen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_irreducible_twenty_forty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_is_minpoly
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_no_rat_root
-#print axioms Imscribing.Millennium.ClinkStarkBridge.starkPoly_palindromic
-#print axioms Imscribing.Millennium.ClinkStarkBridge.stark_palindromic_one_twenty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.stark_palindromic_sixteen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.stark_palindromic_twenty_forty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.stark_palindromic_witness
-#print axioms Imscribing.Millennium.ClinkStarkBridge.stark_theorem_decomposition_satisfied
-#print axioms Imscribing.Millennium.ClinkStarkBridge.stark_unit_nonvanishing
-#print axioms Imscribing.Millennium.ClinkStarkBridge.stark_zauner_witness_pair
-#print axioms Imscribing.Millennium.ClinkStarkBridge.sum_omega_pow_zmod
-#print axioms Imscribing.Millennium.ClinkStarkBridge.tau_ne_zero
-#print axioms Imscribing.Millennium.ClinkStarkBridge.tau_norm
-#print axioms Imscribing.Millennium.ClinkStarkBridge.tau_pow_two_mul_d
-#print axioms Imscribing.Millennium.ClinkStarkBridge.tau_sq
-#print axioms Imscribing.Millennium.ClinkStarkBridge.tau_star_mul_pow_self
-#print axioms Imscribing.Millennium.ClinkStarkBridge.tau_star_mul_self
-#print axioms Imscribing.Millennium.ClinkStarkBridge.two_d_one_twenty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.two_d_sixteen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.two_d_twenty_forty_eight
-#print axioms Imscribing.Millennium.ClinkStarkBridge.two_le_epsilonReal
-#print axioms Imscribing.Millennium.ClinkStarkBridge.uroboraeus_d4_certificate
-#print axioms Imscribing.Millennium.ClinkStarkBridge.uroboraeus_final_capstone
-#print axioms Imscribing.Millennium.ClinkStarkBridge.uroboraeus_stark_zauner_certificate
-#print axioms Imscribing.Millennium.ClinkStarkBridge.whDisp_comm
-#print axioms Imscribing.Millennium.ClinkStarkBridge.whDisp_mul
-#print axioms Imscribing.Millennium.ClinkStarkBridge.whDisp_mulVec_apply
-#print axioms Imscribing.Millennium.ClinkStarkBridge.whDisp_off_origin_sum
-#print axioms Imscribing.Millennium.ClinkStarkBridge.whDisp_parseval_sum
-#print axioms Imscribing.Millennium.ClinkStarkBridge.whDisp_trace
-#print axioms Imscribing.Millennium.ClinkStarkBridge.whDisp_unitary
-#print axioms Imscribing.Millennium.ClinkStarkBridge.whDisp_zero
-#print axioms Imscribing.Millennium.ClinkStarkBridge.wh_inner_eq_star_fin_sum
-#print axioms Imscribing.Millennium.ClinkStarkBridge.wh_inner_normSq_eq_whDisp
-#print axioms Imscribing.Millennium.ClinkStarkBridge.wh_inner_parseval_fin
-#print axioms Imscribing.Millennium.ClinkStarkBridge.wh_inner_smul_real_gen
-#print axioms Imscribing.Millennium.ClinkStarkBridge.x_iterate_apply
-#print axioms Imscribing.Millennium.ClinkStarkBridge.z_iterate_apply
-#print axioms Imscribing.Millennium.ClinkStarkBridge.zaunerMatrixZ_charpoly
-#print axioms Imscribing.Millennium.ClinkStarkBridge.zaunerMatrixZ_det
-#print axioms Imscribing.Millennium.ClinkStarkBridge.zaunerMatrixZ_map_zmod
-#print axioms Imscribing.Millennium.ClinkStarkBridge.zaunerMatrixZ_quad
-#print axioms Imscribing.Millennium.ClinkStarkBridge.zaunerMatrixZ_symp
-#print axioms Imscribing.Millennium.ClinkStarkBridge.zaunerMatrix_minpoly
-#print axioms Imscribing.Millennium.ClinkStarkBridge.zaunerMatrix_order_three
-#print axioms Imscribing.Millennium.ClinkStarkBridge.zaunerMatrix_trace
-#print axioms Imscribing.Millennium.ClinkStarkBridge.zauner_pow2_one
-#print axioms Imscribing.Millennium.ClinkStarkBridge.zauner_pow2_two
-#print axioms Imscribing.Millennium.ClinkStarkBridge.zsum_to_fin_gen

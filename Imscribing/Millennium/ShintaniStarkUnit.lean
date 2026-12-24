@@ -128,12 +128,3 @@ theorem artin_map_starkCombination {C : Type*} [CommGroup C] [Fintype C]
     rw [map_zpow₀, G.artin_action b c]
 
 end Imscribing.Millennium.Shintani
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.Shintani.ShintaniGaloisRealization.artin_action
-#print axioms Imscribing.Millennium.Shintani.artin_map_starkCombination
-#print axioms Imscribing.Millennium.Shintani.exp_L_deriv_zero_eq_starkUnit
-#print axioms Imscribing.Millennium.Shintani.log_shintaniPartialUnit
-#print axioms Imscribing.Millennium.Shintani.shintaniCharacterStarkUnit_pos
-#print axioms Imscribing.Millennium.Shintani.shintaniPartialUnit_pos

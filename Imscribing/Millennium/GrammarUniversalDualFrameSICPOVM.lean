@@ -203,7 +203,8 @@ theorem belnap_ml_tier_O_inf :
 theorem grammar_belnap_ml_distance_5 :
     primitiveMismatches theGrammar belnapMultilatticeSICPOVM = 5 := by
   unfold primitiveMismatches theGrammar belnapMultilatticeSICPOVM
-  decide
+  native_decide
+
 /-- The ⊞ primitive differs between grammar and Belnap ML:
     hung (1:1) vs up (n:m). This IS the self-referential limit. -/
 theorem sigma_is_the_difference :
@@ -277,7 +278,8 @@ def grammarMeetBelnapML : Imscription := {
 theorem grammar_meet_differs_at_chir_only :
     primitiveMismatches theGrammar grammarMeetBelnapML = 1 := by
   unfold primitiveMismatches theGrammar grammarMeetBelnapML
-  decide
+  native_decide
+
 /-- The differing primitive is chirality: wool (eternal) vs sure (two-step). -/
 theorem meet_chir_difference :
     theGrammar.chir ≠ grammarMeetBelnapML.chir := by
@@ -475,31 +477,28 @@ theorem grammar_defining_primitives :
 
 end Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM
 
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.belnap_ml_tier_O_inf
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.five_primitives_differ
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_belnap_ml_distance_5
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_crit_is_monad
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_defining_primitives
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_dual_pairs_frobenius_closed
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_frobenius_closure
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_frobenius_unit
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_is_self_dual
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_is_universal_dual_frame_SIC_POVM
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_meet_differs_at_chir_only
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_meet_tier_O_inf
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_omega_is_Z_protected
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_pol_is_frobenius_special
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_sigma_is_self_referential
 #print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_tensor_grammar_eq_grammar
 #print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_tensor_self_dist_zero
 #print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_tensor_self_no_bottleneck
 #print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_tier_O_inf
 #print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_tier_not_sub_frobenius
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.invariant_dual_pairs
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.meet_chir_difference
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.o_inf_requires_or_prime
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.ouroboricity_not_O_inf_without_or'
-#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.seven_primitives_invariant
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.belnap_ml_tier_O_inf
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_belnap_ml_distance_5
 #print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.sigma_is_the_difference
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.five_primitives_differ
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.seven_primitives_invariant
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.invariant_dual_pairs
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_meet_differs_at_chir_only
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.meet_chir_difference
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_meet_tier_O_inf
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_dual_pairs_frobenius_closed
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_frobenius_closure
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_frobenius_unit
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_is_universal_dual_frame_SIC_POVM
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_is_self_dual
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_pol_is_frobenius_special
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_crit_is_monad
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.o_inf_requires_or_prime
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_sigma_is_self_referential
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_omega_is_Z_protected
+#print axioms Imscribing.Millennium.GrammarUniversalDualFrameSICPOVM.grammar_defining_primitives

@@ -214,17 +214,3 @@ theorem lprimeSummand {f : ℕ} (hf : 0 < f) {r : ℕ} (hr : 0 < r) (hrf : r < f
   exact h1
 
 end StarkLogRung
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms StarkLogRung.boundaryAtRootUnity
-#print axioms StarkLogRung.lprimeSummand
-#print axioms StarkLogRung.norm_one_sub_exp_mul_I
-#print axioms StarkLogRung.re_boundaryAtRootUnity
-#print axioms StarkLogRung.re_neg_log_one_sub_exp_mul_I
-#print axioms StarkLogRung.conj_one_sub_exp_mul_I
-#print axioms StarkLogRung.expRoot_ne_one
-#print axioms StarkLogRung.expRoot_pow
-#print axioms StarkLogRung.exp_add_exp_neg_eq_cos
-#print axioms StarkLogRung.exp_mul_exp_neg
-#print axioms StarkLogRung.normSq_one_sub_exp_mul_I

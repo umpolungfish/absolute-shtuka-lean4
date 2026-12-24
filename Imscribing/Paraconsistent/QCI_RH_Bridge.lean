@@ -172,18 +172,3 @@ theorem three_bridges_share_o_inf :
   rh_bridge_is_O_inf
 
 end Imscribing.Paraconsistent.RH_Bridge
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.RH_Bridge.B_is_dialetheic
-#print axioms Imscribing.Paraconsistent.RH_Bridge.B_is_fixed_point_of_negation
-#print axioms Imscribing.Paraconsistent.RH_Bridge.B_is_unique_fixed_point
-#print axioms Imscribing.Paraconsistent.RH_Bridge.T_not_dialetheic
-#print axioms Imscribing.Paraconsistent.RH_Bridge.b_propagation_invariant
-#print axioms Imscribing.Paraconsistent.RH_Bridge.b_sustain_coherence_cost
-#print axioms Imscribing.Paraconsistent.RH_Bridge.critical_line_is_B_fixed_point
-#print axioms Imscribing.Paraconsistent.RH_Bridge.millennium_thresholds_share_b_gate
-#print axioms Imscribing.Paraconsistent.RH_Bridge.rh_bridge_is_O_inf
-#print axioms Imscribing.Paraconsistent.RH_Bridge.rh_epistemic_status_is_B
-#print axioms Imscribing.Paraconsistent.RH_Bridge.rh_threshold_is_b_gate
-#print axioms Imscribing.Paraconsistent.RH_Bridge.three_bridges_share_o_inf

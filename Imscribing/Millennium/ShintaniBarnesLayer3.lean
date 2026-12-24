@@ -169,18 +169,3 @@ theorem shintani_L_deriv_zero_formula {ω : PeriodPair}
   exact M.shintani_paired_deriv_eq_log_doubleSine h1 h2
 
 end Imscribing.Millennium.Shintani
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.Shintani.BarnesDoubleZetaModel.barnesDoubleSine_mul_reflect
-#print axioms Imscribing.Millennium.Shintani.BarnesDoubleZetaModel.barnesDoubleSine_pos
-#print axioms Imscribing.Millennium.Shintani.BarnesDoubleZetaModel.deriv_eq
-#print axioms Imscribing.Millennium.Shintani.BarnesDoubleZetaModel.hg_pos
-#print axioms Imscribing.Millennium.Shintani.BarnesDoubleZetaModel.shintani_paired_deriv_eq_log_doubleSine
-#print axioms Imscribing.Millennium.Shintani.BarnesDoubleZetaModel.value_paired_sub_zero
-#print axioms Imscribing.Millennium.Shintani.BarnesDoubleZetaModel.value_symm
-#print axioms Imscribing.Millennium.Shintani.PeriodPair.hω₁
-#print axioms Imscribing.Millennium.Shintani.PeriodPair.hω₂
-#print axioms Imscribing.Millennium.Shintani.PeriodPair.total_pos
-#print axioms Imscribing.Millennium.Shintani.rho_cancel
-#print axioms Imscribing.Millennium.Shintani.shintani_L_deriv_zero_formula

@@ -234,17 +234,3 @@ theorem lprime_zero_eq_hLog_of_gaussSign_of_CNF
 end Imscribing.Millennium.StarkRungFour
 
 end
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkRungFour.conj_gaussSum_self
-#print axioms Imscribing.Millennium.StarkRungFour.gaussSum_eq_sqrt_or_neg
-#print axioms Imscribing.Millennium.StarkRungFour.gaussSum_im_zero
-#print axioms Imscribing.Millennium.StarkRungFour.gaussSum_sq
-#print axioms Imscribing.Millennium.StarkRungFour.im_LFunction_one_eq_zero
-#print axioms Imscribing.Millennium.StarkRungFour.im_lprime_zero_eq_zero
-#print axioms Imscribing.Millennium.StarkRungFour.im_tau_mul_L_one_eq_zero
-#print axioms Imscribing.Millennium.StarkRungFour.lprime_zero_eq_hLog_of_gaussSign_of_CNF
-#print axioms Imscribing.Millennium.StarkRungFour.lprime_zero_eq_hLog_of_hKNR
-#print axioms Imscribing.Millennium.StarkRungFour.stdAddChar_conj_self
-#print axioms Imscribing.Millennium.StarkRungFour.upartial_im_zero

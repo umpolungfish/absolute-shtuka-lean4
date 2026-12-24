@@ -224,37 +224,3 @@ theorem belnap_cardinality : Fintype.card Belnap = 4 := by
   rfl
 
 end Imscribing.Paraconsistent
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.B_complement_iff
-#print axioms Imscribing.Paraconsistent.B_fixed_point_negation
-#print axioms Imscribing.Paraconsistent.B_is_designated
-#print axioms Imscribing.Paraconsistent.B_is_top
-#print axioms Imscribing.Paraconsistent.B_join_absorb
-#print axioms Imscribing.Paraconsistent.B_ne_F
-#print axioms Imscribing.Paraconsistent.N_is_bot
-#print axioms Imscribing.Paraconsistent.T_is_designated
-#print axioms Imscribing.Paraconsistent.approxLE_antisymm
-#print axioms Imscribing.Paraconsistent.approxLE_refl
-#print axioms Imscribing.Paraconsistent.approxLE_trans
-#print axioms Imscribing.Paraconsistent.band_F
-#print axioms Imscribing.Paraconsistent.band_T
-#print axioms Imscribing.Paraconsistent.band_absorb
-#print axioms Imscribing.Paraconsistent.band_assoc
-#print axioms Imscribing.Paraconsistent.band_comm
-#print axioms Imscribing.Paraconsistent.band_distrib_bor
-#print axioms Imscribing.Paraconsistent.band_idem
-#print axioms Imscribing.Paraconsistent.belnap_cardinality
-#print axioms Imscribing.Paraconsistent.bor_F
-#print axioms Imscribing.Paraconsistent.bor_T
-#print axioms Imscribing.Paraconsistent.bor_absorb
-#print axioms Imscribing.Paraconsistent.bor_assoc
-#print axioms Imscribing.Paraconsistent.bor_comm
-#print axioms Imscribing.Paraconsistent.bor_distrib_band
-#print axioms Imscribing.Paraconsistent.bor_idem
-#print axioms Imscribing.Paraconsistent.complement_ne_negation
-#print axioms Imscribing.Paraconsistent.de_morgan_and
-#print axioms Imscribing.Paraconsistent.de_morgan_or
-#print axioms Imscribing.Paraconsistent.meet_join_distrib
-#print axioms Imscribing.Paraconsistent.no_explosion

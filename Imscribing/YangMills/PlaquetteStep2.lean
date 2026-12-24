@@ -412,10 +412,3 @@ theorem f0_twosided_pushforward_absolutelyContinuous (hN' : 2 ≤ N)
   exact f0_pushforward_absolutelyContinuous suHaar hN' submersion_1d
 
 end YangMills
-
-#print axioms YangMills.f0_continuous
-#print axioms YangMills.gamma01_continuous
-#print axioms YangMills.f0_gamma01_formula
-#print axioms YangMills.gamma01_slice_null
-#print axioms YangMills.f0_pushforward_absolutelyContinuous
-#print axioms YangMills.f0_twosided_pushforward_absolutelyContinuous

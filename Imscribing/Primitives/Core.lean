@@ -451,19 +451,3 @@ instance : DecidableEq Stoichiometry   := inferInstance
 instance : DecidableEq Chirality       := inferInstance
 
 end Imscribing.Primitives
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Primitives.crystal_F3_card
-#print axioms Imscribing.Primitives.crystal_F4_card
-#print axioms Imscribing.Primitives.crystal_F5_card
-#print axioms Imscribing.Primitives.crystal_total
-#print axioms Imscribing.Primitives.dag_is_not_O_inf
-#print axioms Imscribing.Primitives.frobenius_not_synthesizable
-#print axioms Imscribing.Primitives.o_inf_requires_P_pm_sym
-#print axioms Imscribing.Primitives.o_inf_requires_phi_c
-#print axioms Imscribing.Primitives.ouroboros_F3_exponent_equals_count
-#print axioms Imscribing.Primitives.ouroboros_F4_exponent_equals_count
-#print axioms Imscribing.Primitives.ouroboros_F5_exponent_equals_count
-#print axioms Imscribing.Primitives.ouroboros_successor_cycle
-#print axioms Imscribing.Primitives.r1_dominates

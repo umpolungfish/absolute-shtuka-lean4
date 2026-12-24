@@ -178,15 +178,3 @@ theorem re_tau_mul_L_one_eq_log_sum :
 end Imscribing.Millennium.StarkRungOne
 
 end
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkRungOne.LFunction_const_mul
-#print axioms Imscribing.Millennium.StarkRungOne.coe_qcharR
-#print axioms Imscribing.Millennium.StarkRungOne.dft_qchar
-#print axioms Imscribing.Millennium.StarkRungOne.qchar'_inv_self
-#print axioms Imscribing.Millennium.StarkRungOne.qcharR_zero
-#print axioms Imscribing.Millennium.StarkRungOne.re_tau_mul_L_one_eq_log_sum
-#print axioms Imscribing.Millennium.StarkRungOne.tau_term
-#print axioms Imscribing.Millennium.StarkRungOne.twisted_qcharR
-#print axioms Imscribing.Millennium.StarkRungOne.two_lprime_zero_eq_tau

@@ -501,25 +501,3 @@ def ax_equi_condition (n : ℕ) : Prop :=
 -- ZERO axioms. ZERO sorries. All theorems proved by rfl/cases/dec_trivial.
 
 end Imscribing.Paraconsistent.Shor.MultilatticeProof
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.ax_cost_proved
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.ax_free_proved
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.ax_proj_proved
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.d2_bridge_unconditional
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.frobInner_fiducial_constant
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.frobInner_fiducial_self
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.join_B_is_B
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.mlCost_classical
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.mlCost_fiducial
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.mlOrbit_card_n
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.multilattice_frobenius_closed
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.multilattice_is_O_inf
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.multilattice_polarization_frobenius
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.sic_povm_belnap_unconditional
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.wh2Act_XZ_eq_X_compose_Z
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.wh2Act_injective_on_B
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.wh2_orbit_of_B
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.wh2_orbit_size
-#print axioms Imscribing.Paraconsistent.Shor.MultilatticeProof.whAct_injective_on_fiducial

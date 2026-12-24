@@ -118,16 +118,3 @@ theorem galois_card_le : Nat.card (E ≃ₐ[ℚ] E) ≤ 4 := by
 end Imscribing.Millennium.StarkGaloisD2048
 
 end
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkGaloisD2048.alpha_ne_one
-#print axioms Imscribing.Millennium.StarkGaloisD2048.aut_embed_inj
-#print axioms Imscribing.Millennium.StarkGaloisD2048.aut_mem_rootSet
-#print axioms Imscribing.Millennium.StarkGaloisD2048.galois_card_le
-#print axioms Imscribing.Millennium.StarkGaloisD2048.rootSet_card_le
-#print axioms Imscribing.Millennium.StarkGaloisD2048.rootSet_finite
-#print axioms Imscribing.Millennium.StarkGaloisD2048.s_ne_inv
-#print axioms Imscribing.Millennium.StarkGaloisD2048.s_ne_neg
-#print axioms Imscribing.Millennium.StarkGaloisD2048.s_ne_neg_inv
-#print axioms Imscribing.Millennium.StarkGaloisD2048.t_ne_neg

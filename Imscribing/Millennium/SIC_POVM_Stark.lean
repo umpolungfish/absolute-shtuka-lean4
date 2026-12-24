@@ -283,12 +283,3 @@ theorem sic_povm_exists_via_stark
 end -- noncomputable section
 
 end Millennium.SIC_POVM_Stark
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Millennium.SIC_POVM_Stark.IsSICPOVM.equiangular
-#print axioms Millennium.SIC_POVM_Stark.IsSICPOVM.norm_eq
-#print axioms Millennium.SIC_POVM_Stark.equiangular_from_stark
-#print axioms Millennium.SIC_POVM_Stark.norm_of_normalized
-#print axioms Millennium.SIC_POVM_Stark.sic_povm_exists_via_stark
-#print axioms Millennium.SIC_POVM_Stark.structural_shadow

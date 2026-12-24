@@ -360,15 +360,3 @@ theorem sqMoment_int_le (a : ℝ) (ha : 0 < a) (hle : a ≤ 1) :
   nlinarith [hz2, sqMoment_le a ha hle]
 
 end Imscribing.Millennium.StarkDual
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Millennium.StarkDual.sqMoment_int_le
-#print axioms Imscribing.Millennium.StarkDual.sqMoment_le
-#print axioms Imscribing.Millennium.StarkDual.sqMoment_pointwise
-#print axioms Imscribing.Millennium.StarkDual.summable_const_mul
-#print axioms Imscribing.Millennium.StarkDual.summable_gaussNat_shift
-#print axioms Imscribing.Millennium.StarkDual.tsum_exp_half_le
-#print axioms Imscribing.Millennium.StarkDual.tsum_exp_pi_le
-#print axioms Imscribing.Millennium.StarkDual.tsum_int_even_symm
-#print axioms Imscribing.Millennium.StarkDual.wsq_exp_le

@@ -268,22 +268,3 @@ theorem lFunction_one_eq (Ψ : ZMod N → ℂ) (hsum : ∑ j, Ψ j = 0) :
   exact sub_eq_zero.mp (tendsto_nhds_unique hzero hcontD).symm
 
 end LValOne
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms LValOne.Slim_right_cont
-#print axioms LValOne.Slim_spec
-#print axioms LValOne.Slim_tail
-#print axioms LValOne.dcoef_antitone
-#print axioms LValOne.dcoef_le_one
-#print axioms LValOne.dcoef_nonneg
-#print axioms LValOne.dcoef_tendsto
-#print axioms LValOne.exists_K₀
-#print axioms LValOne.exists_lim
-#print axioms LValOne.lFunction_alignment
-#print axioms LValOne.lFunction_one_eq
-#print axioms LValOne.lSeries_eq_Slim
-#print axioms LValOne.natCast_cpow_real
-#print axioms LValOne.range_shift
-#print axioms LValOne.up_summand
-#print axioms LValOne.zseq_bound

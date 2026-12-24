@@ -157,12 +157,3 @@ theorem twistedSumForm {f : ℕ} [NeZero f] (χ : ZMod f → ℝ) (K : ℕ) :
           rw [← Finset.sum_div]
 
 end StarkCharFilter
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms StarkCharFilter.charFilterLimit
-#print axioms StarkCharFilter.charFilterRealLimit
-#print axioms StarkCharFilter.twistedSumForm
-#print axioms StarkCharFilter.reCLM_const_mul
-#print axioms StarkCharFilter.reLogRootExp
-#print axioms StarkCharFilter.tendsto_finset_sum

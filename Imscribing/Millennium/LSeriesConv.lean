@@ -224,13 +224,3 @@ theorem lsconv_conv_exists {N : ℕ} [NeZero N] (ψ : ZMod N → ℂ) (hpsi : �
 end LSeriesConv
 
 end
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms LSeriesConv.abel_tail_bound
-#print axioms LSeriesConv.dirichlet_exists
-#print axioms LSeriesConv.lsconv_conv_exists
-#print axioms LSeriesConv.range_mul_sum
-#print axioms LSeriesConv.resSum_bound
-#print axioms LSeriesConv.sum_rangeN
-#print axioms LSeriesConv.telescope

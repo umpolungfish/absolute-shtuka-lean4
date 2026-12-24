@@ -188,17 +188,6 @@ theorem stark_gauss_odd_three_general (d : ℕ) [NeZero d] (hd3 : d % 4 = 3)
       = I * ((Real.sqrt (d : ℝ) : ℝ) : ℂ) :=
   Imscribing.Millennium.StarkChirpEven4.gaussSum_odd_three d hd3 hsq
 
-#print axioms stark_algebraic_invariants_2048
-#print axioms stark_theorem_d2048
-#print axioms stark_gauss_sum_unconditional
-#print axioms stark_analytic_derivative_2048
-#print axioms stark_extension_galois_abelian
-#print axioms stark_extension_galois_abelian_pointwise
-#print axioms stark_sic_multilattice_unconditional
-#print axioms stark_master_closure
-#print axioms stark_master_closure_unconditional
-#print axioms stark_chirp_eval_even_general
-#print axioms stark_gauss_odd_three_general
 
 end Imscribing.Millennium.StarkResolution
 

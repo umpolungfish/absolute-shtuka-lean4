@@ -1,5 +1,6 @@
 import Imscribing.SpecZOverF1Trilattice
 import Imscribing.LefschetzZeta
+import Init.Omega
 
 namespace Imscribing.LefschetzWeilBridge
 

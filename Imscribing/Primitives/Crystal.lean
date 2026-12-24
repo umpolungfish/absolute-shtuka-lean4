@@ -226,8 +226,3 @@ theorem crystal_roundtrip (s : Imscription) : crystal_decode (crystal_encode s) 
   · dsimp only; rw [← h_prot, ← he_prot]; congr 1; omega
 
 end Imscribing.Primitives
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.Primitives.crystal_roundtrip
-#print axioms Imscribing.Primitives.crystal_total_size

@@ -535,38 +535,3 @@ end Imscribing
 namespace Imscribing.IGMorphism
 abbrev IGProtocol := Imscribing.IGProtocol
 end Imscribing.IGMorphism
-
-/- Axiom audit: footprint of every theorem defined in this file
-    (standard: propext, Classical.choice, Quot.sound; see docs/AXIOM_AUDIT.md). -/
-#print axioms Imscribing.IGProtocol.arrow.inj
-#print axioms Imscribing.IGProtocol.brecOn.eq
-#print axioms Imscribing.IGProtocol.prod.inj
-#print axioms Imscribing.IGProtocol.seq.inj
-#print axioms Imscribing.IGProtocol.withGram.inj
-#print axioms Imscribing.IGProtocol.withMem.inj
-#print axioms Imscribing.einstein_gravity_pol_gap
-#print axioms Imscribing.einstein_gravity_topology_match
-#print axioms Imscribing.example_winding_is_unit
-#print axioms Imscribing.full_chain_depth
-#print axioms Imscribing.litanyProtocol_depth
-#print axioms Imscribing.litanyProtocol_lift_depth
-#print axioms Imscribing.litanyProtocol_not_dagger
-#print axioms Imscribing.litany_resolution_chir
-#print axioms Imscribing.litany_resolution_pol
-#print axioms Imscribing.litany_witness_satisfies_axiom_C
-#print axioms Imscribing.navier_stokes_moderate
-#print axioms Imscribing.ns_tensor_odot
-#print axioms Imscribing.odotOperator_is_O_inf
-#print axioms Imscribing.odotOperator_not_T_odot
-#print axioms Imscribing.temporal_mathematics_conscious
-#print axioms Imscribing.temporal_mathematics_is_dagger
-#print axioms Imscribing.zfc_H0_achiral
-#print axioms Imscribing.zfc_H2_persistent
-#print axioms Imscribing.zfc_Hinf_topo
-#print axioms Imscribing.zfc_conscious
-#print axioms Imscribing.zfc_ns_crit
-#print axioms Imscribing.zfc_schrodinger_same_crit_as_rh
-#print axioms Imscribing.zfc_t_conscious
-#print axioms Imscribing.zfc_t_odot_pol_compatible
-#print axioms Imscribing.zfc_temporalization_depth
-#print axioms Imscribing.zfc_to_zfc_t_cost

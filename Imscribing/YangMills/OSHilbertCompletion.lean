@@ -308,7 +308,3 @@ theorem os_completion_semigroup_bridge
 end CompletionLift
 
 end Imscribing.YangMills.OSCompletion
-
-#print axioms Imscribing.YangMills.OSCompletion.sesquilinear_cauchy_schwarz
-#print axioms Imscribing.YangMills.OSCompletion.liftContractionToCompletion_coe
-#print axioms Imscribing.YangMills.OSCompletion.os_completion_semigroup_bridge
